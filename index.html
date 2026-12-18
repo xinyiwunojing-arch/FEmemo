@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>エンゲージ成長率計算</title>
-<meta name="claude:search" content="ファイアーエムブレム エンゲージのユニットと兵種を選んで、実際の成長率、固定成長でのレベルアップ、戦闘の命中率やダメージを計算するツール。赤い帯の下に能力ごとの横棒グラフと入力欄が並ぶ。成長率計算機、ステータス計算機、ダメージ計算機。">
+<title>エンゲージステータス計算</title>
+<meta name="claude:search" content="ファイアーエムブレム エンゲージのユニットと兵種とレベルを選んで、加入時のステータス、育てたあとのステータスと上限、実際の成長率、戦闘の命中率やダメージを計算するツール。赤い帯の下に能力ごとの表と横棒が並ぶ。ステータス計算機、成長率計算機、ダメージ計算機。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -51,6 +51,9 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
 th:first-child,td:first-child{text-align:left}
 thead th{font-size:14px;color:var(--mute)}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
+.btn.ok{background:var(--red);color:#fff}
+td.capd{color:var(--mute)}
 td.up{color:var(--redk);font-weight:900;font-size:20px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px}
 fieldset{border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:0}
@@ -73,14 +76,33 @@ footer a{color:var(--blue)}
 </head>
 <body>
 <header class="band"><div class="in">
-<h1>エンゲージ成長率計算</h1>
-<p>ユニットと兵種を選ぶと、実際の成長率と固定成長での伸びがわかります。戦闘の命中率やダメージも計算できます。式は「ステータスの仕様」メモのとおりです。</p>
-<nav id="nav"><a href="#growth">成長率</a><a href="#fixed">固定成長</a><a href="#battle">戦闘</a></nav>
+<h1>エンゲージステータス計算</h1>
+<p>ユニット・兵種・レベルを選ぶと、ステータスと上限がわかります。成長率や戦闘の命中率・ダメージも計算できます。式は「ステータスの仕様」メモのとおりです。</p>
+<nav id="nav"><a href="#status">ステータス</a><a href="#growth">成長率</a><a href="#fixed">固定成長</a><a href="#battle">戦闘</a></nav>
 </div></header>
 <main>
 <p id="err" class="band" hidden></p>
 
-<section id="v-growth" class="band"><div class="in">
+<section id="v-status" class="band"><div class="in">
+<h2>ステータス</h2>
+<p class="lead">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。上限 = 兵種の上限 + 個人の上限補正。兵種を変えると、兵種の基本値の差だけ変わります。</p>
+<div class="ctl">
+<label>ユニット<select id="s-unit"></select></label>
+<label>難易度<select id="s-diff"><option value="normal">ノーマル</option><option value="hard">ハード</option><option value="lunatic">ルナティック</option></select></label>
+<label>今の兵種<select id="s-cls"></select></label>
+<label>加入後のレベルアップ回数<input type="number" id="s-n" min="0" max="99" value="0"></label>
+<label>成長方式<select id="s-mode"><option value="exp">ランダム（期待値）</option><option value="fixed">固定</option></select></label>
+<span class="chk"><input type="checkbox" id="s-star"><label for="s-star" style="display:inline">星玉の加護</label></span>
+</div>
+<p class="note" id="s-info"></p>
+<div class="scroll"><table>
+<thead><tr><th>能力</th><th>加入時</th><th>今の値</th><th>上限</th><th>成長率</th></tr></thead>
+<tbody id="s-out"></tbody></table></div>
+<div class="key" style="margin-top:14px"><button type="button" id="s-toA" class="btn">戦闘のユニットAに入れる</button><button type="button" id="s-toB" class="btn">戦闘のユニットBに入れる</button></div>
+<p class="note">加入後のレベルアップは、すべて今の兵種で上がった前提です。固定成長のためる値の初期値は個人の成長率としています。ドーピングアイテムの分は入りません。</p>
+</div></section>
+
+<section id="v-growth" class="band" hidden><div class="in">
 <h2>実際の成長率</h2>
 <p class="lead">成長率 = 個人の成長率 + 兵種の成長率 + 持ち物の補正 + スキルの効果。合計がマイナスなら0です。</p>
 <div class="ctl">
@@ -119,7 +141,7 @@ footer a{color:var(--blue)}
 </div></section>
 </main>
 <footer class="band"><div class="in">
-成長率データ：<a href="https://serenesforest.net/engage/characters/growth-rates/">Serenes Forest</a>。ゲーマチ、アプリメディア、天馬騎士団の表と照合済み。
+成長率：<a href="https://serenesforest.net/engage/characters/growth-rates/">Serenes Forest</a>（ゲーマチ、アプリメディア、天馬騎士団と照合）。基本値・補正値・上限・加入レベル：<a href="https://github.com/Xzonn/FireEmblemEngageData">Xzonn/FireEmblemEngageData</a>（ゲームの内部データ）。
 </div></footer>
 
 <script>
@@ -186,8 +208,31 @@ const battle=()=>{
   $("b-out").innerHTML=card(A,B,"A","B")+card(B,A,"B","A");
 };
 
-const views=["growth","fixed","battle"];
-const route=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:"growth";
+const DN={normal:"ノーマル",hard:"ハード",lunatic:"ルナティック"};
+const ST=[...S,["mov","移動"]];
+const status=()=>{
+  const u=U[$("s-unit").value],c=C[$("s-cls").value],d=$("s-diff").value,n=Math.max(0,Math.min(99,+$("s-n").value||0)),fx=$("s-mode").value==="fixed";
+  const jc=C.find(x=>x.name_en===u.join_class),lv=u.join_level-1+(jc.tier_rank===1?19:0);
+  const r=total(u,c,$("s-star").checked);
+  $("s-info").textContent=`${u.name_ja}は${jc.name_ja} Lv${u.join_level}で加入。レベル数は${lv}${jc.tier_rank===1?"（上級兵種なので+19）":""}。`;
+  const out={};
+  $("s-out").innerHTML=ST.map(([k,name])=>{
+    const g=u.growths[k]||0,own=u.offsets[d][k]+Math.round(g*lv/100);
+    const join=jc.bases[k]+own,cap=c.caps[k]+u.cap_mods[k],t=r[k]?.t||0;
+    let gain=0;
+    if(fx){let a=g;for(let i=0;i<n;i++){a+=t;if(a>=100){gain++;a-=100}}}else gain=Math.min(100,t)/100*n;
+    let now=c.bases[k]+own+gain,capped=now>=cap;if(capped)now=cap;
+    out[k]=Math.round(now);
+    const nv=fx||capped?String(now):now.toFixed(1);
+    return `<tr><td>${name}</td><td>${join}</td><td class="up">${nv}${capped?"（上限）":""}</td><td class="capd">${cap}</td><td>${k==="mov"?"−":t+"%"}</td></tr>`;
+  }).join("");
+  status.last=out;
+};
+const toBattle=s=>{const o=status.last;if(!o)return;for(const k of ["str","mag","dex","spd","def","res","lck","bld"])$(`b${s}-${k}`).value=o[k];battle();location.hash="battle"};
+$("s-toA").addEventListener("click",()=>toBattle("a"));$("s-toB").addEventListener("click",()=>toBattle("b"));
+
+const views=["status","growth","fixed","battle"];
+const route=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:"status";
   views.forEach(x=>{$("v-"+x).hidden=x!==v});
   document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v))};
 addEventListener("hashchange",route);route();
@@ -201,13 +246,17 @@ const boot=async()=>{
     U=u.units;C=c.classes;
   }catch(e){$("err").hidden=false;$("err").textContent="成長率データを読み込めませんでした。";return}
   const ul=x=>x.name_ja+(x.dlc?" DLC":"");
-  fillSel("g-unit",U,ul);fillSel("f-unit",U,ul);fillSel("g-cls",C,clsLabel);fillSel("f-cls",C,clsLabel);
+  fillSel("s-unit",U,ul);fillSel("s-cls",C,clsLabel);fillSel("g-unit",U,ul);fillSel("f-unit",U,ul);fillSel("g-cls",C,clsLabel);fillSel("f-cls",C,clsLabel);
   const ix=(list,en)=>String(list.findIndex(x=>x.name_en===en));
+  const syncCls=()=>{$("s-cls").value=ix(C,U[$("s-unit").value].join_class)};
+  $("s-unit").addEventListener("change",syncCls);
+  $("s-unit").value=ix(U,"Kagetsu");syncCls();
   $("g-unit").value=ix(U,"Kagetsu");$("g-cls").value=ix(C,"Swordmaster");
   $("f-unit").value=ix(U,"Jean");$("f-cls").value=ix(C,"Mage");
-  document.addEventListener("input",()=>{growth();fixed();battle()});
-  document.addEventListener("change",()=>{growth();fixed();battle()});
-  growth();fixed();battle();
+  const all=()=>{status();growth();fixed();battle()};
+  document.addEventListener("input",all);
+  document.addEventListener("change",all);
+  all();
   window.dispatchEvent(new Event("data-ready"));
 };
 boot();

@@ -1,6 +1,6 @@
 {
   "game": "ファイアーエムブレム エンゲージ",
-  "description": "個人成長率（%）。兵種成長率は含まない。 join_level/join_class=加入時、offsets=難易度別の個人の補正値、cap_mods=個人の上限補正。 initial_internal_level=加入時の内部レベル（レベルとの合計。加入レベル + ゲーム内部データの隠れた値）。内部レベルはここからレベルアップごとに1増え、クラスチェンジでは変わらない。",
+  "description": "個人成長率（%）。兵種成長率は含まない。 join_level/join_class=加入時、offsets=難易度別の個人の補正値、cap_mods=個人の上限補正。 initial_internal_level=加入時の内部レベル（レベルとの合計。加入レベル + ゲーム内部データの隠れた値）。内部レベルはここからレベルアップごとに1増え、クラスチェンジでは変わらない。 gender=性別（male/female。リュールはプレイヤーが選ぶのでselectable。ゲーム内部データのPerson.Genderから）。",
   "source": "https://serenesforest.net/engage/characters/growth-rates/",
   "stats": {
     "hp": "HP",
@@ -17,6 +17,7 @@
     {
       "name_ja": "リュール",
       "name_en": "Alear",
+      "gender": "selectable",
       "dlc": false,
       "pid": "PID_リュール",
       "join_level": 1,
@@ -87,6 +88,7 @@
     {
       "name_ja": "ヴァンドレ",
       "name_en": "Vander",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_ヴァンドレ",
       "join_level": 1,
@@ -157,6 +159,7 @@
     {
       "name_ja": "クラン",
       "name_en": "Clanne",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_クラン",
       "join_level": 1,
@@ -227,6 +230,7 @@
     {
       "name_ja": "フラン",
       "name_en": "Framme",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_フラン",
       "join_level": 1,
@@ -297,6 +301,7 @@
     {
       "name_ja": "アルフレッド",
       "name_en": "Alfred",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_アルフレッド",
       "join_level": 5,
@@ -367,6 +372,7 @@
     {
       "name_ja": "エーティエ",
       "name_en": "Etie",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_エーティエ",
       "join_level": 4,
@@ -437,6 +443,7 @@
     {
       "name_ja": "ブシュロン",
       "name_en": "Boucheron",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_ブシュロン",
       "join_level": 4,
@@ -507,6 +514,7 @@
     {
       "name_ja": "セリーヌ",
       "name_en": "Céline",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_セリーヌ",
       "join_level": 5,
@@ -577,6 +585,7 @@
     {
       "name_ja": "クロエ",
       "name_en": "Chloé",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_クロエ",
       "join_level": 6,
@@ -647,6 +656,7 @@
     {
       "name_ja": "ルイ",
       "name_en": "Louis",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_ルイ",
       "join_level": 6,
@@ -717,6 +727,7 @@
     {
       "name_ja": "ユナカ",
       "name_en": "Yunaka",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_ユナカ",
       "join_level": 6,
@@ -787,6 +798,7 @@
     {
       "name_ja": "スタルーク",
       "name_en": "Alcryst",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_スタルーク",
       "join_level": 10,
@@ -857,6 +869,7 @@
     {
       "name_ja": "シトリニカ",
       "name_en": "Citrinne",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_シトリニカ",
       "join_level": 10,
@@ -927,6 +940,7 @@
     {
       "name_ja": "ラピス",
       "name_en": "Lapis",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_ラピス",
       "join_level": 10,
@@ -997,6 +1011,7 @@
     {
       "name_ja": "ディアマンド",
       "name_en": "Diamant",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_ディアマンド",
       "join_level": 11,
@@ -1067,6 +1082,7 @@
     {
       "name_ja": "アンバー",
       "name_en": "Amber",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_アンバー",
       "join_level": 11,
@@ -1137,6 +1153,7 @@
     {
       "name_ja": "ジェーデ",
       "name_en": "Jade",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_ジェーデ",
       "join_level": 12,
@@ -1207,6 +1224,7 @@
     {
       "name_ja": "アイビー",
       "name_en": "Ivy",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_アイビー",
       "join_level": 17,
@@ -1277,6 +1295,7 @@
     {
       "name_ja": "カゲツ",
       "name_en": "Kagetsu",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_カゲツ",
       "join_level": 1,
@@ -1347,6 +1366,7 @@
     {
       "name_ja": "ゼルコバ",
       "name_en": "Zelkov",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_ゼルコバ",
       "join_level": 17,
@@ -1417,6 +1437,7 @@
     {
       "name_ja": "フォガート",
       "name_en": "Fogado",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_フォガート",
       "join_level": 17,
@@ -1487,6 +1508,7 @@
     {
       "name_ja": "パンドロ",
       "name_en": "Pandreo",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_パンドロ",
       "join_level": 1,
@@ -1557,6 +1579,7 @@
     {
       "name_ja": "ボネ",
       "name_en": "Bunet",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_ボネ",
       "join_level": 1,
@@ -1627,6 +1650,7 @@
     {
       "name_ja": "ミスティラ",
       "name_en": "Timerra",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_ミスティラ",
       "join_level": 18,
@@ -1697,6 +1721,7 @@
     {
       "name_ja": "パネトネ",
       "name_en": "Panette",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_パネトネ",
       "join_level": 1,
@@ -1767,6 +1792,7 @@
     {
       "name_ja": "メリン",
       "name_en": "Merrin",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_メリン",
       "join_level": 1,
@@ -1837,6 +1863,7 @@
     {
       "name_ja": "オルテンシア",
       "name_en": "Hortensia",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_オルテンシア",
       "join_level": 19,
@@ -1907,6 +1934,7 @@
     {
       "name_ja": "セアダス",
       "name_en": "Seadall",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_セアダス",
       "join_level": 15,
@@ -1977,6 +2005,7 @@
     {
       "name_ja": "ロサード",
       "name_en": "Rosado",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_ロサード",
       "join_level": 3,
@@ -2047,6 +2076,7 @@
     {
       "name_ja": "ゴルドマリー",
       "name_en": "Goldmary",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_ゴルドマリー",
       "join_level": 3,
@@ -2117,6 +2147,7 @@
     {
       "name_ja": "リンデン",
       "name_en": "Lindon",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_リンデン",
       "join_level": 5,
@@ -2187,6 +2218,7 @@
     {
       "name_ja": "ザフィーア",
       "name_en": "Saphir",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_ザフィーア",
       "join_level": 7,
@@ -2257,6 +2289,7 @@
     {
       "name_ja": "ヴェイル",
       "name_en": "Veyle",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_ヴェイル",
       "join_level": 35,
@@ -2327,6 +2360,7 @@
     {
       "name_ja": "モーヴ",
       "name_en": "Mauvier",
+      "gender": "male",
       "dlc": false,
       "pid": "PID_モーヴ",
       "join_level": 12,
@@ -2398,6 +2432,7 @@
     {
       "name_ja": "アンナ",
       "name_en": "Anna",
+      "gender": "female",
       "dlc": false,
       "pid": "PID_アンナ",
       "join_level": 5,
@@ -2468,6 +2503,7 @@
     {
       "name_ja": "ジャン",
       "name_en": "Jean",
+      "gender": "male",
       "dlc": false,
       "note": "専用スキル「天才」により兵種成長率が2倍になる",
       "pid": "PID_ジャン",
@@ -2539,6 +2575,7 @@
     {
       "name_ja": "エル",
       "name_en": "Nel",
+      "gender": "female",
       "dlc": true,
       "pid": "PID_エル",
       "join_level": 20,
@@ -2609,6 +2646,7 @@
     {
       "name_ja": "ラファール",
       "name_en": "Rafal",
+      "gender": "male",
       "dlc": true,
       "pid": "PID_ラファール",
       "join_level": 20,
@@ -2679,6 +2717,7 @@
     {
       "name_ja": "セレスティア",
       "name_en": "Zelestia",
+      "gender": "female",
       "dlc": true,
       "pid": "PID_セレスティア",
       "join_level": 20,
@@ -2749,6 +2788,7 @@
     {
       "name_ja": "グレゴリー",
       "name_en": "Gregory",
+      "gender": "male",
       "dlc": true,
       "pid": "PID_グレゴリー",
       "join_level": 1,
@@ -2820,6 +2860,7 @@
     {
       "name_ja": "マデリーン",
       "name_en": "Madeline",
+      "gender": "female",
       "dlc": true,
       "pid": "PID_マデリーン",
       "join_level": 1,

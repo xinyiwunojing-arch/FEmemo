@@ -2331,7 +2331,7 @@
       "pid": "PID_モーヴ",
       "join_level": 12,
       "join_class": "Royal Knight",
-      "internal_level": 0,
+      "internal_level": 20,
       "offsets": {
         "normal": {
           "hp": 7,
@@ -2392,7 +2392,8 @@
         "res": 45,
         "lck": 15,
         "bld": 15
-      }
+      },
+      "note": "内部データのユニットの値は0だが、上級職の兵種の値20が使われる（天馬騎士団の値から逆算）"
     },
     {
       "name_ja": "アンナ",
@@ -2752,7 +2753,7 @@
       "pid": "PID_グレゴリー",
       "join_level": 1,
       "join_class": "Sage",
-      "internal_level": 0,
+      "internal_level": 20,
       "offsets": {
         "normal": {
           "hp": 5,
@@ -2813,7 +2814,8 @@
         "res": 50,
         "lck": 25,
         "bld": 5
-      }
+      },
+      "note": "内部データのユニットの値は0だが、上級職の兵種の値20が使われる（天馬騎士団の値から逆算）"
     },
     {
       "name_ja": "マデリーン",
@@ -2822,7 +2824,7 @@
       "pid": "PID_マデリーン",
       "join_level": 1,
       "join_class": "General",
-      "internal_level": 0,
+      "internal_level": 20,
       "offsets": {
         "normal": {
           "hp": 4,
@@ -2883,7 +2885,8 @@
         "res": 25,
         "lck": 25,
         "bld": 10
-      }
+      },
+      "note": "内部データのユニットの値は0だが、上級職の兵種の値20が使われる（天馬騎士団の値から逆算）"
     }
   ],
   "cross_checked": [

@@ -26,6 +26,7 @@ h2{font-size:28px;line-height:1.1;margin:0 0 6px}
 .lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
 section[hidden]{display:none}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-bottom:22px}
+label[hidden]{display:none}
 label{display:grid;gap:4px;font-weight:700;font-size:14px}
 select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
 select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -93,6 +94,7 @@ footer a{color:var(--blue)}
 <p class="lead">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。上限 = 兵種の上限 + 個人の上限補正。兵種を変えると、兵種の基本値の差だけ変わります。加入後は、兵種ごとにレベルアップ回数を上から順に入れてください。</p>
 <div class="ctl">
 <label>ユニット<select id="s-unit"></select></label>
+<label id="s-gbox" hidden>性別<select id="s-gender"><option value="male">男性</option><option value="female">女性</option></select></label>
 <label>難易度<select id="s-diff"><option value="normal">ノーマル</option><option value="hard">ハード</option><option value="lunatic">ルナティック</option></select></label>
 <label>成長方式<select id="s-mode"><option value="fixed">固定</option><option value="exp">ランダム（期待値）</option></select></label>
 <span class="chk"><input type="checkbox" id="s-star"><label for="s-star" style="display:inline">星玉の加護</label></span>
@@ -226,9 +228,12 @@ const battle=()=>{
 
 const DN={normal:"ノーマル",hard:"ハード",lunatic:"ルナティック"};
 const ST=[...S,["mov","移動"]];
-const segRow=(i,cls,n)=>`<div class="seg" data-i="${i}"><span class="no">${i+1}</span><label>兵種<select id="s-cls-${i}">${clsOpts(U[$("s-unit").value],cls)}</select></label><label>回数<input type="number" id="s-n-${i}" min="0" max="99" value="${n}"></label>${i?`<button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目の兵種を消す">消す</button>`:"<span></span>"}<span class="lvl" id="s-lv-${i}"></span></div>`;
+const segRow=(i,cls,n)=>`<div class="seg" data-i="${i}"><span class="no">${i+1}</span><label>兵種<select id="s-cls-${i}">${clsOpts(sUnit(),cls)}</select></label><label>回数<input type="number" id="s-n-${i}" min="0" max="99" value="${n}"></label>${i?`<button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目の兵種を消す">消す</button>`:"<span></span>"}<span class="lvl" id="s-lv-${i}"></span></div>`;
 const segs=()=>[...document.querySelectorAll("#s-segs .seg")].map((e,i)=>({c:C[$("s-cls-"+i).value],n:Math.max(0,Math.min(99,+$("s-n-"+i).value||0))}));
-const setSegs=list=>{$("s-segs").innerHTML=list.map((x,i)=>segRow(i,x.cls,x.n)).join("")};
+// ステータス計算のユニット（リュールは性別欄の値を使う）
+const sUnit=()=>{const u=U[$("s-unit").value];return u.gender==="selectable"?{...u,gender:$("s-gender").value}:u};
+const setSegs=list=>{const u=sUnit(),j=String(C.findIndex(x=>x.name_en===u.join_class));
+  $("s-segs").innerHTML=list.map((x,i)=>segRow(i,canUse(u,C[x.cls])?x.cls:j,x.n)).join("")};
 const readSegs=()=>[...document.querySelectorAll("#s-segs .seg")].map((e,i)=>({cls:$("s-cls-"+i).value,n:$("s-n-"+i).value}));
 const status=()=>{
   const u=U[$("s-unit").value],d=$("s-diff").value,fx=$("s-mode").value==="fixed",star=$("s-star").checked,sg=segs();
@@ -277,7 +282,8 @@ const boot=async()=>{
   const ul=x=>x.name_ja+(x.dlc?" DLC":"");
   fillSel("s-unit",U,ul);fillSel("g-unit",U,ul);fillSel("f-unit",U,ul);
   const ix=(list,en)=>String(list.findIndex(x=>x.name_en===en));
-  const syncCls=()=>{setSegs([{cls:ix(C,U[$("s-unit").value].join_class),n:0}])};
+  const syncCls=()=>{$("s-gbox").hidden=U[$("s-unit").value].gender!=="selectable";setSegs([{cls:ix(C,U[$("s-unit").value].join_class),n:0}])};
+  $("s-gender").addEventListener("change",()=>setSegs(readSegs()));
   $("s-unit").addEventListener("change",syncCls);
   $("s-unit").value=ix(U,"Kagetsu");syncCls();
   $("s-add").addEventListener("click",()=>{const l=readSegs();l.push({cls:l[l.length-1].cls,n:0});setSegs(l);all();$("s-cls-"+(l.length-1)).focus()});

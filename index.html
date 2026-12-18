@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>エンゲージステータス計算</title>
-<meta name="claude:search" content="ファイアーエムブレム エンゲージのユニットと兵種とレベルを選んで、加入時のステータス、育てたあとのステータスと上限、実際の成長率、戦闘の命中率やダメージを計算するツール。赤い帯の下に能力ごとの表と横棒が並ぶ。ステータス計算機、成長率計算機、ダメージ計算機。">
+<meta name="claude:search" content="ファイアーエムブレム エンゲージのユニットと兵種とレベルを選んで、加入時のステータス、育てたあとのステータスと上限、固定成長とランダム成長でのレベルアップ、実際の成長率、戦闘の命中率やダメージを計算するツール。赤い帯の下に能力ごとの表と横棒が並ぶ。ステータス計算機、成長率計算機、ダメージ計算機。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -78,7 +78,7 @@ footer a{color:var(--blue)}
 <header class="band"><div class="in">
 <h1>エンゲージステータス計算</h1>
 <p>ユニット・兵種・レベルを選ぶと、ステータスと上限がわかります。成長率や戦闘の命中率・ダメージも計算できます。式は「ステータスの仕様」メモのとおりです。</p>
-<nav id="nav"><a href="#status">ステータス</a><a href="#growth">成長率</a><a href="#fixed">固定成長</a><a href="#battle">戦闘</a></nav>
+<nav id="nav"><a href="#status">ステータス</a><a href="#growth">成長率</a><a href="#fixed">レベルアップ</a><a href="#battle">戦闘</a></nav>
 </div></header>
 <main>
 <p id="err" class="band" hidden></p>
@@ -91,7 +91,7 @@ footer a{color:var(--blue)}
 <label>難易度<select id="s-diff"><option value="normal">ノーマル</option><option value="hard">ハード</option><option value="lunatic">ルナティック</option></select></label>
 <label>今の兵種<select id="s-cls"></select></label>
 <label>加入後のレベルアップ回数<input type="number" id="s-n" min="0" max="99" value="0"></label>
-<label>成長方式<select id="s-mode"><option value="exp">ランダム（期待値）</option><option value="fixed">固定</option></select></label>
+<label>成長方式<select id="s-mode"><option value="fixed">固定</option><option value="exp">ランダム（期待値）</option></select></label>
 <span class="chk"><input type="checkbox" id="s-star"><label for="s-star" style="display:inline">星玉の加護</label></span>
 </div>
 <p class="note" id="s-info"></p>
@@ -99,7 +99,7 @@ footer a{color:var(--blue)}
 <thead><tr><th>能力</th><th>加入時</th><th>今の値</th><th>上限</th><th>成長率</th></tr></thead>
 <tbody id="s-out"></tbody></table></div>
 <div class="key" style="margin-top:14px"><button type="button" id="s-toA" class="btn">戦闘のユニットAに入れる</button><button type="button" id="s-toB" class="btn">戦闘のユニットBに入れる</button></div>
-<p class="note">加入後のレベルアップは、すべて今の兵種で上がった前提です。固定成長のためる値の初期値は個人の成長率としています。ドーピングアイテムの分は入りません。</p>
+<p class="note">加入後のレベルアップは、すべて今の兵種で上がった前提です。ランダム成長では、上がる数の期待値を四捨五入しています。固定成長のためる値の初期値は個人の成長率としています。ドーピングアイテムの分は入りません。</p>
 </div></section>
 
 <section id="v-growth" class="band" hidden><div class="in">
@@ -117,17 +117,18 @@ footer a{color:var(--blue)}
 </div></section>
 
 <section id="v-fixed" class="band" hidden><div class="in">
-<h2>固定成長でのレベルアップ</h2>
-<p class="lead">能力ごとにためる値があり、レベルアップごとに成長率を足します。100以上になると能力が上がり、100を引きます（成長率が100%を超えて200以上たまると2上がります）。ためる値の初期値は個人の成長率です。</p>
+<h2>レベルアップで上がる数</h2>
+<p class="lead" id="f-lead"></p>
 <div class="ctl">
 <label>ユニット<select id="f-unit"></select></label>
 <label>兵種<select id="f-cls"></select></label>
 <label>レベルアップ回数<input type="number" id="f-n" min="0" max="99" value="9"></label>
+<label>成長方式<select id="f-mode"><option value="fixed">固定</option><option value="exp">ランダム（期待値）</option></select></label>
 <span class="chk"><input type="checkbox" id="f-star"><label for="f-star" style="display:inline">星玉の加護</label></span>
 </div>
-<details><summary>ためる値の今の値（空欄は個人の成長率）</summary><div class="items" id="f-acc"></div></details>
+<details id="f-accbox"><summary>ためる値の今の値（空欄は個人の成長率）</summary><div class="items" id="f-acc"></div></details>
 <div class="scroll"><table>
-<thead><tr><th>能力</th><th>成長率</th><th>上がる数</th><th>終わったときのためる値</th><th>ランダム成長の期待値</th></tr></thead>
+<thead id="f-head"></thead>
 <tbody id="f-out"></tbody></table></div>
 <p class="note">この回数のあいだ兵種を変えない前提です。上限に達した能力は上がらないので、上限は自分で確認してください。</p>
 </div></section>
@@ -176,12 +177,15 @@ const growth=()=>{
 
 const fixed=()=>{
   const u=U[$("f-unit").value],c=C[$("f-cls").value],n=Math.max(0,Math.min(99,+$("f-n").value||0));
-  const r=total(u,c,$("f-star").checked);
+  const r=total(u,c,$("f-star").checked),fx=$("f-mode").value==="fixed";
+  $("f-accbox").hidden=!fx;
+  $("f-lead").textContent=fx?"能力ごとにためる値があり、レベルアップごとに成長率を足します。100以上になると能力が上がり、100を引きます（200以上たまると2上がります）。ためる値の初期値は個人の成長率です。":"上がる数は、成長率×レベルアップ回数の期待値を四捨五入した値です。";
+  $("f-head").innerHTML=fx?"<tr><th>能力</th><th>成長率</th><th>上がる数</th><th>終わったときのためる値</th></tr>":"<tr><th>能力</th><th>成長率</th><th>上がる数</th><th>期待値</th></tr>";
   $("f-out").innerHTML=S.map(([k,name])=>{
+    if(!fx){const ex=r[k].t/100*n;return `<tr><td>${name}</td><td>${r[k].t}%</td><td class="up">+${Math.round(ex)}</td><td>${ex.toFixed(2)}</td></tr>`}
     const raw=$("fa-"+k).value;let a=raw===""?u.growths[k]:+raw,up=0;
     for(let i=0;i<n;i++){a+=r[k].t;up+=Math.floor(a/100);a%=100}
-    const ex=(r[k].t/100*n).toFixed(1);
-    return `<tr><td>${name}</td><td>${r[k].t}%</td><td class="up">+${up}</td><td>${a}</td><td>${ex}</td></tr>`;
+    return `<tr><td>${name}</td><td>${r[k].t}%</td><td class="up">+${up}</td><td>${a}</td></tr>`;
   }).join("");
 };
 
@@ -220,10 +224,10 @@ const status=()=>{
     const g=u.growths[k]||0,own=u.offsets[d][k]+Math.round(g*lv/100);
     const join=jc.bases[k]+own,cap=c.caps[k]+u.cap_mods[k],t=r[k]?.t||0;
     let gain=0;
-    if(fx){let a=g;for(let i=0;i<n;i++){a+=t;gain+=Math.floor(a/100);a%=100}}else gain=t/100*n;
+    if(fx){let a=g;for(let i=0;i<n;i++){a+=t;gain+=Math.floor(a/100);a%=100}}else gain=Math.round(t/100*n);
     let now=c.bases[k]+own+gain,capped=now>=cap;if(capped)now=cap;
     out[k]=Math.round(now);
-    const nv=fx||capped?String(now):now.toFixed(1);
+    const nv=String(now);
     return `<tr><td>${name}</td><td>${join}</td><td class="up">${nv}${capped?"（上限）":""}</td><td class="capd">${cap}</td><td>${k==="mov"?"−":t+"%"}</td></tr>`;
   }).join("");
   status.last=out;

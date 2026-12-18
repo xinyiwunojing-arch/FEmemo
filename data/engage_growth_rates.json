@@ -511,7 +511,7 @@
       }
     },
     {
-      "name_ja": "サフィ",
+      "name_ja": "ザフィーア",
       "name_en": "Saphir",
       "dlc": false,
       "growths": {
@@ -592,7 +592,7 @@
       "note": "専用スキル「天才」により兵種成長率が2倍になる"
     },
     {
-      "name_ja": "ネル",
+      "name_ja": "エル",
       "name_en": "Nel",
       "dlc": true,
       "growths": {
@@ -608,7 +608,7 @@
       }
     },
     {
-      "name_ja": "ラファール",
+      "name_ja": "イル",
       "name_en": "Rafal",
       "dlc": true,
       "growths": {
@@ -671,5 +671,9 @@
         "bld": 10
       }
     }
+  ],
+  "cross_checked": [
+    "https://gamerch.com/feengage/entry/629904",
+    "https://appmedia.jp/?p=76420558"
   ]
 }

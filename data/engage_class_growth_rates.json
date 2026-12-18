@@ -5,7 +5,7 @@
   "tiers": {
     "base": "下級職",
     "advanced": "上級職",
-    "special": "特殊職（昇格なし）"
+    "special": "特殊職"
   },
   "stats": {
     "hp": "HP",
@@ -57,7 +57,7 @@
       }
     },
     {
-      "name_ja": "邪竜ノ子",
+      "name_ja": "邪竜ノ娘",
       "name_en": "Fell Child",
       "tier": "special",
       "dlc": false,
@@ -74,7 +74,7 @@
       }
     },
     {
-      "name_ja": "ノーブル（アヴニール系）",
+      "name_ja": "ノーブル（槍）",
       "name_en": "Noble (Avenir)",
       "tier": "base",
       "dlc": false,
@@ -111,7 +111,7 @@
       }
     },
     {
-      "name_ja": "ノーブル（ヴィダム系）",
+      "name_ja": "ノーブル（魔）",
       "name_en": "Noble (Vidame)",
       "tier": "base",
       "dlc": false,
@@ -131,7 +131,7 @@
       }
     },
     {
-      "name_ja": "ヴィダム",
+      "name_ja": "フロラージュ",
       "name_en": "Vidame",
       "tier": "advanced",
       "dlc": false,
@@ -148,7 +148,7 @@
       }
     },
     {
-      "name_ja": "ロード（サクセサー系）",
+      "name_ja": "ロード（剣）",
       "name_en": "Lord (Successeur)",
       "tier": "base",
       "dlc": false,
@@ -168,7 +168,7 @@
       }
     },
     {
-      "name_ja": "サクセサー",
+      "name_ja": "スュクセサール",
       "name_en": "Successeur",
       "tier": "advanced",
       "dlc": false,
@@ -185,7 +185,7 @@
       }
     },
     {
-      "name_ja": "ロード（ティラユール系）",
+      "name_ja": "ロード（弓）",
       "name_en": "Lord (Tireur d'élite)",
       "tier": "base",
       "dlc": false,
@@ -222,7 +222,7 @@
       }
     },
     {
-      "name_ja": "ウイングタマー（リンドブルム系）",
+      "name_ja": "テイマー（竜）",
       "name_en": "Wing Tamer (Lindwurm)",
       "tier": "base",
       "dlc": false,
@@ -259,7 +259,7 @@
       }
     },
     {
-      "name_ja": "ウイングタマー（スレイプニル系）",
+      "name_ja": "テイマー（飛）",
       "name_en": "Wing Tamer (Sleipnir Rider)",
       "tier": "base",
       "dlc": false,
@@ -296,7 +296,7 @@
       }
     },
     {
-      "name_ja": "センチネル（ピッチフォーク系）",
+      "name_ja": "ヴィジランテ（槍）",
       "name_en": "Sentinel (Picket)",
       "tier": "base",
       "dlc": false,
@@ -333,7 +333,7 @@
       }
     },
     {
-      "name_ja": "センチネル（クピードー系）",
+      "name_ja": "ヴィジランテ（弓）",
       "name_en": "Sentinel (Cupido)",
       "tier": "base",
       "dlc": false,
@@ -408,7 +408,7 @@
       }
     },
     {
-      "name_ja": "勇者",
+      "name_ja": "ブレイブヒーロー",
       "name_en": "Hero",
       "tier": "advanced",
       "dlc": false,
@@ -501,7 +501,7 @@
       }
     },
     {
-      "name_ja": "バーサーカー",
+      "name_ja": "ベルセルク",
       "name_en": "Berserker",
       "tier": "advanced",
       "dlc": false,
@@ -1014,7 +1014,7 @@
       }
     },
     {
-      "name_ja": "踊り子",
+      "name_ja": "ダンサー",
       "name_en": "Dancer",
       "tier": "special",
       "dlc": false,
@@ -1031,7 +1031,7 @@
       }
     },
     {
-      "name_ja": "邪竜ノ子（ネル）",
+      "name_ja": "邪竜ノ娘（エル）",
       "name_en": "Fell Child (Nel)",
       "tier": "special",
       "dlc": true,
@@ -1048,7 +1048,7 @@
       }
     },
     {
-      "name_ja": "邪竜ノ子（ラファール）",
+      "name_ja": "邪竜ノ子（イル）",
       "name_en": "Fell Child (Rafal)",
       "tier": "special",
       "dlc": true,
@@ -1082,9 +1082,9 @@
       }
     },
     {
-      "name_ja": "エンチャンター",
+      "name_ja": "エンチャント",
       "name_en": "Enchanter",
-      "tier": "special",
+      "tier": "advanced",
       "dlc": true,
       "growths": {
         "hp": 5,
@@ -1101,7 +1101,7 @@
     {
       "name_ja": "マージカノン",
       "name_en": "Mage Cannoneer",
-      "tier": "special",
+      "tier": "advanced",
       "dlc": true,
       "growths": {
         "hp": 15,
@@ -1115,5 +1115,9 @@
         "bld": 10
       }
     }
+  ],
+  "cross_checked": [
+    "https://gamerch.com/feengage/entry/629904",
+    "https://appmedia.jp/?p=76421329"
   ]
 }

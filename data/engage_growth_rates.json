@@ -1,6 +1,6 @@
 {
   "game": "ファイアーエムブレム エンゲージ",
-  "description": "個人成長率（%）。兵種成長率は含まない。 join_level/join_class=加入時、offsets=難易度別の個人の補正値、cap_mods=個人の上限補正。 internal_level=加入時の内部レベル（ゲーム内部データの値。Serenes Forestではモーヴ・グレゴリー・マデリーンが20）。",
+  "description": "個人成長率（%）。兵種成長率は含まない。 join_level/join_class=加入時、offsets=難易度別の個人の補正値、cap_mods=個人の上限補正。 internal_level=加入時の内部レベル（ゲーム内部データの値）。",
   "source": "https://serenesforest.net/engage/characters/growth-rates/",
   "stats": {
     "hp": "HP",

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エンゲージ成長率計算</title>
+<meta name="claude:search" content="ファイアーエムブレム エンゲージのユニットと兵種を選んで、実際の成長率、固定成長でのレベルアップ、戦闘の命中率やダメージを計算するツール。赤い帯の下に能力ごとの横棒グラフと入力欄が並ぶ。成長率計算機、ステータス計算機、ダメージ計算機。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#17121a,#f3eef0);--mute:light-dark(#5e5660,#b4a9ae);--line:light-dark(#e6dfe2,#352c31);--red:#a3122a;--redk:light-dark(#a3122a,#e0485e);--blue:light-dark(#1f6fd1,#5aa8ff);--field:light-dark(#f6f2f3,#1f191c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--red);color:#fff}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:900}
+header p{margin:0;max-width:62ch;color:#ffe3e8}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+nav a{color:#fff;text-decoration:none;border:2px solid #ffffff80;border-radius:999px;padding:8px 18px;min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+nav a[aria-current]{background:#fff;color:var(--red);border-color:#fff}
+h2{font-size:28px;line-height:1.1;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
+section[hidden]{display:none}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-bottom:22px}
+label{display:grid;gap:4px;font-weight:700;font-size:14px}
+select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700}
+.chk input{width:22px;height:22px;accent-color:var(--red)}
+.note{font-size:14px;color:var(--mute);margin:6px 0 0}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:4em minmax(0,1fr) 4.5em;gap:12px;align-items:center}
+.row b{font-size:15px}
+.bar{height:30px;background:var(--field);border-radius:6px;display:flex;overflow:hidden;position:relative}
+.bar i{display:block;height:100%}
+.bar .p{background:var(--red)}.bar .c{background:var(--blue)}.bar .x{background:light-dark(#d9a400,#e8c13a)}
+.bar .m{position:absolute;left:calc(100%/1.5);top:0;bottom:0;border-left:2px dashed var(--mute)}
+.row .t{font-size:22px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+.row .d{grid-column:2/4;font-size:13px;color:var(--mute);margin-top:-4px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 12px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:8px}
+details{margin:0 0 22px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:14px;color:var(--mute)}
+td.up{color:var(--redk);font-weight:900;font-size:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px}
+fieldset{border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:0}
+legend{font-weight:900;padding:0 6px;font-size:18px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:24px}
+.card{background:var(--field);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 10px;font-size:18px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.big div{display:grid}
+.big small{color:var(--mute);font-size:13px}
+.big strong{font-size:clamp(28px,5vw,40px);line-height:1.1;font-weight:900;font-variant-numeric:tabular-nums}
+.big .hit strong{color:var(--redk)}
+.card ul{margin:12px 0 0;padding-left:1.2em;font-size:14px;color:var(--mute)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer a{color:var(--blue)}
+#err{color:var(--redk);font-weight:700}
+@media(max-width:600px){table{font-size:13px}.row{grid-template-columns:3.2em minmax(0,1fr) 3.6em;gap:8px}.row .t{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>エンゲージ成長率計算</h1>
+<p>ユニットと兵種を選ぶと、実際の成長率と固定成長での伸びがわかります。戦闘の命中率やダメージも計算できます。式は「ステータスの仕様」メモのとおりです。</p>
+<nav id="nav"><a href="#growth">成長率</a><a href="#fixed">固定成長</a><a href="#battle">戦闘</a></nav>
+</div></header>
+<main>
+<p id="err" class="band" hidden></p>
+
+<section id="v-growth" class="band"><div class="in">
+<h2>実際の成長率</h2>
+<p class="lead">成長率 = 個人の成長率 + 兵種の成長率 + 持ち物の補正 + スキルの効果。合計がマイナスなら0です。</p>
+<div class="ctl">
+<label>ユニット<select id="g-unit"></select></label>
+<label>兵種<select id="g-cls"></select></label>
+<div><span class="chk"><input type="checkbox" id="g-star"><label for="g-star" style="display:inline">星玉の加護（全能力+15%）</label></span>
+<p class="note" id="g-jean"></p></div>
+</div>
+<details id="g-itemsbox"><summary>持ち物の補正（%）</summary><div class="items" id="g-items"></div></details>
+<div class="key"><span style="--c:var(--red)">個人</span><span style="--c:var(--blue)">兵種</span><span style="--c:#d9a400">持ち物・スキル</span><span>点線 = 100%</span></div>
+<div class="rows" id="g-out"></div>
+</div></section>
+
+<section id="v-fixed" class="band" hidden><div class="in">
+<h2>固定成長でのレベルアップ</h2>
+<p class="lead">能力ごとにためる値があり、レベルアップごとに成長率を足します。100以上になると能力が1上がり、100を引きます。ためる値の初期値は個人の成長率です。</p>
+<div class="ctl">
+<label>ユニット<select id="f-unit"></select></label>
+<label>兵種<select id="f-cls"></select></label>
+<label>レベルアップ回数<input type="number" id="f-n" min="0" max="99" value="9"></label>
+<span class="chk"><input type="checkbox" id="f-star"><label for="f-star" style="display:inline">星玉の加護</label></span>
+</div>
+<details><summary>ためる値の今の値（空欄は個人の成長率）</summary><div class="items" id="f-acc"></div></details>
+<div class="scroll"><table>
+<thead><tr><th>能力</th><th>成長率</th><th>上がる数</th><th>終わったときのためる値</th><th>ランダム成長の期待値</th></tr></thead>
+<tbody id="f-out"></tbody></table></div>
+<p class="note">この回数のあいだ兵種を変えない前提です。上限に達した能力は上がらないので、上限は自分で確認してください。</p>
+</div></section>
+
+<section id="v-battle" class="band" hidden><div class="in">
+<h2>戦闘の計算</h2>
+<p class="lead">ステータスと武器を入れると、攻撃速度・命中率・必殺率・ダメージ・追撃が出ます。÷2は切り捨てです。</p>
+<div class="two" id="b-sides"></div>
+<p class="note">最初に入っている数値は計算例です。</p>
+<div class="vs" id="b-out"></div>
+</div></section>
+</main>
+<footer class="band"><div class="in">
+成長率データ：<a href="https://serenesforest.net/engage/characters/growth-rates/">Serenes Forest</a>。ゲーマチ、アプリメディア、天馬騎士団の表と照合済み。
+</div></footer>
+
+<script>
+{
+const S=[["hp","HP"],["str","力"],["mag","魔力"],["dex","技"],["spd","速さ"],["def","守備"],["res","魔防"],["lck","幸運"],["bld","体格"]];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let U=[],C=[];
+
+const total=(u,c,star,items)=>{
+  const out={};
+  for(const [k] of S){
+    const p=u.growths[k],cl=c.growths[k]*(u.name_en==="Jean"?2:1),x=(items?.[k]||0)+(star?15:0);
+    out[k]={p,c:cl,x,t:Math.max(0,p+cl+x)};
+  }
+  return out;
+};
+
+const fillSel=(id,list,label)=>{$(id).innerHTML=list.map((x,i)=>`<option value="${i}">${esc(label(x))}</option>`).join("")};
+const clsLabel=c=>c.name_ja+(c.exclusive_to?`（${c.exclusive_to}）`:"")+(c.dlc?" DLC":"");
+
+const growth=()=>{
+  const u=U[$("g-unit").value],c=C[$("g-cls").value];
+  const items={};for(const [k] of S)items[k]=+$("gi-"+k).value||0;
+  const r=total(u,c,$("g-star").checked,items);
+  $("g-jean").textContent=u.name_en==="Jean"?"ジャンは努力の才で兵種の成長率が2倍です。":"";
+  $("g-out").innerHTML=S.map(([k,n])=>{
+    const v=r[k],w=a=>Math.max(0,a)/150*100;
+    return `<div class="row"><b>${n}</b><div class="bar"><i class="p" style="width:${w(v.p)}%"></i><i class="c" style="width:${w(v.c)}%"></i><i class="x" style="width:${w(v.x)}%"></i><span class="m"></span></div><span class="t">${v.t}%</span><span class="d">${v.p} + ${v.c}${v.x?` + ${v.x}`:""}</span></div>`;
+  }).join("");
+};
+
+const fixed=()=>{
+  const u=U[$("f-unit").value],c=C[$("f-cls").value],n=Math.max(0,Math.min(99,+$("f-n").value||0));
+  const r=total(u,c,$("f-star").checked);
+  $("f-out").innerHTML=S.map(([k,name])=>{
+    const raw=$("fa-"+k).value;let a=raw===""?u.growths[k]:+raw,up=0;
+    for(let i=0;i<n;i++){a+=r[k].t;if(a>=100){up++;a-=100}}
+    const ex=(Math.min(100,r[k].t)/100*n).toFixed(1);
+    return `<tr><td>${name}</td><td>${r[k].t}%</td><td class="up">+${up}</td><td>${a}</td><td>${ex}</td></tr>`;
+  }).join("");
+};
+
+const BF=[["str","力",30],["mag","魔力",10],["dex","技",25],["spd","速さ",28],["def","守備",15],["res","魔防",10],["lck","幸運",20],["bld","体格",9],["mt","武器の威力",11],["wt","武器の重さ",10],["whit","武器の命中",85],["wcrt","武器の必殺",0],["wavo","武器の回避",0],["wddg","武器の必避",0],["shit","支援の命中",0],["savo","支援の回避",0],["scrt","支援の必殺",0],["sddg","支援の必避",0],["tavo","地形の回避",0],["tdef","地形の防御",0]];
+const B2={str:22,mag:5,dex:18,spd:20,def:20,res:8,lck:10,bld:12,mt:8,wt:8,whit:90,tavo:0,tdef:0};
+$("b-sides").innerHTML=["a","b"].map(s=>`<fieldset><legend>${s==="a"?"ユニットA":"ユニットB"}</legend>
+<span class="chk"><input type="checkbox" id="b${s}-magic"><label for="b${s}-magic" style="display:inline">魔法で攻撃する</label></span>
+<div class="g">${BF.map(([k,n,v])=>`<label>${n}<input type="number" id="b${s}-${k}" value="${s==="a"?v:(B2[k]??v)}"></label>`).join("")}</div></fieldset>`).join("");
+
+const side=s=>{const o={};for(const [k] of BF)o[k]=+$(`b${s}-${k}`).value||0;o.magic=$(`b${s}-magic`).checked;
+  o.as=o.spd-Math.max(o.wt-o.bld,0);
+  o.atk=(o.magic?o.mag:o.str)+o.mt;
+  o.hit=o.dex*2+Math.floor(o.lck/2)+o.whit+o.shit;
+  o.avo=o.as*2+Math.floor(o.lck/2)+o.wavo+o.savo+o.tavo;
+  o.crt=Math.floor(o.dex/2)+o.wcrt+o.scrt;
+  o.ddg=o.lck+o.wddg+o.sddg;return o};
+const clamp=x=>Math.max(0,Math.min(100,x));
+const battle=()=>{
+  const A=side("a"),B=side("b");
+  const card=(x,y,nx,ny)=>{
+    const dmg=Math.max(x.atk-((x.magic?y.res:y.def)+y.tdef),0),hit=clamp(x.hit-y.avo),crt=clamp(x.crt-y.ddg),dbl=x.as-y.as>=5;
+    return `<div class="card"><h3>${nx} → ${ny}</h3><div class="big"><div><small>ダメージ</small><strong>${dmg}${dbl?"×2":""}</strong></div><div class="hit"><small>命中率</small><strong>${hit}%</strong></div><div><small>必殺率</small><strong>${crt}%</strong></div></div>
+<ul><li>攻撃速度 ${x.as}（相手 ${y.as}）${dbl?"：追撃あり":"：追撃なし"}</li><li>攻撃力 ${x.atk}／命中 ${x.hit}／必殺 ${x.crt}</li><li>回避 ${x.avo}／必避 ${x.ddg}</li><li>必殺が出るとダメージ ${dmg*3}</li></ul></div>`};
+  $("b-out").innerHTML=card(A,B,"A","B")+card(B,A,"B","A");
+};
+
+const views=["growth","fixed","battle"];
+const route=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:"growth";
+  views.forEach(x=>{$("v-"+x).hidden=x!==v});
+  document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v))};
+addEventListener("hashchange",route);route();
+
+$("g-items").innerHTML=S.map(([k,n])=>`<label>${n}<input type="number" id="gi-${k}" value="0"></label>`).join("");
+$("f-acc").innerHTML=S.map(([k,n])=>`<label>${n}<input type="number" id="fa-${k}" min="0" max="99"></label>`).join("");
+
+const boot=async()=>{
+  try{
+    const [u,c]=await Promise.all(["data/engage_growth_rates.json","data/engage_class_growth_rates.json"].map(p=>fetch(p).then(r=>{if(!r.ok)throw new Error(p);return r.json()})));
+    U=u.units;C=c.classes;
+  }catch(e){$("err").hidden=false;$("err").textContent="成長率データを読み込めませんでした。";return}
+  const ul=x=>x.name_ja+(x.dlc?" DLC":"");
+  fillSel("g-unit",U,ul);fillSel("f-unit",U,ul);fillSel("g-cls",C,clsLabel);fillSel("f-cls",C,clsLabel);
+  const ix=(list,en)=>String(list.findIndex(x=>x.name_en===en));
+  $("g-unit").value=ix(U,"Kagetsu");$("g-cls").value=ix(C,"Swordmaster");
+  $("f-unit").value=ix(U,"Jean");$("f-cls").value=ix(C,"Mage");
+  document.addEventListener("input",()=>{growth();fixed();battle()});
+  document.addEventListener("change",()=>{growth();fixed();battle()});
+  growth();fixed();battle();
+  window.dispatchEvent(new Event("data-ready"));
+};
+boot();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('data-ready',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

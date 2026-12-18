@@ -27,6 +27,7 @@
       "promotes_to": [
         "Divine Dragon"
       ],
+      "exclusive_to": "リュール",
       "growths": {
         "hp": 10,
         "str": 10,
@@ -44,6 +45,7 @@
       "name_en": "Divine Dragon",
       "tier": "advanced",
       "dlc": false,
+      "exclusive_to": "リュール",
       "growths": {
         "hp": 10,
         "str": 10,
@@ -61,6 +63,7 @@
       "name_en": "Fell Child",
       "tier": "special",
       "dlc": false,
+      "exclusive_to": "ヴェイル",
       "growths": {
         "hp": 10,
         "str": 10,
@@ -81,6 +84,7 @@
       "promotes_to": [
         "Avenir"
       ],
+      "exclusive_to": "アルフレッド",
       "growths": {
         "hp": 15,
         "str": 15,
@@ -98,6 +102,7 @@
       "name_en": "Avenir",
       "tier": "advanced",
       "dlc": false,
+      "exclusive_to": "アルフレッド",
       "growths": {
         "hp": 15,
         "str": 15,
@@ -118,6 +123,7 @@
       "promotes_to": [
         "Vidame"
       ],
+      "exclusive_to": "セリーヌ",
       "growths": {
         "hp": 0,
         "str": 5,
@@ -135,6 +141,7 @@
       "name_en": "Vidame",
       "tier": "advanced",
       "dlc": false,
+      "exclusive_to": "セリーヌ",
       "growths": {
         "hp": 5,
         "str": 10,
@@ -155,6 +162,7 @@
       "promotes_to": [
         "Successeur"
       ],
+      "exclusive_to": "ディアマンド",
       "growths": {
         "hp": 15,
         "str": 20,
@@ -172,6 +180,7 @@
       "name_en": "Successeur",
       "tier": "advanced",
       "dlc": false,
+      "exclusive_to": "ディアマンド",
       "growths": {
         "hp": 15,
         "str": 20,
@@ -192,6 +201,7 @@
       "promotes_to": [
         "Tireur d'élite"
       ],
+      "exclusive_to": "スタルーク",
       "growths": {
         "hp": 10,
         "str": 10,
@@ -209,6 +219,7 @@
       "name_en": "Tireur d'élite",
       "tier": "advanced",
       "dlc": false,
+      "exclusive_to": "スタルーク",
       "growths": {
         "hp": 10,
         "str": 10,
@@ -229,6 +240,7 @@
       "promotes_to": [
         "Lindwurm"
       ],
+      "exclusive_to": "アイビー",
       "growths": {
         "hp": 5,
         "str": 0,
@@ -246,6 +258,7 @@
       "name_en": "Lindwurm",
       "tier": "advanced",
       "dlc": false,
+      "exclusive_to": "アイビー",
       "growths": {
         "hp": 5,
         "str": 0,
@@ -266,6 +279,7 @@
       "promotes_to": [
         "Sleipnir Rider"
       ],
+      "exclusive_to": "オルテンシア",
       "growths": {
         "hp": 0,
         "str": 0,
@@ -283,6 +297,7 @@
       "name_en": "Sleipnir Rider",
       "tier": "advanced",
       "dlc": false,
+      "exclusive_to": "オルテンシア",
       "growths": {
         "hp": 0,
         "str": 0,
@@ -303,6 +318,7 @@
       "promotes_to": [
         "Picket"
       ],
+      "exclusive_to": "ミスティラ",
       "growths": {
         "hp": 10,
         "str": 10,
@@ -320,6 +336,7 @@
       "name_en": "Picket",
       "tier": "advanced",
       "dlc": false,
+      "exclusive_to": "ミスティラ",
       "growths": {
         "hp": 10,
         "str": 15,
@@ -340,6 +357,7 @@
       "promotes_to": [
         "Cupido"
       ],
+      "exclusive_to": "フォガート",
       "growths": {
         "hp": 10,
         "str": 5,
@@ -357,6 +375,7 @@
       "name_en": "Cupido",
       "tier": "advanced",
       "dlc": false,
+      "exclusive_to": "フォガート",
       "growths": {
         "hp": 10,
         "str": 5,
@@ -541,8 +560,7 @@
       "dlc": false,
       "promotes_to": [
         "Sniper",
-        "Bow Knight",
-        "Warrior"
+        "Bow Knight"
       ],
       "growths": {
         "hp": 10,
@@ -694,9 +712,7 @@
       "dlc": false,
       "promotes_to": [
         "Paladin",
-        "Wolf Knight",
-        "Great Knight",
-        "Bow Knight"
+        "Wolf Knight"
       ],
       "growths": {
         "hp": 10,
@@ -717,9 +733,7 @@
       "dlc": false,
       "promotes_to": [
         "Paladin",
-        "Wolf Knight",
-        "Great Knight",
-        "Royal Knight"
+        "Wolf Knight"
       ],
       "growths": {
         "hp": 10,
@@ -740,8 +754,7 @@
       "dlc": false,
       "promotes_to": [
         "Paladin",
-        "Wolf Knight",
-        "Great Knight"
+        "Wolf Knight"
       ],
       "growths": {
         "hp": 10,
@@ -1018,6 +1031,7 @@
       "name_en": "Dancer",
       "tier": "special",
       "dlc": false,
+      "exclusive_to": "セアダス",
       "growths": {
         "hp": 5,
         "str": 10,
@@ -1035,6 +1049,7 @@
       "name_en": "Fell Child (Nel)",
       "tier": "special",
       "dlc": true,
+      "exclusive_to": "エル",
       "growths": {
         "hp": 10,
         "str": 15,
@@ -1048,10 +1063,11 @@
       }
     },
     {
-      "name_ja": "邪竜ノ子（イル）",
+      "name_ja": "邪竜ノ子（ラファール）",
       "name_en": "Fell Child (Rafal)",
       "tier": "special",
       "dlc": true,
+      "exclusive_to": "ラファール",
       "growths": {
         "hp": 15,
         "str": 20,
@@ -1069,6 +1085,7 @@
       "name_en": "Melusine",
       "tier": "special",
       "dlc": true,
+      "exclusive_to": "セレスティア",
       "growths": {
         "hp": 10,
         "str": 10,
@@ -1118,6 +1135,7 @@
   ],
   "cross_checked": [
     "https://gamerch.com/feengage/entry/629904",
-    "https://appmedia.jp/?p=76421329"
+    "https://appmedia.jp/?p=76421329",
+    "https://www.pegasusknight.com/wiki/fe17/%E5%85%B5%E7%A8%AE/%E5%85%B5%E7%A8%AE%E6%88%90%E9%95%B7%E7%8E%87"
   ]
 }

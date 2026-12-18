@@ -1,0 +1,1119 @@
+{
+  "game": "ファイアーエムブレム エンゲージ",
+  "description": "兵種成長率（%）。ユニットの個人成長率に加算して実際の成長率になる。敵ユニットの成長率とは異なる。空欄は0として記録。",
+  "source": "https://serenesforest.net/engage/classes/growth-rates/",
+  "tiers": {
+    "base": "下級職",
+    "advanced": "上級職",
+    "special": "特殊職（昇格なし）"
+  },
+  "stats": {
+    "hp": "HP",
+    "str": "力",
+    "mag": "魔力",
+    "dex": "技",
+    "spd": "速さ",
+    "def": "守備",
+    "res": "魔防",
+    "lck": "幸運",
+    "bld": "体格"
+  },
+  "classes": [
+    {
+      "name_ja": "神竜ノ子",
+      "name_en": "Dragon Child",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Divine Dragon"
+      ],
+      "growths": {
+        "hp": 10,
+        "str": 10,
+        "mag": 0,
+        "dex": 10,
+        "spd": 15,
+        "def": 10,
+        "res": 10,
+        "lck": 5,
+        "bld": 5
+      }
+    },
+    {
+      "name_ja": "神竜ノ王",
+      "name_en": "Divine Dragon",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 10,
+        "str": 10,
+        "mag": 0,
+        "dex": 10,
+        "spd": 15,
+        "def": 15,
+        "res": 15,
+        "lck": 10,
+        "bld": 5
+      }
+    },
+    {
+      "name_ja": "邪竜ノ子",
+      "name_en": "Fell Child",
+      "tier": "special",
+      "dlc": false,
+      "growths": {
+        "hp": 10,
+        "str": 10,
+        "mag": 25,
+        "dex": 10,
+        "spd": 5,
+        "def": 10,
+        "res": 25,
+        "lck": 0,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ノーブル（アヴニール系）",
+      "name_en": "Noble (Avenir)",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Avenir"
+      ],
+      "growths": {
+        "hp": 15,
+        "str": 15,
+        "mag": 0,
+        "dex": 5,
+        "spd": 5,
+        "def": 20,
+        "res": 5,
+        "lck": 15,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "アヴニール",
+      "name_en": "Avenir",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 15,
+        "str": 15,
+        "mag": 0,
+        "dex": 5,
+        "spd": 10,
+        "def": 25,
+        "res": 5,
+        "lck": 20,
+        "bld": 5
+      }
+    },
+    {
+      "name_ja": "ノーブル（ヴィダム系）",
+      "name_en": "Noble (Vidame)",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Vidame"
+      ],
+      "growths": {
+        "hp": 0,
+        "str": 5,
+        "mag": 10,
+        "dex": 5,
+        "spd": 5,
+        "def": 5,
+        "res": 10,
+        "lck": 20,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ヴィダム",
+      "name_en": "Vidame",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 5,
+        "str": 10,
+        "mag": 15,
+        "dex": 5,
+        "spd": 5,
+        "def": 5,
+        "res": 15,
+        "lck": 20,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ロード（サクセサー系）",
+      "name_en": "Lord (Successeur)",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Successeur"
+      ],
+      "growths": {
+        "hp": 15,
+        "str": 20,
+        "mag": 0,
+        "dex": 10,
+        "spd": 10,
+        "def": 10,
+        "res": 0,
+        "lck": 5,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "サクセサー",
+      "name_en": "Successeur",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 15,
+        "str": 20,
+        "mag": 0,
+        "dex": 10,
+        "spd": 15,
+        "def": 15,
+        "res": 0,
+        "lck": 10,
+        "bld": 5
+      }
+    },
+    {
+      "name_ja": "ロード（ティラユール系）",
+      "name_en": "Lord (Tireur d'élite)",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Tireur d'élite"
+      ],
+      "growths": {
+        "hp": 10,
+        "str": 10,
+        "mag": 0,
+        "dex": 25,
+        "spd": 10,
+        "def": 10,
+        "res": 0,
+        "lck": 5,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ティラユール",
+      "name_en": "Tireur d'élite",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 10,
+        "str": 10,
+        "mag": 0,
+        "dex": 30,
+        "spd": 10,
+        "def": 15,
+        "res": 5,
+        "lck": 5,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ウイングタマー（リンドブルム系）",
+      "name_en": "Wing Tamer (Lindwurm)",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Lindwurm"
+      ],
+      "growths": {
+        "hp": 5,
+        "str": 0,
+        "mag": 20,
+        "dex": 0,
+        "spd": 0,
+        "def": 10,
+        "res": 20,
+        "lck": 0,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "リンドブルム",
+      "name_en": "Lindwurm",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 5,
+        "str": 0,
+        "mag": 25,
+        "dex": 5,
+        "spd": 0,
+        "def": 15,
+        "res": 25,
+        "lck": 0,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ウイングタマー（スレイプニル系）",
+      "name_en": "Wing Tamer (Sleipnir Rider)",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Sleipnir Rider"
+      ],
+      "growths": {
+        "hp": 0,
+        "str": 0,
+        "mag": 15,
+        "dex": 10,
+        "spd": 10,
+        "def": 0,
+        "res": 25,
+        "lck": 10,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "スレイプニル",
+      "name_en": "Sleipnir Rider",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 0,
+        "str": 0,
+        "mag": 20,
+        "dex": 15,
+        "spd": 15,
+        "def": 0,
+        "res": 30,
+        "lck": 15,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "センチネル（ピッチフォーク系）",
+      "name_en": "Sentinel (Picket)",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Picket"
+      ],
+      "growths": {
+        "hp": 10,
+        "str": 10,
+        "mag": 0,
+        "dex": 10,
+        "spd": 5,
+        "def": 20,
+        "res": 0,
+        "lck": 5,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ピッチフォーク",
+      "name_en": "Picket",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 10,
+        "str": 15,
+        "mag": 0,
+        "dex": 10,
+        "spd": 10,
+        "def": 20,
+        "res": 5,
+        "lck": 5,
+        "bld": 5
+      }
+    },
+    {
+      "name_ja": "センチネル（クピードー系）",
+      "name_en": "Sentinel (Cupido)",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Cupido"
+      ],
+      "growths": {
+        "hp": 10,
+        "str": 5,
+        "mag": 0,
+        "dex": 15,
+        "spd": 15,
+        "def": 5,
+        "res": 15,
+        "lck": 0,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "クピードー",
+      "name_en": "Cupido",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 10,
+        "str": 5,
+        "mag": 5,
+        "dex": 20,
+        "spd": 20,
+        "def": 5,
+        "res": 20,
+        "lck": 0,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ソードファイター",
+      "name_en": "Sword Fighter",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Swordmaster",
+        "Hero"
+      ],
+      "growths": {
+        "hp": 10,
+        "str": 10,
+        "mag": 0,
+        "dex": 15,
+        "spd": 20,
+        "def": 0,
+        "res": 15,
+        "lck": 10,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ソードマスター",
+      "name_en": "Swordmaster",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 10,
+        "str": 10,
+        "mag": 0,
+        "dex": 15,
+        "spd": 20,
+        "def": 0,
+        "res": 15,
+        "lck": 15,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "勇者",
+      "name_en": "Hero",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 15,
+        "str": 15,
+        "mag": 0,
+        "dex": 10,
+        "spd": 15,
+        "def": 0,
+        "res": 10,
+        "lck": 15,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ランスファイター",
+      "name_en": "Lance Fighter",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Halberdier",
+        "Royal Knight"
+      ],
+      "growths": {
+        "hp": 10,
+        "str": 10,
+        "mag": 5,
+        "dex": 20,
+        "spd": 5,
+        "def": 10,
+        "res": 5,
+        "lck": 0,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ハルバーディア",
+      "name_en": "Halberdier",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 10,
+        "str": 15,
+        "mag": 5,
+        "dex": 20,
+        "spd": 10,
+        "def": 15,
+        "res": 5,
+        "lck": 5,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ロイヤルナイト",
+      "name_en": "Royal Knight",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 5,
+        "str": 10,
+        "mag": 15,
+        "dex": 15,
+        "spd": 15,
+        "def": 5,
+        "res": 20,
+        "lck": 10,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "アクスファイター",
+      "name_en": "Axe Fighter",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Berserker",
+        "Warrior"
+      ],
+      "growths": {
+        "hp": 25,
+        "str": 20,
+        "mag": 0,
+        "dex": 5,
+        "spd": 10,
+        "def": 5,
+        "res": 0,
+        "lck": 0,
+        "bld": 5
+      }
+    },
+    {
+      "name_ja": "バーサーカー",
+      "name_en": "Berserker",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 30,
+        "str": 30,
+        "mag": 0,
+        "dex": 5,
+        "spd": 10,
+        "def": 5,
+        "res": 0,
+        "lck": 0,
+        "bld": 10
+      }
+    },
+    {
+      "name_ja": "ウォーリアー",
+      "name_en": "Warrior",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 25,
+        "str": 20,
+        "mag": 0,
+        "dex": 10,
+        "spd": 15,
+        "def": 10,
+        "res": 5,
+        "lck": 0,
+        "bld": 5
+      }
+    },
+    {
+      "name_ja": "アーチャー",
+      "name_en": "Archer",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Sniper",
+        "Bow Knight",
+        "Warrior"
+      ],
+      "growths": {
+        "hp": 10,
+        "str": 15,
+        "mag": 0,
+        "dex": 25,
+        "spd": 10,
+        "def": 5,
+        "res": 0,
+        "lck": 5,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "スナイパー",
+      "name_en": "Sniper",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 15,
+        "str": 15,
+        "mag": 0,
+        "dex": 30,
+        "spd": 10,
+        "def": 10,
+        "res": 0,
+        "lck": 10,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ボウナイト",
+      "name_en": "Bow Knight",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 10,
+        "str": 10,
+        "mag": 0,
+        "dex": 20,
+        "spd": 20,
+        "def": 0,
+        "res": 15,
+        "lck": 15,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ソードアーマー",
+      "name_en": "Sword Armor",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "General",
+        "Great Knight"
+      ],
+      "growths": {
+        "hp": 20,
+        "str": 15,
+        "mag": 0,
+        "dex": 10,
+        "spd": 0,
+        "def": 30,
+        "res": 0,
+        "lck": 0,
+        "bld": 5
+      }
+    },
+    {
+      "name_ja": "ランスアーマー",
+      "name_en": "Lance Armor",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "General",
+        "Great Knight"
+      ],
+      "growths": {
+        "hp": 20,
+        "str": 15,
+        "mag": 0,
+        "dex": 10,
+        "spd": 0,
+        "def": 30,
+        "res": 0,
+        "lck": 0,
+        "bld": 5
+      }
+    },
+    {
+      "name_ja": "アクスアーマー",
+      "name_en": "Axe Armor",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "General",
+        "Great Knight"
+      ],
+      "growths": {
+        "hp": 20,
+        "str": 15,
+        "mag": 0,
+        "dex": 10,
+        "spd": 0,
+        "def": 30,
+        "res": 0,
+        "lck": 0,
+        "bld": 5
+      }
+    },
+    {
+      "name_ja": "ジェネラル",
+      "name_en": "General",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 25,
+        "str": 20,
+        "mag": 0,
+        "dex": 10,
+        "spd": 0,
+        "def": 30,
+        "res": 0,
+        "lck": 0,
+        "bld": 10
+      }
+    },
+    {
+      "name_ja": "グレートナイト",
+      "name_en": "Great Knight",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 20,
+        "str": 15,
+        "mag": 0,
+        "dex": 15,
+        "spd": 0,
+        "def": 25,
+        "res": 10,
+        "lck": 5,
+        "bld": 5
+      }
+    },
+    {
+      "name_ja": "ソードナイト",
+      "name_en": "Sword Cavalier",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Paladin",
+        "Wolf Knight",
+        "Great Knight",
+        "Bow Knight"
+      ],
+      "growths": {
+        "hp": 10,
+        "str": 10,
+        "mag": 0,
+        "dex": 10,
+        "spd": 10,
+        "def": 10,
+        "res": 10,
+        "lck": 10,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ランスナイト",
+      "name_en": "Lance Cavalier",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Paladin",
+        "Wolf Knight",
+        "Great Knight",
+        "Royal Knight"
+      ],
+      "growths": {
+        "hp": 10,
+        "str": 10,
+        "mag": 0,
+        "dex": 10,
+        "spd": 10,
+        "def": 10,
+        "res": 10,
+        "lck": 10,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "アクスナイト",
+      "name_en": "Axe Cavalier",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Paladin",
+        "Wolf Knight",
+        "Great Knight"
+      ],
+      "growths": {
+        "hp": 10,
+        "str": 10,
+        "mag": 0,
+        "dex": 10,
+        "spd": 10,
+        "def": 10,
+        "res": 10,
+        "lck": 10,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "パラディン",
+      "name_en": "Paladin",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 15,
+        "str": 15,
+        "mag": 0,
+        "dex": 10,
+        "spd": 15,
+        "def": 15,
+        "res": 15,
+        "lck": 10,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ウルフナイト",
+      "name_en": "Wolf Knight",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 10,
+        "str": 5,
+        "mag": 0,
+        "dex": 15,
+        "spd": 20,
+        "def": 5,
+        "res": 20,
+        "lck": 20,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "メイジ",
+      "name_en": "Mage",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Sage",
+        "Mage Knight"
+      ],
+      "growths": {
+        "hp": 0,
+        "str": 0,
+        "mag": 25,
+        "dex": 5,
+        "spd": 0,
+        "def": 0,
+        "res": 25,
+        "lck": 5,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "セイジ",
+      "name_en": "Sage",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 0,
+        "str": 0,
+        "mag": 30,
+        "dex": 5,
+        "spd": 0,
+        "def": 0,
+        "res": 30,
+        "lck": 15,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "マージナイト",
+      "name_en": "Mage Knight",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 5,
+        "str": 5,
+        "mag": 25,
+        "dex": 0,
+        "spd": 5,
+        "def": 10,
+        "res": 25,
+        "lck": 5,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "モンク",
+      "name_en": "Martial Monk",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Martial Master",
+        "High Priest"
+      ],
+      "growths": {
+        "hp": 0,
+        "str": 10,
+        "mag": 25,
+        "dex": 0,
+        "spd": 0,
+        "def": 10,
+        "res": 20,
+        "lck": 10,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "マスターモンク",
+      "name_en": "Martial Master",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 5,
+        "str": 10,
+        "mag": 20,
+        "dex": 0,
+        "spd": 0,
+        "def": 15,
+        "res": 25,
+        "lck": 10,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ハイプリースト",
+      "name_en": "High Priest",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 0,
+        "str": 0,
+        "mag": 25,
+        "dex": 0,
+        "spd": 5,
+        "def": 0,
+        "res": 30,
+        "lck": 30,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ソードペガサス",
+      "name_en": "Sword Flier",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Griffin Knight",
+        "Wyvern Knight"
+      ],
+      "growths": {
+        "hp": 5,
+        "str": 10,
+        "mag": 5,
+        "dex": 10,
+        "spd": 10,
+        "def": 0,
+        "res": 10,
+        "lck": 10,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ランスペガサス",
+      "name_en": "Lance Flier",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Griffin Knight",
+        "Wyvern Knight"
+      ],
+      "growths": {
+        "hp": 5,
+        "str": 10,
+        "mag": 5,
+        "dex": 10,
+        "spd": 10,
+        "def": 0,
+        "res": 10,
+        "lck": 10,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "アクスペガサス",
+      "name_en": "Axe Flier",
+      "tier": "base",
+      "dlc": false,
+      "promotes_to": [
+        "Griffin Knight",
+        "Wyvern Knight"
+      ],
+      "growths": {
+        "hp": 5,
+        "str": 10,
+        "mag": 5,
+        "dex": 10,
+        "spd": 10,
+        "def": 0,
+        "res": 10,
+        "lck": 10,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "グリフォンナイト",
+      "name_en": "Griffin Knight",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 0,
+        "str": 10,
+        "mag": 15,
+        "dex": 15,
+        "spd": 20,
+        "def": 0,
+        "res": 15,
+        "lck": 15,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "ドラゴンナイト",
+      "name_en": "Wyvern Knight",
+      "tier": "advanced",
+      "dlc": false,
+      "growths": {
+        "hp": 20,
+        "str": 20,
+        "mag": 0,
+        "dex": 10,
+        "spd": 5,
+        "def": 20,
+        "res": 5,
+        "lck": 5,
+        "bld": 5
+      }
+    },
+    {
+      "name_ja": "シーフ",
+      "name_en": "Thief",
+      "tier": "special",
+      "dlc": false,
+      "growths": {
+        "hp": 5,
+        "str": 10,
+        "mag": 0,
+        "dex": 20,
+        "spd": 15,
+        "def": 15,
+        "res": 5,
+        "lck": 15,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "踊り子",
+      "name_en": "Dancer",
+      "tier": "special",
+      "dlc": false,
+      "growths": {
+        "hp": 5,
+        "str": 10,
+        "mag": 0,
+        "dex": 5,
+        "spd": 15,
+        "def": 10,
+        "res": 20,
+        "lck": 20,
+        "bld": 0
+      }
+    },
+    {
+      "name_ja": "邪竜ノ子（ネル）",
+      "name_en": "Fell Child (Nel)",
+      "tier": "special",
+      "dlc": true,
+      "growths": {
+        "hp": 10,
+        "str": 15,
+        "mag": 10,
+        "dex": 10,
+        "spd": 15,
+        "def": 15,
+        "res": 15,
+        "lck": 0,
+        "bld": 5
+      }
+    },
+    {
+      "name_ja": "邪竜ノ子（ラファール）",
+      "name_en": "Fell Child (Rafal)",
+      "tier": "special",
+      "dlc": true,
+      "growths": {
+        "hp": 15,
+        "str": 20,
+        "mag": 0,
+        "dex": 5,
+        "spd": 5,
+        "def": 20,
+        "res": 10,
+        "lck": 0,
+        "bld": 10
+      }
+    },
+    {
+      "name_ja": "メリュジーヌ",
+      "name_en": "Melusine",
+      "tier": "special",
+      "dlc": true,
+      "growths": {
+        "hp": 10,
+        "str": 10,
+        "mag": 10,
+        "dex": 10,
+        "spd": 15,
+        "def": 10,
+        "res": 10,
+        "lck": 0,
+        "bld": 5
+      }
+    },
+    {
+      "name_ja": "エンチャンター",
+      "name_en": "Enchanter",
+      "tier": "special",
+      "dlc": true,
+      "growths": {
+        "hp": 5,
+        "str": 15,
+        "mag": 15,
+        "dex": 15,
+        "spd": 10,
+        "def": 5,
+        "res": 5,
+        "lck": 15,
+        "bld": 5
+      }
+    },
+    {
+      "name_ja": "マージカノン",
+      "name_en": "Mage Cannoneer",
+      "tier": "special",
+      "dlc": true,
+      "growths": {
+        "hp": 15,
+        "str": 10,
+        "mag": 0,
+        "dex": 15,
+        "spd": 5,
+        "def": 20,
+        "res": 5,
+        "lck": 10,
+        "bld": 10
+      }
+    }
+  ]
+}

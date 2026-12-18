@@ -1,6 +1,6 @@
 {
   "game": "ファイアーエムブレム エンゲージ",
-  "description": "個人成長率（%）。兵種成長率は含まない。 join_level/join_class=加入時、offsets=難易度別の個人の補正値、cap_mods=個人の上限補正。",
+  "description": "個人成長率（%）。兵種成長率は含まない。 join_level/join_class=加入時、offsets=難易度別の個人の補正値、cap_mods=個人の上限補正。 internal_level=加入時の内部レベル（ゲーム内部データの値。Serenes Forestではモーヴ・グレゴリー・マデリーンが20）。",
   "source": "https://serenesforest.net/engage/characters/growth-rates/",
   "stats": {
     "hp": "HP",
@@ -21,6 +21,7 @@
       "pid": "PID_リュール",
       "join_level": 1,
       "join_class": "Dragon Child",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 0,
@@ -90,6 +91,7 @@
       "pid": "PID_ヴァンドレ",
       "join_level": 1,
       "join_class": "Paladin",
+      "internal_level": 15,
       "offsets": {
         "normal": {
           "hp": 4,
@@ -159,6 +161,7 @@
       "pid": "PID_クラン",
       "join_level": 1,
       "join_class": "Mage",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 1,
@@ -228,6 +231,7 @@
       "pid": "PID_フラン",
       "join_level": 1,
       "join_class": "Martial Monk",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 0,
@@ -297,6 +301,7 @@
       "pid": "PID_アルフレッド",
       "join_level": 5,
       "join_class": "Noble (Avenir)",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 0,
@@ -366,6 +371,7 @@
       "pid": "PID_エーティエ",
       "join_level": 4,
       "join_class": "Archer",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 1,
@@ -435,6 +441,7 @@
       "pid": "PID_ブシュロン",
       "join_level": 4,
       "join_class": "Axe Fighter",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 0,
@@ -504,6 +511,7 @@
       "pid": "PID_セリーヌ",
       "join_level": 5,
       "join_class": "Noble (Vidame)",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 0,
@@ -573,6 +581,7 @@
       "pid": "PID_クロエ",
       "join_level": 6,
       "join_class": "Lance Flier",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 1,
@@ -642,6 +651,7 @@
       "pid": "PID_ルイ",
       "join_level": 6,
       "join_class": "Lance Armor",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 1,
@@ -711,6 +721,7 @@
       "pid": "PID_ユナカ",
       "join_level": 6,
       "join_class": "Thief",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 0,
@@ -780,6 +791,7 @@
       "pid": "PID_スタルーク",
       "join_level": 10,
       "join_class": "Lord (Tireur d'élite)",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 1,
@@ -849,6 +861,7 @@
       "pid": "PID_シトリニカ",
       "join_level": 10,
       "join_class": "Mage",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 2,
@@ -918,6 +931,7 @@
       "pid": "PID_ラピス",
       "join_level": 10,
       "join_class": "Sword Fighter",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 1,
@@ -987,6 +1001,7 @@
       "pid": "PID_ディアマンド",
       "join_level": 11,
       "join_class": "Lord (Successeur)",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 1,
@@ -1056,6 +1071,7 @@
       "pid": "PID_アンバー",
       "join_level": 11,
       "join_class": "Lance Cavalier",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 1,
@@ -1125,6 +1141,7 @@
       "pid": "PID_ジェーデ",
       "join_level": 12,
       "join_class": "Axe Armor",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 2,
@@ -1194,6 +1211,7 @@
       "pid": "PID_アイビー",
       "join_level": 17,
       "join_class": "Wing Tamer (Lindwurm)",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 3,
@@ -1263,6 +1281,7 @@
       "pid": "PID_カゲツ",
       "join_level": 1,
       "join_class": "Swordmaster",
+      "internal_level": 15,
       "offsets": {
         "normal": {
           "hp": 3,
@@ -1332,6 +1351,7 @@
       "pid": "PID_ゼルコバ",
       "join_level": 17,
       "join_class": "Thief",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 3,
@@ -1401,6 +1421,7 @@
       "pid": "PID_フォガート",
       "join_level": 17,
       "join_class": "Sentinel (Cupido)",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 2,
@@ -1470,6 +1491,7 @@
       "pid": "PID_パンドロ",
       "join_level": 1,
       "join_class": "High Priest",
+      "internal_level": 15,
       "offsets": {
         "normal": {
           "hp": 3,
@@ -1539,6 +1561,7 @@
       "pid": "PID_ボネ",
       "join_level": 1,
       "join_class": "Great Knight",
+      "internal_level": 15,
       "offsets": {
         "normal": {
           "hp": 3,
@@ -1608,6 +1631,7 @@
       "pid": "PID_ミスティラ",
       "join_level": 18,
       "join_class": "Sentinel (Picket)",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 2,
@@ -1677,6 +1701,7 @@
       "pid": "PID_パネトネ",
       "join_level": 1,
       "join_class": "Berserker",
+      "internal_level": 15,
       "offsets": {
         "normal": {
           "hp": 3,
@@ -1746,6 +1771,7 @@
       "pid": "PID_メリン",
       "join_level": 1,
       "join_class": "Wolf Knight",
+      "internal_level": 15,
       "offsets": {
         "normal": {
           "hp": 3,
@@ -1815,6 +1841,7 @@
       "pid": "PID_オルテンシア",
       "join_level": 19,
       "join_class": "Wing Tamer (Sleipnir Rider)",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 2,
@@ -1884,6 +1911,7 @@
       "pid": "PID_セアダス",
       "join_level": 15,
       "join_class": "Dancer",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 4,
@@ -1953,6 +1981,7 @@
       "pid": "PID_ロサード",
       "join_level": 3,
       "join_class": "Wyvern Knight",
+      "internal_level": 17,
       "offsets": {
         "normal": {
           "hp": 3,
@@ -2022,6 +2051,7 @@
       "pid": "PID_ゴルドマリー",
       "join_level": 3,
       "join_class": "Hero",
+      "internal_level": 17,
       "offsets": {
         "normal": {
           "hp": 3,
@@ -2091,6 +2121,7 @@
       "pid": "PID_リンデン",
       "join_level": 5,
       "join_class": "Sage",
+      "internal_level": 18,
       "offsets": {
         "normal": {
           "hp": 3,
@@ -2160,6 +2191,7 @@
       "pid": "PID_ザフィーア",
       "join_level": 7,
       "join_class": "Warrior",
+      "internal_level": 19,
       "offsets": {
         "normal": {
           "hp": 4,
@@ -2229,6 +2261,7 @@
       "pid": "PID_ヴェイル",
       "join_level": 35,
       "join_class": "Fell Child",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 1,
@@ -2298,6 +2331,7 @@
       "pid": "PID_モーヴ",
       "join_level": 12,
       "join_class": "Royal Knight",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 7,
@@ -2367,6 +2401,7 @@
       "pid": "PID_アンナ",
       "join_level": 5,
       "join_class": "Axe Fighter",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 1,
@@ -2437,6 +2472,7 @@
       "pid": "PID_ジャン",
       "join_level": 1,
       "join_class": "Martial Monk",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 1,
@@ -2506,6 +2542,7 @@
       "pid": "PID_エル",
       "join_level": 20,
       "join_class": "Fell Child (Nel)",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 5,
@@ -2575,6 +2612,7 @@
       "pid": "PID_ラファール",
       "join_level": 20,
       "join_class": "Fell Child (Rafal)",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 6,
@@ -2644,6 +2682,7 @@
       "pid": "PID_セレスティア",
       "join_level": 20,
       "join_class": "Melusine",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 5,
@@ -2713,6 +2752,7 @@
       "pid": "PID_グレゴリー",
       "join_level": 1,
       "join_class": "Sage",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 5,
@@ -2782,6 +2822,7 @@
       "pid": "PID_マデリーン",
       "join_level": 1,
       "join_class": "General",
+      "internal_level": 0,
       "offsets": {
         "normal": {
           "hp": 4,

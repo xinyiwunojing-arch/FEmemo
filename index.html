@@ -118,7 +118,7 @@ footer a{color:var(--blue)}
 
 <section id="v-fixed" class="band" hidden><div class="in">
 <h2>固定成長でのレベルアップ</h2>
-<p class="lead">能力ごとにためる値があり、レベルアップごとに成長率を足します。100以上になると能力が1上がり、100を引きます。ためる値の初期値は個人の成長率です。</p>
+<p class="lead">能力ごとにためる値があり、レベルアップごとに成長率を足します。100以上になると能力が上がり、100を引きます（成長率が100%を超えて200以上たまると2上がります）。ためる値の初期値は個人の成長率です。</p>
 <div class="ctl">
 <label>ユニット<select id="f-unit"></select></label>
 <label>兵種<select id="f-cls"></select></label>
@@ -179,8 +179,8 @@ const fixed=()=>{
   const r=total(u,c,$("f-star").checked);
   $("f-out").innerHTML=S.map(([k,name])=>{
     const raw=$("fa-"+k).value;let a=raw===""?u.growths[k]:+raw,up=0;
-    for(let i=0;i<n;i++){a+=r[k].t;if(a>=100){up++;a-=100}}
-    const ex=(Math.min(100,r[k].t)/100*n).toFixed(1);
+    for(let i=0;i<n;i++){a+=r[k].t;up+=Math.floor(a/100);a%=100}
+    const ex=(r[k].t/100*n).toFixed(1);
     return `<tr><td>${name}</td><td>${r[k].t}%</td><td class="up">+${up}</td><td>${a}</td><td>${ex}</td></tr>`;
   }).join("");
 };
@@ -220,7 +220,7 @@ const status=()=>{
     const g=u.growths[k]||0,own=u.offsets[d][k]+Math.round(g*lv/100);
     const join=jc.bases[k]+own,cap=c.caps[k]+u.cap_mods[k],t=r[k]?.t||0;
     let gain=0;
-    if(fx){let a=g;for(let i=0;i<n;i++){a+=t;if(a>=100){gain++;a-=100}}}else gain=Math.min(100,t)/100*n;
+    if(fx){let a=g;for(let i=0;i<n;i++){a+=t;gain+=Math.floor(a/100);a%=100}}else gain=t/100*n;
     let now=c.bases[k]+own+gain,capped=now>=cap;if(capped)now=cap;
     out[k]=Math.round(now);
     const nv=fx||capped?String(now):now.toFixed(1);

@@ -124,7 +124,7 @@ const status=()=>{
       for(const x of sg){V+=(x.c.bases[k]-prev.bases[k])*100;const cap=capOf(x.c)*100;V=Math.min(V,cap);
         const t=total(u,x.c,x.star)[k].t;V=Math.min(V+t*x.n,cap);prev=x.c;h.push(Math.floor((V+49)/100))}
       now=h[h.length-1]}
-    const g2=total(u,fc,fs)[k];return {name,h,p:g2.p,c:g2.c,t:g2.t};
+    const g2=total(u,fc,fs)[k];return {name,h,p:g2.p,c:fc.growths[k],t:g2.t};
   });
   const head=`${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
   $("s-head").innerHTML=$("g-head").innerHTML=`<th class="lab"></th>`+head;

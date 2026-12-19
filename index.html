@@ -28,7 +28,7 @@ select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{ou
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 12px}
 .scroll{overflow-x:auto}
 .seg{display:grid;grid-template-columns:minmax(0,1fr) 5em auto;gap:10px;align-items:end;margin:0 0 6px}
-.seg .chk{white-space:nowrap}
+.seg .star{white-space:nowrap}.seg .star input{width:24px;height:24px;margin:10px 0;accent-color:var(--red)}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right}
 #s-out td,#s-head th,#g-out td,#g-head th{text-align:center}
@@ -60,7 +60,7 @@ footer a{color:var(--blue)}
 <label>ユニット<select id="s-unit"></select></label>
 <label>成長方式<select id="s-mode"><option value="fixed">固定</option><option value="exp">ランダム（期待値）</option></select></label>
 </div>
-<div class="seg"><label>兵種<select id="f-cls"></select></label><label>回数<input type="number" id="f-n" min="0" max="99" value="1"></label><span class="chk"><input type="checkbox" id="f-star"><label for="f-star" style="display:inline">星玉</label></span></div>
+<div class="seg"><label>兵種<select id="f-cls"></select></label><label>回数<input type="number" id="f-n" min="0" max="99" value="1"></label><label class="star">星玉<input type="checkbox" id="f-star"></label></div>
 <h2>成長率</h2>
 <div class="scroll"><table class="gr">
 <thead><tr id="g-head"></tr></thead>

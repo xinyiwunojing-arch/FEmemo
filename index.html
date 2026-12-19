@@ -35,14 +35,14 @@ th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);tex
 #s-out td,#s-head th,#g-out td,#g-head th{text-align:center}
 table.gr{margin:0 0 14px}
 .scroll table{table-layout:fixed}
-table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left}table.hist .no{width:2.4em}table.hist .del{width:5em;text-align:right}table.hist .n{width:5em}table.hist .btn{min-height:36px;padding:4px 14px}.lab{width:3.6em;text-align:left}
+table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left}table.hist .lv{width:3em}table.hist .no{width:2.4em}table.hist .del{width:5em;text-align:right}table.hist .n{width:5em}table.hist .btn{min-height:36px;padding:4px 14px}.lab{width:4em;text-align:left}
 tr.up td{color:var(--redk);font-weight:900;font-size:20px}
 h2{font-size:16px;font-weight:900;margin:28px 0 4px}
 thead th{font-size:14px;color:var(--mute)}
 .btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
-.sum{font-weight:900;border-left:2px solid var(--ink)}
+.sum{font-weight:900}
 tbody th{text-align:left;font-size:14px;color:var(--mute)}
-@media (max-width:560px){th,td{padding:6px 1px;font-size:13px;letter-spacing:0}thead th{font-size:11px}tr.up td{font-size:15px}.lab{width:3em}}
+@media (max-width:560px){th,td{padding:6px 1px;font-size:13px;letter-spacing:0}thead th{font-size:11px}tr.up td{font-size:15px}}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer a{color:var(--blue)}
 #err{color:var(--redk);font-weight:700}
@@ -73,7 +73,7 @@ footer a{color:var(--blue)}
 <tbody id="s-out"></tbody></table></div>
 <h2>履歴</h2>
 <div class="scroll"><table class="hist">
-<thead><tr><th class="no"></th><th>兵種</th><th class="n">回数</th><th class="del"></th></tr></thead>
+<thead><tr><th class="no"></th><th>兵種</th><th class="n">回数</th><th class="lv">Lv</th><th class="del"></th></tr></thead>
 <tbody id="h-out"></tbody></table></div>
 <p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、特殊兵種（シーフなど）からクラスチェンジすると21まで上がります。</p>
 </div></section>
@@ -109,7 +109,6 @@ const status=()=>{
   const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",sg=hist.map(x=>({c:C[x.cls],n:x.n,star:x.star}));
   const jc=C.find(x=>x.name_en===u.join_class),lv=u.join_level-1+(jc.tier_rank===1?19:0);
   const fc=C[$("f-cls").value],fs=$("f-star").checked;
-  $("h-out").innerHTML=`<tr><td class="no">加入</td><td>${esc(jc.name_ja)}</td><td>Lv${u.join_level}</td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr><td class="no">${i+1}</td><td>${esc(x.c.name_ja)}${x.star?"★":""}</td><td>${x.n}</td><td class="del"><button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を消す">消す</button></td></tr>`).join("");
   const R=S.map(([k,name])=>{
     const g=u.growths[k],own=u.offsets.normal[k]+Math.round(g*lv/100);
     const join=jc.bases[k]+own,capOf=c=>c.caps[k]+u.cap_mods[k];
@@ -123,15 +122,16 @@ const status=()=>{
       for(const x of sg){V+=(x.c.bases[k]-prev.bases[k])*100;const cap=capOf(x.c)*100;V=Math.min(V,cap);
         const t=total(u,x.c,x.star)[k].t;V=Math.min(V+t*x.n,cap);prev=x.c;h.push(Math.floor((V+49)/100))}
       now=h[h.length-1]}
-    return {name,h,t:total(u,fc,fs)[k].t};
+    const g2=total(u,fc,fs)[k];return {name,h,p:g2.p,c:g2.c,t:g2.t};
   });
-  const head=`<th class="lab"></th>${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
-  $("s-head").innerHTML=head.replace('<th class="lab"></th>','<th class="lab">Lv</th>');$("g-head").innerHTML=head;
-  const row=(lab,v,cls,f)=>`<tr${cls}><th class="lab">${lab}</th>${v.map(x=>`<td>${x}${f}</td>`).join("")}<td class="sum">${v.reduce((a,x)=>a+x,0)}${f}</td></tr>`;
+  const head=`${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
+  $("s-head").innerHTML=$("g-head").innerHTML=`<th class="lab"></th>`+head;
+  const row=(v,cls,f,lab)=>`<tr${cls}>${lab?`<th class="lab">${lab}</th>`:""}${v.map(x=>`<td>${x}${f}</td>`).join("")}<td class="sum">${v.reduce((a,x)=>a+x,0)}${f}</td></tr>`;
   const il=[u.initial_internal_level];let pc=jc;
   for(const x of sg){let v=il[il.length-1];if(pc.tier==="special"&&x.c!==pc)v=Math.max(v,21);il.push(v+x.n);pc=x.c}
-  $("s-out").innerHTML=R[0].h.map((_,i)=>row(il[i],R.map(x=>x.h[i]),i===sg.length?' class="up"':"","")).join("");
-  $("g-out").innerHTML=row("",R.map(x=>x.t),"","%");
+  $("s-out").innerHTML=R[0].h.map((_,i)=>row(R.map(x=>x.h[i]),i===sg.length?' class="up"':"","",i?String(i):"加入")).join("");
+  $("g-out").innerHTML=row(R.map(x=>x.p),"","%","個人")+row(R.map(x=>x.c),"","%","兵種")+row(R.map(x=>x.t),"","%","合計");
+  $("h-out").innerHTML=`<tr><td class="no">加入</td><td>${esc(jc.name_ja)}</td><td>${u.join_level}</td><td class="lv">${il[0]}</td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr><td class="no">${i+1}</td><td>${esc(x.c.name_ja)}${x.star?"★":""}</td><td>${x.n}</td><td class="lv">${il[i+1]}</td><td class="del"><button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を消す">消す</button></td></tr>`).join("");
 };
 const boot=async()=>{
   try{

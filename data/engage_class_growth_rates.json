@@ -1,6 +1,6 @@
 {
   "game": "ファイアーエムブレム エンゲージ",
-  "description": "兵種成長率（%）。ユニットの個人成長率に加算して実際の成長率になる。敵ユニットの成長率とは異なる。空欄は0として記録。 bases=兵種の基本値、caps=兵種の上限、tier_rank=内部ランク(0下級/1上級)。",
+  "description": "兵種成長率（%）。ユニットの個人成長率に加算して実際の成長率になる。敵ユニットの成長率とは異なる。空欄は0として記録。 bases=兵種の基本値、caps=兵種の上限、tier_rank=内部ランク(0下級/1上級)。 exclusive_to_pid=専用クラスの持ち主のユニットID（ゲーム内部データのJob.Flagに「誰でもクラスチェンジできる」印(2)がない兵種）。female_only=女性だけが就ける兵種（Job.Flagの4）。",
   "source": "https://serenesforest.net/engage/classes/growth-rates/",
   "tiers": {
     "base": "下級職",
@@ -23,11 +23,13 @@
       "name_ja": "神竜ノ子",
       "name_en": "Dragon Child",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Divine Dragon"
       ],
       "exclusive_to": "リュール",
+      "exclusive_to_pid": "PID_リュール",
       "jid": "JID_神竜ノ子",
       "max_level": 20,
       "bases": {
@@ -71,8 +73,10 @@
       "name_ja": "神竜ノ王",
       "name_en": "Divine Dragon",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "exclusive_to": "リュール",
+      "exclusive_to_pid": "PID_リュール",
       "jid": "JID_神竜ノ王",
       "max_level": 20,
       "bases": {
@@ -116,8 +120,10 @@
       "name_ja": "邪竜ノ娘",
       "name_en": "Fell Child",
       "tier": "special",
+      "female_only": false,
       "dlc": false,
       "exclusive_to": "ヴェイル",
+      "exclusive_to_pid": "PID_ヴェイル",
       "jid": "JID_邪竜ノ娘",
       "max_level": 40,
       "bases": {
@@ -161,11 +167,13 @@
       "name_ja": "ノーブル（槍）",
       "name_en": "Noble (Avenir)",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Avenir"
       ],
       "exclusive_to": "アルフレッド",
+      "exclusive_to_pid": "PID_アルフレッド",
       "jid": "JID_アヴニール下級",
       "max_level": 20,
       "bases": {
@@ -209,8 +217,10 @@
       "name_ja": "アヴニール",
       "name_en": "Avenir",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "exclusive_to": "アルフレッド",
+      "exclusive_to_pid": "PID_アルフレッド",
       "jid": "JID_アヴニール",
       "max_level": 20,
       "bases": {
@@ -254,11 +264,13 @@
       "name_ja": "ノーブル（魔）",
       "name_en": "Noble (Vidame)",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Vidame"
       ],
       "exclusive_to": "セリーヌ",
+      "exclusive_to_pid": "PID_セリーヌ",
       "jid": "JID_フロラージュ下級",
       "max_level": 20,
       "bases": {
@@ -302,8 +314,10 @@
       "name_ja": "フロラージュ",
       "name_en": "Vidame",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "exclusive_to": "セリーヌ",
+      "exclusive_to_pid": "PID_セリーヌ",
       "jid": "JID_フロラージュ",
       "max_level": 20,
       "bases": {
@@ -347,11 +361,13 @@
       "name_ja": "ロード（剣）",
       "name_en": "Lord (Successeur)",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Successeur"
       ],
       "exclusive_to": "ディアマンド",
+      "exclusive_to_pid": "PID_ディアマンド",
       "jid": "JID_スュクセサール下級",
       "max_level": 20,
       "bases": {
@@ -395,8 +411,10 @@
       "name_ja": "スュクセサール",
       "name_en": "Successeur",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "exclusive_to": "ディアマンド",
+      "exclusive_to_pid": "PID_ディアマンド",
       "jid": "JID_スュクセサール",
       "max_level": 20,
       "bases": {
@@ -440,11 +458,13 @@
       "name_ja": "ロード（弓）",
       "name_en": "Lord (Tireur d'élite)",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Tireur d'élite"
       ],
       "exclusive_to": "スタルーク",
+      "exclusive_to_pid": "PID_スタルーク",
       "jid": "JID_ティラユール下級",
       "max_level": 20,
       "bases": {
@@ -488,8 +508,10 @@
       "name_ja": "ティラユール",
       "name_en": "Tireur d'élite",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "exclusive_to": "スタルーク",
+      "exclusive_to_pid": "PID_スタルーク",
       "jid": "JID_ティラユール",
       "max_level": 20,
       "bases": {
@@ -533,11 +555,13 @@
       "name_ja": "テイマー（竜）",
       "name_en": "Wing Tamer (Lindwurm)",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Lindwurm"
       ],
       "exclusive_to": "アイビー",
+      "exclusive_to_pid": "PID_アイビー",
       "jid": "JID_リンドブルム下級",
       "max_level": 20,
       "bases": {
@@ -581,8 +605,10 @@
       "name_ja": "リンドブルム",
       "name_en": "Lindwurm",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "exclusive_to": "アイビー",
+      "exclusive_to_pid": "PID_アイビー",
       "jid": "JID_リンドブルム",
       "max_level": 20,
       "bases": {
@@ -626,11 +652,13 @@
       "name_ja": "テイマー（飛）",
       "name_en": "Wing Tamer (Sleipnir Rider)",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Sleipnir Rider"
       ],
       "exclusive_to": "オルテンシア",
+      "exclusive_to_pid": "PID_オルテンシア",
       "jid": "JID_スレイプニル下級",
       "max_level": 20,
       "bases": {
@@ -674,8 +702,10 @@
       "name_ja": "スレイプニル",
       "name_en": "Sleipnir Rider",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "exclusive_to": "オルテンシア",
+      "exclusive_to_pid": "PID_オルテンシア",
       "jid": "JID_スレイプニル",
       "max_level": 20,
       "bases": {
@@ -719,11 +749,13 @@
       "name_ja": "ヴィジランテ（槍）",
       "name_en": "Sentinel (Picket)",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Picket"
       ],
       "exclusive_to": "ミスティラ",
+      "exclusive_to_pid": "PID_ミスティラ",
       "jid": "JID_ピッチフォーク下級",
       "max_level": 20,
       "bases": {
@@ -767,8 +799,10 @@
       "name_ja": "ピッチフォーク",
       "name_en": "Picket",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "exclusive_to": "ミスティラ",
+      "exclusive_to_pid": "PID_ミスティラ",
       "jid": "JID_ピッチフォーク",
       "max_level": 20,
       "bases": {
@@ -812,11 +846,13 @@
       "name_ja": "ヴィジランテ（弓）",
       "name_en": "Sentinel (Cupido)",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Cupido"
       ],
       "exclusive_to": "フォガート",
+      "exclusive_to_pid": "PID_フォガート",
       "jid": "JID_クピードー下級",
       "max_level": 20,
       "bases": {
@@ -860,8 +896,10 @@
       "name_ja": "クピードー",
       "name_en": "Cupido",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "exclusive_to": "フォガート",
+      "exclusive_to_pid": "PID_フォガート",
       "jid": "JID_クピードー",
       "max_level": 20,
       "bases": {
@@ -905,6 +943,7 @@
       "name_ja": "ソードファイター",
       "name_en": "Sword Fighter",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Swordmaster",
@@ -953,6 +992,7 @@
       "name_ja": "ソードマスター",
       "name_en": "Swordmaster",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_ソードマスター",
       "max_level": 20,
@@ -997,6 +1037,7 @@
       "name_ja": "ブレイブヒーロー",
       "name_en": "Hero",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_ブレイブヒーロー",
       "max_level": 20,
@@ -1041,6 +1082,7 @@
       "name_ja": "ランスファイター",
       "name_en": "Lance Fighter",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Halberdier",
@@ -1089,6 +1131,7 @@
       "name_ja": "ハルバーディア",
       "name_en": "Halberdier",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_ハルバーディア",
       "max_level": 20,
@@ -1133,6 +1176,7 @@
       "name_ja": "ロイヤルナイト",
       "name_en": "Royal Knight",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_ロイヤルナイト",
       "max_level": 20,
@@ -1177,6 +1221,7 @@
       "name_ja": "アクスファイター",
       "name_en": "Axe Fighter",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Berserker",
@@ -1225,6 +1270,7 @@
       "name_ja": "ベルセルク",
       "name_en": "Berserker",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_ベルセルク",
       "max_level": 20,
@@ -1269,6 +1315,7 @@
       "name_ja": "ウォーリアー",
       "name_en": "Warrior",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_ウォーリアー",
       "max_level": 20,
@@ -1313,6 +1360,7 @@
       "name_ja": "アーチャー",
       "name_en": "Archer",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Sniper",
@@ -1361,6 +1409,7 @@
       "name_ja": "スナイパー",
       "name_en": "Sniper",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_スナイパー",
       "max_level": 20,
@@ -1405,6 +1454,7 @@
       "name_ja": "ボウナイト",
       "name_en": "Bow Knight",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_ボウナイト",
       "max_level": 20,
@@ -1449,6 +1499,7 @@
       "name_ja": "ソードアーマー",
       "name_en": "Sword Armor",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "General",
@@ -1497,6 +1548,7 @@
       "name_ja": "ランスアーマー",
       "name_en": "Lance Armor",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "General",
@@ -1545,6 +1597,7 @@
       "name_ja": "アクスアーマー",
       "name_en": "Axe Armor",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "General",
@@ -1593,6 +1646,7 @@
       "name_ja": "ジェネラル",
       "name_en": "General",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_ジェネラル",
       "max_level": 20,
@@ -1637,6 +1691,7 @@
       "name_ja": "グレートナイト",
       "name_en": "Great Knight",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_グレートナイト",
       "max_level": 20,
@@ -1681,6 +1736,7 @@
       "name_ja": "ソードナイト",
       "name_en": "Sword Cavalier",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Paladin",
@@ -1729,6 +1785,7 @@
       "name_ja": "ランスナイト",
       "name_en": "Lance Cavalier",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Paladin",
@@ -1777,6 +1834,7 @@
       "name_ja": "アクスナイト",
       "name_en": "Axe Cavalier",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Paladin",
@@ -1825,6 +1883,7 @@
       "name_ja": "パラディン",
       "name_en": "Paladin",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_パラディン",
       "max_level": 20,
@@ -1869,6 +1928,7 @@
       "name_ja": "ウルフナイト",
       "name_en": "Wolf Knight",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_ウルフナイト",
       "max_level": 20,
@@ -1913,6 +1973,7 @@
       "name_ja": "マージ",
       "name_en": "Mage",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Sage",
@@ -1961,6 +2022,7 @@
       "name_ja": "セイジ",
       "name_en": "Sage",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_セイジ",
       "max_level": 20,
@@ -2005,6 +2067,7 @@
       "name_ja": "マージナイト",
       "name_en": "Mage Knight",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_マージナイト",
       "max_level": 20,
@@ -2049,6 +2112,7 @@
       "name_ja": "モンク",
       "name_en": "Martial Monk",
       "tier": "base",
+      "female_only": false,
       "dlc": false,
       "promotes_to": [
         "Martial Master",
@@ -2097,6 +2161,7 @@
       "name_ja": "マスターモンク",
       "name_en": "Martial Master",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_マスターモンク",
       "max_level": 20,
@@ -2141,6 +2206,7 @@
       "name_ja": "ハイプリースト",
       "name_en": "High Priest",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_ハイプリースト",
       "max_level": 20,
@@ -2185,6 +2251,7 @@
       "name_ja": "ソードペガサス",
       "name_en": "Sword Flier",
       "tier": "base",
+      "female_only": true,
       "dlc": false,
       "promotes_to": [
         "Griffin Knight",
@@ -2233,6 +2300,7 @@
       "name_ja": "ランスペガサス",
       "name_en": "Lance Flier",
       "tier": "base",
+      "female_only": true,
       "dlc": false,
       "promotes_to": [
         "Griffin Knight",
@@ -2281,6 +2349,7 @@
       "name_ja": "アクスペガサス",
       "name_en": "Axe Flier",
       "tier": "base",
+      "female_only": true,
       "dlc": false,
       "promotes_to": [
         "Griffin Knight",
@@ -2329,6 +2398,7 @@
       "name_ja": "グリフォンナイト",
       "name_en": "Griffin Knight",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_グリフォンナイト",
       "max_level": 20,
@@ -2373,6 +2443,7 @@
       "name_ja": "ドラゴンナイト",
       "name_en": "Wyvern Knight",
       "tier": "advanced",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_ドラゴンナイト",
       "max_level": 20,
@@ -2417,6 +2488,7 @@
       "name_ja": "シーフ",
       "name_en": "Thief",
       "tier": "special",
+      "female_only": false,
       "dlc": false,
       "jid": "JID_シーフ",
       "max_level": 40,
@@ -2461,8 +2533,10 @@
       "name_ja": "ダンサー",
       "name_en": "Dancer",
       "tier": "special",
+      "female_only": false,
       "dlc": false,
       "exclusive_to": "セアダス",
+      "exclusive_to_pid": "PID_セアダス",
       "jid": "JID_ダンサー",
       "max_level": 40,
       "bases": {
@@ -2506,8 +2580,10 @@
       "name_ja": "邪竜ノ娘（エル）",
       "name_en": "Fell Child (Nel)",
       "tier": "special",
+      "female_only": false,
       "dlc": true,
       "exclusive_to": "エル",
+      "exclusive_to_pid": "PID_エル",
       "jid": "JID_裏邪竜ノ娘",
       "max_level": 40,
       "bases": {
@@ -2551,8 +2627,10 @@
       "name_ja": "邪竜ノ子（ラファール）",
       "name_en": "Fell Child (Rafal)",
       "tier": "special",
+      "female_only": false,
       "dlc": true,
       "exclusive_to": "ラファール",
+      "exclusive_to_pid": "PID_ラファール",
       "jid": "JID_裏邪竜ノ子",
       "max_level": 40,
       "bases": {
@@ -2596,8 +2674,10 @@
       "name_ja": "メリュジーヌ",
       "name_en": "Melusine",
       "tier": "special",
+      "female_only": false,
       "dlc": true,
       "exclusive_to": "セレスティア",
+      "exclusive_to_pid": "PID_セレスティア",
       "jid": "JID_メリュジーヌ_味方",
       "max_level": 40,
       "bases": {
@@ -2641,6 +2721,7 @@
       "name_ja": "エンチャント",
       "name_en": "Enchanter",
       "tier": "advanced",
+      "female_only": false,
       "dlc": true,
       "jid": "JID_エンチャント",
       "max_level": 20,
@@ -2685,6 +2766,7 @@
       "name_ja": "マージカノン",
       "name_en": "Mage Cannoneer",
       "tier": "advanced",
+      "female_only": false,
       "dlc": true,
       "jid": "JID_マージカノン",
       "max_level": 20,

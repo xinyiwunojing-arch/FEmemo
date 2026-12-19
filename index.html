@@ -18,13 +18,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Goth
 .in{max-width:1240px;margin:0 auto}
 header{background:var(--red);color:#fff}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:900}
-header p{margin:0;max-width:62ch;color:#ffe3e8}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-nav a{color:#fff;text-decoration:none;border:2px solid #ffffff80;border-radius:999px;padding:8px 18px;min-height:44px;display:inline-flex;align-items:center;font-weight:700}
-nav a[aria-current]{background:#fff;color:var(--red);border-color:#fff}
-h2{font-size:28px;line-height:1.1;margin:0 0 6px}
-.lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
-section[hidden]{display:none}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-bottom:22px}
 label{display:grid;gap:4px;font-weight:700;font-size:14px}
 select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
@@ -32,113 +25,56 @@ select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{ou
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700}
 .chk input{width:22px;height:22px;accent-color:var(--red)}
 .note{font-size:14px;color:var(--mute);margin:6px 0 0}
-.rows{display:grid;gap:6px}
-.row{display:grid;grid-template-columns:4em minmax(0,1fr) 4.5em;gap:12px;align-items:center}
-.row b{font-size:15px}
-.bar{height:30px;background:var(--field);border-radius:6px;display:flex;overflow:hidden;position:relative}
-.bar i{display:block;height:100%}
-.bar .p{background:var(--red)}.bar .c{background:var(--blue)}.bar .x{background:light-dark(#d9a400,#e8c13a)}
-.bar .m{position:absolute;left:calc(100%/1.5);top:0;bottom:0;border-left:2px dashed var(--mute)}
-.row .t{font-size:22px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
-.row .d{grid-column:2/4;font-size:13px;color:var(--mute);margin-top:-4px}
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 12px}
-.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
-.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:8px}
-details{margin:0 0 22px;border-top:1px solid var(--line);padding-top:10px}
-summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .scroll{overflow-x:auto}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) 5em auto;gap:10px;align-items:end;margin:0 0 6px}
+.seg .star{white-space:nowrap}.seg .star input{width:24px;height:24px;margin:10px 0;accent-color:var(--red)}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
-th:first-child,td:first-child{text-align:left}
+th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right}
+#s-out td,#s-head th,#g-out td,#g-head th{text-align:center}
+table.gr{margin:0 0 14px}
+.scroll table{table-layout:fixed}
+table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left}table.hist .no{width:2.4em}table.hist .del{width:5em;text-align:right}table.hist .btn{min-height:36px;padding:4px 14px}.lab{width:3.6em;text-align:left}
+tr.up td{color:var(--redk);font-weight:900;font-size:20px}
+h2{font-size:16px;font-weight:900;margin:18px 0 4px}
 thead th{font-size:14px;color:var(--mute)}
 .btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
-.btn.ok{background:var(--red);color:#fff}
-td.capd{color:var(--mute)}
-td.up{color:var(--redk);font-weight:900;font-size:20px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px}
-fieldset{border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:0}
-legend{font-weight:900;padding:0 6px;font-size:18px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
-.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:24px}
-.card{background:var(--field);border-radius:12px;padding:16px 18px}
-.card h3{margin:0 0 10px;font-size:18px}
-.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.big div{display:grid}
-.big small{color:var(--mute);font-size:13px}
-.big strong{font-size:clamp(28px,5vw,40px);line-height:1.1;font-weight:900;font-variant-numeric:tabular-nums}
-.big .hit strong{color:var(--redk)}
-.card ul{margin:12px 0 0;padding-left:1.2em;font-size:14px;color:var(--mute)}
+.sum{font-weight:900;border-left:2px solid var(--ink)}
+tbody th{text-align:left;font-size:14px;color:var(--mute)}
+@media (max-width:560px){th,td{padding:6px 1px;font-size:13px;letter-spacing:0}thead th{font-size:11px}tr.up td{font-size:15px}.lab{width:3em}}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer a{color:var(--blue)}
 #err{color:var(--redk);font-weight:700}
-@media(max-width:600px){table{font-size:13px}.row{grid-template-columns:3.2em minmax(0,1fr) 3.6em;gap:8px}.row .t{font-size:18px}}
+@media(max-width:600px){table{font-size:13px}}
 </style>
 </head>
 <body>
 <header class="band"><div class="in">
-<h1>エンゲージステータス計算</h1>
-<p>ユニット・兵種・レベルを選ぶと、ステータスと上限がわかります。成長率や戦闘の命中率・ダメージも計算できます。式は「ステータスの仕様」メモのとおりです。</p>
-<nav id="nav"><a href="#status">ステータス</a><a href="#growth">成長率</a><a href="#fixed">レベルアップ</a><a href="#battle">戦闘</a></nav>
+<h1>ステータス計算</h1>
 </div></header>
 <main>
 <p id="err" class="band" hidden></p>
 
-<section id="v-status" class="band"><div class="in">
-<h2>ステータス</h2>
-<p class="lead">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。上限 = 兵種の上限 + 個人の上限補正。兵種を変えると、兵種の基本値の差だけ変わります。</p>
+<section class="band"><div class="in">
 <div class="ctl">
 <label>ユニット<select id="s-unit"></select></label>
-<label>難易度<select id="s-diff"><option value="normal">ノーマル</option><option value="hard">ハード</option><option value="lunatic">ルナティック</option></select></label>
-<label>今の兵種<select id="s-cls"></select></label>
-<label>加入後のレベルアップ回数<input type="number" id="s-n" min="0" max="99" value="0"></label>
 <label>成長方式<select id="s-mode"><option value="fixed">固定</option><option value="exp">ランダム（期待値）</option></select></label>
-<span class="chk"><input type="checkbox" id="s-star"><label for="s-star" style="display:inline">星玉の加護</label></span>
 </div>
-<p class="note" id="s-info"></p>
+<div class="seg"><label>兵種<select id="f-cls"></select></label><label>回数<input type="number" id="f-n" min="0" max="99" value="1"></label><label class="star">星玉<input type="checkbox" id="f-star"></label></div>
+<h2>成長率</h2>
+<div class="scroll"><table class="gr">
+<thead><tr id="g-head"></tr></thead>
+<tbody id="g-out"></tbody></table></div>
+<div class="key"><button type="button" id="s-add" class="btn">追加</button></div>
+<h2>ステータス</h2>
 <div class="scroll"><table>
-<thead><tr><th>能力</th><th>加入時</th><th>今の値</th><th>上限</th><th>成長率</th></tr></thead>
+<thead><tr id="s-head"></tr></thead>
 <tbody id="s-out"></tbody></table></div>
-<div class="key" style="margin-top:14px"><button type="button" id="s-toA" class="btn">戦闘のユニットAに入れる</button><button type="button" id="s-toB" class="btn">戦闘のユニットBに入れる</button></div>
-<p class="note">加入後のレベルアップは、すべて今の兵種で上がった前提です。ランダム成長では、上がる数の期待値を五捨五超入（ちょうど0.5は切り捨て、0.5を超えたら切り上げ）しています。固定成長のためる値の初期値は個人の成長率としています。ドーピングアイテムの分は入りません。</p>
-</div></section>
-
-<section id="v-growth" class="band" hidden><div class="in">
-<h2>実際の成長率</h2>
-<p class="lead">成長率 = 個人の成長率 + 兵種の成長率 + 持ち物の補正 + スキルの効果。合計がマイナスなら0です。</p>
-<div class="ctl">
-<label>ユニット<select id="g-unit"></select></label>
-<label>兵種<select id="g-cls"></select></label>
-<div><span class="chk"><input type="checkbox" id="g-star"><label for="g-star" style="display:inline">星玉の加護（全能力+15%）</label></span>
-<p class="note" id="g-jean"></p></div>
-</div>
-<details id="g-itemsbox"><summary>持ち物の補正（%）</summary><div class="items" id="g-items"></div></details>
-<div class="key"><span style="--c:var(--red)">個人</span><span style="--c:var(--blue)">兵種</span><span style="--c:#d9a400">持ち物・スキル</span><span>点線 = 100%</span></div>
-<div class="rows" id="g-out"></div>
-</div></section>
-
-<section id="v-fixed" class="band" hidden><div class="in">
-<h2>レベルアップで上がる数</h2>
-<p class="lead" id="f-lead"></p>
-<div class="ctl">
-<label>ユニット<select id="f-unit"></select></label>
-<label>兵種<select id="f-cls"></select></label>
-<label>レベルアップ回数<input type="number" id="f-n" min="0" max="99" value="9"></label>
-<label>成長方式<select id="f-mode"><option value="fixed">固定</option><option value="exp">ランダム（期待値）</option></select></label>
-<span class="chk"><input type="checkbox" id="f-star"><label for="f-star" style="display:inline">星玉の加護</label></span>
-</div>
-<details id="f-accbox"><summary>ためる値の今の値（空欄は個人の成長率）</summary><div class="items" id="f-acc"></div></details>
-<div class="scroll"><table>
-<thead id="f-head"></thead>
-<tbody id="f-out"></tbody></table></div>
-<p class="note">この回数のあいだ兵種を変えない前提です。上限に達した能力は上がらないので、上限は自分で確認してください。</p>
-</div></section>
-
-<section id="v-battle" class="band" hidden><div class="in">
-<h2>戦闘の計算</h2>
-<p class="lead">ステータスと武器を入れると、攻撃速度・命中率・必殺率・ダメージ・追撃が出ます。÷2は切り捨てです。</p>
-<div class="two" id="b-sides"></div>
-<p class="note">最初に入っている数値は計算例です。</p>
-<div class="vs" id="b-out"></div>
+<h2>履歴</h2>
+<div class="scroll"><table class="hist">
+<thead><tr><th class="no"></th><th>兵種</th><th>回数</th><th class="del"></th></tr></thead>
+<tbody id="h-out"></tbody></table></div>
+<p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、特殊兵種（シーフなど）からクラスチェンジすると21まで上がります。</p>
 </div></section>
 </main>
 <footer class="band"><div class="in">
@@ -162,104 +98,54 @@ const total=(u,c,star,items)=>{
 };
 
 const fillSel=(id,list,label)=>{$(id).innerHTML=list.map((x,i)=>`<option value="${i}">${esc(label(x))}</option>`).join("")};
-const clsLabel=c=>c.name_ja+(c.exclusive_to?`（${c.exclusive_to}）`:"")+(c.dlc?" DLC":"");
+// そのユニットが就ける兵種か（専用クラスは持ち主だけ、ペガサスは女性だけ。リュールは性別を選べるので女性扱いにもなる）
+const canUse=(u,c)=>(!c.exclusive_to_pid||c.exclusive_to_pid===u.pid)&&(!c.female_only||u.gender!=="male");
+const clsOpts=(u,sel)=>C.map((x,j)=>canUse(u,x)?`<option value="${j}"${j==sel?" selected":""}>${esc(clsLabel(x))}</option>`:"").join("");
+const clsLabel=c=>c.name_ja+(c.dlc?" DLC":"");
 
-const growth=()=>{
-  const u=U[$("g-unit").value],c=C[$("g-cls").value];
-  const items={};for(const [k] of S)items[k]=+$("gi-"+k).value||0;
-  const r=total(u,c,$("g-star").checked,items);
-  $("g-jean").textContent=u.name_en==="Jean"?"ジャンは努力の才で兵種の成長率が2倍です。":"";
-  $("g-out").innerHTML=S.map(([k,n])=>{
-    const v=r[k],w=a=>Math.max(0,a)/150*100;
-    return `<div class="row"><b>${n}</b><div class="bar"><i class="p" style="width:${w(v.p)}%"></i><i class="c" style="width:${w(v.c)}%"></i><i class="x" style="width:${w(v.x)}%"></i><span class="m"></span></div><span class="t">${v.t}%</span><span class="d">${v.p} + ${v.c}${v.x?` + ${v.x}`:""}</span></div>`;
-  }).join("");
-};
-
-// 成長率(%)×回数を受け取り、/100 を五捨五超入する（整数で計算して誤差を出さない）
-const half=v=>Math.floor((v+49)/100);
-const fixed=()=>{
-  const u=U[$("f-unit").value],c=C[$("f-cls").value],n=Math.max(0,Math.min(99,+$("f-n").value||0));
-  const r=total(u,c,$("f-star").checked),fx=$("f-mode").value==="fixed";
-  $("f-accbox").hidden=!fx;
-  $("f-lead").textContent=fx?"能力ごとにためる値があり、レベルアップごとに成長率を足します。100以上になると能力が上がり、100を引きます（200以上たまると2上がります）。ためる値の初期値は個人の成長率です。":"上がる数は、成長率×レベルアップ回数の期待値を五捨五超入した値です（ちょうど0.5は切り捨て、0.5を超えたら切り上げ）。";
-  $("f-head").innerHTML=fx?"<tr><th>能力</th><th>成長率</th><th>上がる数</th><th>終わったときのためる値</th></tr>":"<tr><th>能力</th><th>成長率</th><th>上がる数</th><th>期待値</th></tr>";
-  $("f-out").innerHTML=S.map(([k,name])=>{
-    if(!fx){const ex=r[k].t/100*n;return `<tr><td>${name}</td><td>${r[k].t}%</td><td class="up">+${half(r[k].t*n)}</td><td>${ex.toFixed(2)}</td></tr>`}
-    const raw=$("fa-"+k).value;let a=raw===""?u.growths[k]:+raw,up=0;
-    for(let i=0;i<n;i++){a+=r[k].t;up+=Math.floor(a/100);a%=100}
-    return `<tr><td>${name}</td><td>${r[k].t}%</td><td class="up">+${up}</td><td>${a}</td></tr>`;
-  }).join("");
-};
-
-const BF=[["str","力",30],["mag","魔力",10],["dex","技",25],["spd","速さ",28],["def","守備",15],["res","魔防",10],["lck","幸運",20],["bld","体格",9],["mt","武器の威力",11],["wt","武器の重さ",10],["whit","武器の命中",85],["wcrt","武器の必殺",0],["wavo","武器の回避",0],["wddg","武器の必避",0],["shit","支援の命中",0],["savo","支援の回避",0],["scrt","支援の必殺",0],["sddg","支援の必避",0],["tavo","地形の回避",0],["tdef","地形の防御",0]];
-const B2={str:22,mag:5,dex:18,spd:20,def:20,res:8,lck:10,bld:12,mt:8,wt:8,whit:90,tavo:0,tdef:0};
-$("b-sides").innerHTML=["a","b"].map(s=>`<fieldset><legend>${s==="a"?"ユニットA":"ユニットB"}</legend>
-<span class="chk"><input type="checkbox" id="b${s}-magic"><label for="b${s}-magic" style="display:inline">魔法で攻撃する</label></span>
-<div class="g">${BF.map(([k,n,v])=>`<label>${n}<input type="number" id="b${s}-${k}" value="${s==="a"?v:(B2[k]??v)}"></label>`).join("")}</div></fieldset>`).join("");
-
-const side=s=>{const o={};for(const [k] of BF)o[k]=+$(`b${s}-${k}`).value||0;o.magic=$(`b${s}-magic`).checked;
-  o.as=o.spd-Math.max(o.wt-o.bld,0);
-  o.atk=(o.magic?o.mag:o.str)+o.mt;
-  o.hit=o.dex*2+Math.floor(o.lck/2)+o.whit+o.shit;
-  o.avo=o.as*2+Math.floor(o.lck/2)+o.wavo+o.savo+o.tavo;
-  o.crt=Math.floor(o.dex/2)+o.wcrt+o.scrt;
-  o.ddg=o.lck+o.wddg+o.sddg;return o};
-const clamp=x=>Math.max(0,Math.min(100,x));
-const battle=()=>{
-  const A=side("a"),B=side("b");
-  const card=(x,y,nx,ny)=>{
-    const dmg=Math.max(x.atk-((x.magic?y.res:y.def)+y.tdef),0),hit=clamp(x.hit-y.avo),crt=clamp(x.crt-y.ddg),dbl=x.as-y.as>=5;
-    return `<div class="card"><h3>${nx} → ${ny}</h3><div class="big"><div><small>ダメージ</small><strong>${dmg}${dbl?"×2":""}</strong></div><div class="hit"><small>命中率</small><strong>${hit}%</strong></div><div><small>必殺率</small><strong>${crt}%</strong></div></div>
-<ul><li>攻撃速度 ${x.as}（相手 ${y.as}）${dbl?"：追撃あり":"：追撃なし"}</li><li>攻撃力 ${x.atk}／命中 ${x.hit}／必殺 ${x.crt}</li><li>回避 ${x.avo}／必避 ${x.ddg}</li><li>必殺が出るとダメージ ${dmg*3}</li></ul></div>`};
-  $("b-out").innerHTML=card(A,B,"A","B")+card(B,A,"B","A");
-};
-
-const DN={normal:"ノーマル",hard:"ハード",lunatic:"ルナティック"};
-const ST=[...S,["mov","移動"]];
+let hist=[];
 const status=()=>{
-  const u=U[$("s-unit").value],c=C[$("s-cls").value],d=$("s-diff").value,n=Math.max(0,Math.min(99,+$("s-n").value||0)),fx=$("s-mode").value==="fixed";
+  const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",sg=hist.map(x=>({c:C[x.cls],n:x.n,star:x.star}));
   const jc=C.find(x=>x.name_en===u.join_class),lv=u.join_level-1+(jc.tier_rank===1?19:0);
-  const r=total(u,c,$("s-star").checked);
-  $("s-info").textContent=`${u.name_ja}は${jc.name_ja} Lv${u.join_level}で加入。レベル数は${lv}${jc.tier_rank===1?"（上級兵種なので+19）":""}。`;
-  const out={};
-  $("s-out").innerHTML=ST.map(([k,name])=>{
-    const g=u.growths[k]||0,own=u.offsets[d][k]+Math.round(g*lv/100);
-    const join=jc.bases[k]+own,cap=c.caps[k]+u.cap_mods[k],t=r[k]?.t||0;
-    let gain=0;
-    if(fx){let a=g;for(let i=0;i<n;i++){a+=t;gain+=Math.floor(a/100);a%=100}}else gain=half(t*n);
-    let now=c.bases[k]+own+gain,capped=now>=cap;if(capped)now=cap;
-    out[k]=Math.round(now);
-    const nv=String(now);
-    return `<tr><td>${name}</td><td>${join}</td><td class="up">${nv}${capped?"（上限）":""}</td><td class="capd">${cap}</td><td>${k==="mov"?"−":t+"%"}</td></tr>`;
-  }).join("");
-  status.last=out;
+  const fc=C[$("f-cls").value],fs=$("f-star").checked;
+  $("h-out").innerHTML=`<tr><td class="no">加入</td><td>${esc(jc.name_ja)}</td><td>Lv${u.join_level}</td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr><td class="no">${i+1}</td><td>${esc(x.c.name_ja)}${x.star?"★":""}</td><td>${x.n}</td><td class="del"><button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を消す">消す</button></td></tr>`).join("");
+  const R=S.map(([k,name])=>{
+    const g=u.growths[k],own=u.offsets.normal[k]+Math.round(g*lv/100);
+    const join=jc.bases[k]+own,capOf=c=>c.caps[k]+u.cap_mods[k];
+    let now,prev=jc,a=g,V;const h=[join];
+    if(fx){now=join;
+      for(const x of sg){now+=x.c.bases[k]-prev.bases[k];const cap=capOf(x.c);now=Math.min(now,cap);
+        const t=total(u,x.c,x.star)[k].t;
+        for(let i=0;i<x.n;i++){a+=t;now+=Math.floor(a/100);a%=100;now=Math.min(now,cap)}
+        prev=x.c;h.push(now)}
+    }else{V=join*100;
+      for(const x of sg){V+=(x.c.bases[k]-prev.bases[k])*100;const cap=capOf(x.c)*100;V=Math.min(V,cap);
+        const t=total(u,x.c,x.star)[k].t;V=Math.min(V+t*x.n,cap);prev=x.c;h.push(Math.floor((V+49)/100))}
+      now=h[h.length-1]}
+    return {name,h,t:total(u,fc,fs)[k].t};
+  });
+  const head=`<th class="lab"></th>${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
+  $("s-head").innerHTML=head.replace('<th class="lab"></th>','<th class="lab">Lv</th>');$("g-head").innerHTML=head;
+  const row=(lab,v,cls,f)=>`<tr${cls}><th class="lab">${lab}</th>${v.map(x=>`<td>${x}${f}</td>`).join("")}<td class="sum">${v.reduce((a,x)=>a+x,0)}${f}</td></tr>`;
+  const il=[u.initial_internal_level];let pc=jc;
+  for(const x of sg){let v=il[il.length-1];if(pc.tier==="special"&&x.c!==pc)v=Math.max(v,21);il.push(v+x.n);pc=x.c}
+  $("s-out").innerHTML=R[0].h.map((_,i)=>row(il[i],R.map(x=>x.h[i]),i===sg.length?' class="up"':"","")).join("");
+  $("g-out").innerHTML=row("",R.map(x=>x.t),"","%");
 };
-const toBattle=s=>{const o=status.last;if(!o)return;for(const k of ["str","mag","dex","spd","def","res","lck","bld"])$(`b${s}-${k}`).value=o[k];battle();location.hash="battle"};
-$("s-toA").addEventListener("click",()=>toBattle("a"));$("s-toB").addEventListener("click",()=>toBattle("b"));
-
-const views=["status","growth","fixed","battle"];
-const route=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:"status";
-  views.forEach(x=>{$("v-"+x).hidden=x!==v});
-  document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v))};
-addEventListener("hashchange",route);route();
-
-$("g-items").innerHTML=S.map(([k,n])=>`<label>${n}<input type="number" id="gi-${k}" value="0"></label>`).join("");
-$("f-acc").innerHTML=S.map(([k,n])=>`<label>${n}<input type="number" id="fa-${k}" min="0" max="99"></label>`).join("");
-
 const boot=async()=>{
   try{
     const [u,c]=await Promise.all(["data/engage_growth_rates.json","data/engage_class_growth_rates.json"].map(p=>fetch(p).then(r=>{if(!r.ok)throw new Error(p);return r.json()})));
     U=u.units;C=c.classes;
   }catch(e){$("err").hidden=false;$("err").textContent="成長率データを読み込めませんでした。";return}
   const ul=x=>x.name_ja+(x.dlc?" DLC":"");
-  fillSel("s-unit",U,ul);fillSel("s-cls",C,clsLabel);fillSel("g-unit",U,ul);fillSel("f-unit",U,ul);fillSel("g-cls",C,clsLabel);fillSel("f-cls",C,clsLabel);
+  fillSel("s-unit",U,ul);
   const ix=(list,en)=>String(list.findIndex(x=>x.name_en===en));
-  const syncCls=()=>{$("s-cls").value=ix(C,U[$("s-unit").value].join_class)};
+  const syncCls=()=>{const u=U[$("s-unit").value];hist=[];$("f-cls").innerHTML=clsOpts(u,ix(C,u.join_class));$("f-star").checked=false;$("f-n").value=1};
   $("s-unit").addEventListener("change",syncCls);
   $("s-unit").value=ix(U,"Kagetsu");syncCls();
-  $("g-unit").value=ix(U,"Kagetsu");$("g-cls").value=ix(C,"Swordmaster");
-  $("f-unit").value=ix(U,"Jean");$("f-cls").value=ix(C,"Mage");
-  const all=()=>{status();growth();fixed();battle()};
+  $("s-add").addEventListener("click",()=>{hist.push({cls:$("f-cls").value,n:Math.max(0,Math.min(99,+$("f-n").value||0)),star:$("f-star").checked});all()});
+  $("h-out").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;hist.splice(+d.dataset.del,1);all()});
+  const all=()=>status();
   document.addEventListener("input",all);
   document.addEventListener("change",all);
   all();

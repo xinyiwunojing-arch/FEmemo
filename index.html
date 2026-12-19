@@ -36,14 +36,14 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right}
 #s-out td,#s-head th,#g-out td,#g-head th{text-align:center}
 table.gr{margin:0 0 14px}
-.scroll table{table-layout:fixed}
+.scroll table{table-layout:fixed}.lab{width:2.6em;text-align:left}
+tr.up td{color:var(--redk);font-weight:900;font-size:20px}
 h2{font-size:16px;font-weight:900;margin:18px 0 4px}
 thead th{font-size:14px;color:var(--mute)}
 .btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
 .sum{font-weight:900;border-left:2px solid var(--ink)}
 tbody th{text-align:left;font-size:14px;color:var(--mute)}
-@media (max-width:560px){th,td{padding:6px 1px;font-size:13px;letter-spacing:0}thead th{font-size:11px}td.up{font-size:15px}}
-td.up{color:var(--redk);font-weight:900;font-size:20px}
+@media (max-width:560px){th,td{padding:6px 1px;font-size:13px;letter-spacing:0}thead th{font-size:11px}tr.up td{font-size:15px}.lab{width:2.2em}}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer a{color:var(--blue)}
 #err{color:var(--redk);font-weight:700}
@@ -114,23 +114,23 @@ const status=()=>{
   const R=S.map(([k,name])=>{
     const g=u.growths[k],own=u.offsets.normal[k]+Math.round(g*lv/100);
     const join=jc.bases[k]+own,capOf=c=>c.caps[k]+u.cap_mods[k];
-    let now,prev=jc,a=g,V;
+    let now,prev=jc,a=g,V;const h=[join];
     if(fx){now=join;
       for(const x of sg){now+=x.c.bases[k]-prev.bases[k];const cap=capOf(x.c);now=Math.min(now,cap);
         const t=total(u,x.c,x.star)[k].t;
         for(let i=0;i<x.n;i++){a+=t;now+=Math.floor(a/100);a%=100;now=Math.min(now,cap)}
-        prev=x.c}
+        prev=x.c;h.push(now)}
     }else{V=join*100;
       for(const x of sg){V+=(x.c.bases[k]-prev.bases[k])*100;const cap=capOf(x.c)*100;V=Math.min(V,cap);
-        const t=total(u,x.c,x.star)[k].t;V=Math.min(V+t*x.n,cap);prev=x.c}
-      now=Math.floor((V+49)/100)}
-    return {name,now,t:total(u,last,lastSeg.star)[k].t};
+        const t=total(u,x.c,x.star)[k].t;V=Math.min(V+t*x.n,cap);prev=x.c;h.push(Math.floor((V+49)/100))}
+      now=h[h.length-1]}
+    return {name,h,t:total(u,last,lastSeg.star)[k].t};
   });
-  const tot=f=>R.reduce((a,x)=>a+x[f],0);
-  const head=`${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
+  const head=`<th class="lab"></th>${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
   $("s-head").innerHTML=head;$("g-head").innerHTML=head;
-  $("s-out").innerHTML=`<tr>${R.map(x=>`<td class="up">${x.now}</td>`).join("")}<td class="up sum">${tot("now")}</td></tr>`;
-  $("g-out").innerHTML=`<tr>${R.map(x=>`<td>${x.t}%</td>`).join("")}<td class="sum">${tot("t")}%</td></tr>`;
+  const row=(lab,v,cls,f)=>`<tr${cls}><th class="lab">${lab}</th>${v.map(x=>`<td>${x}${f}</td>`).join("")}<td class="sum">${v.reduce((a,x)=>a+x,0)}${f}</td></tr>`;
+  $("s-out").innerHTML=R[0].h.map((_,i)=>row(i?i:"加入",R.map(x=>x.h[i]),i===sg.length?' class="up"':"","")).join("");
+  $("g-out").innerHTML=row("",R.map(x=>x.t),"","%");
 };
 const boot=async()=>{
   try{

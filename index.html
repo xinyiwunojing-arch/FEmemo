@@ -32,7 +32,6 @@ select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{ou
 .seg .no{font-weight:900;font-size:18px;min-height:44px;display:flex;align-items:center}
 .seg .btn{padding:8px 14px}
 .seg .opt{grid-column:2/4;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.seg .lvl{grid-column:2/4;font-size:13px;color:var(--mute);margin-top:-4px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
 th:first-child,td:first-child{text-align:left}
@@ -94,7 +93,7 @@ const canUse=(u,c)=>(!c.exclusive_to_pid||c.exclusive_to_pid===u.pid)&&(!c.femal
 const clsOpts=(u,sel)=>C.map((x,j)=>canUse(u,x)?`<option value="${j}"${j==sel?" selected":""}>${esc(clsLabel(x))}</option>`:"").join("");
 const clsLabel=c=>c.name_ja+(c.exclusive_to&&!c.name_ja.includes(c.exclusive_to)?`（${c.exclusive_to}）`:"")+(c.dlc?" DLC":"");
 
-const segRow=(i,cls,n,star)=>`<div class="seg" data-i="${i}"><span class="no">${i+1}</span><label>兵種<select id="s-cls-${i}">${clsOpts(U[$("s-unit").value],cls)}</select></label><label>回数<input type="number" id="s-n-${i}" min="0" max="99" value="${n}"></label><div class="opt"><span class="chk"><input type="checkbox" id="s-star-${i}"${star?" checked":""}><label for="s-star-${i}" style="display:inline">星玉の加護</label></span>${i?`<button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目の兵種を消す">消す</button>`:""}</div><span class="lvl" id="s-lv-${i}"></span></div>`;
+const segRow=(i,cls,n,star)=>`<div class="seg" data-i="${i}"><span class="no">${i+1}</span><label>兵種<select id="s-cls-${i}">${clsOpts(U[$("s-unit").value],cls)}</select></label><label>回数<input type="number" id="s-n-${i}" min="0" max="99" value="${n}"></label><div class="opt"><span class="chk"><input type="checkbox" id="s-star-${i}"${star?" checked":""}><label for="s-star-${i}" style="display:inline">星玉の加護</label></span>${i?`<button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目の兵種を消す">消す</button>`:""}</div></div>`;
 const segs=()=>[...document.querySelectorAll("#s-segs .seg")].map((e,i)=>({c:C[$("s-cls-"+i).value],n:Math.max(0,Math.min(99,+$("s-n-"+i).value||0)),star:$("s-star-"+i).checked}));
 const setSegs=list=>{$("s-segs").innerHTML=list.map((x,i)=>segRow(i,x.cls,x.n,x.star)).join("")};
 const readSegs=()=>[...document.querySelectorAll("#s-segs .seg")].map((e,i)=>({cls:$("s-cls-"+i).value,n:$("s-n-"+i).value,star:$("s-star-"+i).checked}));
@@ -102,8 +101,6 @@ const status=()=>{
   const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",sg=segs();
   const jc=C.find(x=>x.name_en===u.join_class),lv=u.join_level-1+(jc.tier_rank===1?19:0);
   const lastSeg=sg[sg.length-1],last=lastSeg.c,ups=sg.reduce((a,x)=>a+x.n,0);
-  // 兵種ごとの表示レベル（行が変わるたびにクラスチェンジしてLv1に戻る）
-  let L=u.join_level;sg.forEach((x,i)=>{if(i||x.c!==jc)L=1;const end=L+x.n,mx=x.c.max_level;$("s-lv-"+i).textContent=`Lv${L} → Lv${end}${end>mx?`（この兵種の最大Lv${mx}を超えています）`:""}`;L=end});
   $("s-info").textContent=`${u.name_ja}は${jc.name_ja} Lv${u.join_level}で加入。レベル数は${lv}${jc.tier_rank===1?"（上級兵種なので+19）":""}。加入後のレベルアップは合計${ups}回、今の兵種は${last.name_ja}。`;
   const sum={join:0,now:0,cap:0,t:0};
   $("s-out").innerHTML=S.map(([k,name])=>{

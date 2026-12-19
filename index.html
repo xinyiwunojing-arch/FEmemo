@@ -33,12 +33,14 @@ select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{ou
 .seg .btn{padding:8px 14px}
 .seg .opt{grid-column:2/4;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right}
+#s-out td,#s-head th{text-align:center}
 th:first-child,td:first-child{text-align:left}
 thead th{font-size:14px;color:var(--mute)}
 .btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
-td.capd{color:var(--mute)}
-tr.sum td{font-weight:900;border-top:2px solid var(--ink)}
+.sum{font-weight:900;border-left:2px solid var(--ink)}
+tbody th{text-align:left;font-size:14px;color:var(--mute)}
+@media (max-width:560px){th,td{padding:6px 2px;font-size:13px}td.up{font-size:16px}}
 td.up{color:var(--redk);font-weight:900;font-size:20px}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer a{color:var(--blue)}
@@ -61,10 +63,10 @@ footer a{color:var(--blue)}
 <div class="segs" id="s-segs"></div>
 <div class="key"><button type="button" id="s-add" class="btn">兵種を追加</button></div>
 <div class="scroll"><table>
-<thead><tr><th>能力</th><th>加入時</th><th>今の値</th><th>上限</th><th>成長率</th></tr></thead>
+<thead><tr id="s-head"></tr></thead>
 <tbody id="s-out"></tbody></table></div>
 <p class="note" id="s-info" style="margin-top:14px"></p>
-<p class="note">加入時 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。上限 = 兵種の上限 + 個人の上限補正。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。</p>
+<p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。</p>
 </div></section>
 </main>
 <footer class="band"><div class="in">
@@ -102,8 +104,7 @@ const status=()=>{
   const jc=C.find(x=>x.name_en===u.join_class),lv=u.join_level-1+(jc.tier_rank===1?19:0);
   const lastSeg=sg[sg.length-1],last=lastSeg.c,ups=sg.reduce((a,x)=>a+x.n,0);
   $("s-info").textContent=`${u.name_ja}は${jc.name_ja} Lv${u.join_level}で加入。レベル数は${lv}${jc.tier_rank===1?"（上級兵種なので+19）":""}。加入後のレベルアップは合計${ups}回、今の兵種は${last.name_ja}。`;
-  const sum={join:0,now:0,cap:0,t:0};
-  $("s-out").innerHTML=S.map(([k,name])=>{
+  const R=S.map(([k,name])=>{
     const g=u.growths[k],own=u.offsets.normal[k]+Math.round(g*lv/100);
     const join=jc.bases[k]+own,capOf=c=>c.caps[k]+u.cap_mods[k];
     let now,prev=jc,a=g,V;
@@ -116,10 +117,12 @@ const status=()=>{
       for(const x of sg){V+=(x.c.bases[k]-prev.bases[k])*100;const cap=capOf(x.c)*100;V=Math.min(V,cap);
         const t=total(u,x.c,x.star)[k].t;V=Math.min(V+t*x.n,cap);prev=x.c}
       now=Math.floor((V+49)/100)}
-    const cap=capOf(last),capped=now>=cap,t=total(u,last,lastSeg.star)[k].t;
-    sum.join+=join;sum.now+=now;sum.cap+=cap;sum.t+=t;
-    return `<tr><td>${name}</td><td>${join}</td><td class="up">${now}${capped?"（上限）":""}</td><td class="capd">${cap}</td><td>${t}%</td></tr>`;
-  }).join("")+`<tr class="sum"><td>合計</td><td>${sum.join}</td><td class="up">${sum.now}</td><td class="capd">${sum.cap}</td><td>${sum.t}%</td></tr>`;
+    return {name,now,t:total(u,last,lastSeg.star)[k].t};
+  });
+  const tot=f=>R.reduce((a,x)=>a+x[f],0);
+  $("s-head").innerHTML=`<th></th>${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
+  $("s-out").innerHTML=`<tr><th>能力値</th>${R.map(x=>`<td class="up">${x.now}</td>`).join("")}<td class="up sum">${tot("now")}</td></tr>`
+    +`<tr><th>成長率%</th>${R.map(x=>`<td>${x.t}</td>`).join("")}<td class="sum">${tot("t")}</td></tr>`;
 };
 const boot=async()=>{
   try{

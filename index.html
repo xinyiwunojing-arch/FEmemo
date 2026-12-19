@@ -27,16 +27,14 @@ select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{ou
 .note{font-size:14px;color:var(--mute);margin:6px 0 0}
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 12px}
 .scroll{overflow-x:auto}
-.segs{display:grid;gap:10px;margin:0 0 10px}
-.seg{display:grid;grid-template-columns:2em minmax(0,1fr) 6em;gap:10px;align-items:end}
-.seg .no{font-weight:900;font-size:18px;min-height:44px;display:flex;align-items:center}
-.seg .btn{padding:8px 14px}
-.seg .opt{grid-column:2/4;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) 6em;gap:10px;align-items:end;margin:0 0 6px}
+.seg .opt{grid-column:1/3;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right}
 #s-out td,#s-head th,#g-out td,#g-head th{text-align:center}
 table.gr{margin:0 0 14px}
-.scroll table{table-layout:fixed}.lab{width:3.6em;text-align:left}
+.scroll table{table-layout:fixed}
+table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left}table.hist .no{width:2.4em}table.hist .del{width:5em;text-align:right}table.hist .btn{min-height:36px;padding:4px 14px}.lab{width:3.6em;text-align:left}
 tr.up td{color:var(--redk);font-weight:900;font-size:20px}
 h2{font-size:16px;font-weight:900;margin:18px 0 4px}
 thead th{font-size:14px;color:var(--mute)}
@@ -62,17 +60,20 @@ footer a{color:var(--blue)}
 <label>ユニット<select id="s-unit"></select></label>
 <label>成長方式<select id="s-mode"><option value="fixed">固定</option><option value="exp">ランダム（期待値）</option></select></label>
 </div>
-<div class="segs" id="s-segs"></div>
+<div class="seg"><label>兵種<select id="f-cls"></select></label><label>回数<input type="number" id="f-n" min="0" max="99" value="1"></label><div class="opt"><span class="chk"><input type="checkbox" id="f-star"><label for="f-star" style="display:inline">星玉の加護</label></span></div></div>
 <h2>成長率</h2>
 <div class="scroll"><table class="gr">
 <thead><tr id="g-head"></tr></thead>
 <tbody id="g-out"></tbody></table></div>
-<div class="key"><button type="button" id="s-add" class="btn">兵種を追加</button></div>
+<div class="key"><button type="button" id="s-add" class="btn">追加</button></div>
 <h2>ステータス</h2>
 <div class="scroll"><table>
 <thead><tr id="s-head"></tr></thead>
 <tbody id="s-out"></tbody></table></div>
-<p class="note" id="s-info" style="margin-top:14px"></p>
+<h2>履歴</h2>
+<div class="scroll"><table class="hist">
+<thead><tr><th class="no"></th><th>兵種</th><th>回数</th><th>星玉</th><th class="del"></th></tr></thead>
+<tbody id="h-out"></tbody></table></div>
 <p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、特殊兵種（シーフなど）からクラスチェンジすると21まで上がります。</p>
 </div></section>
 </main>
@@ -102,15 +103,12 @@ const canUse=(u,c)=>(!c.exclusive_to_pid||c.exclusive_to_pid===u.pid)&&(!c.femal
 const clsOpts=(u,sel)=>C.map((x,j)=>canUse(u,x)?`<option value="${j}"${j==sel?" selected":""}>${esc(clsLabel(x))}</option>`:"").join("");
 const clsLabel=c=>c.name_ja+(c.exclusive_to&&!c.name_ja.includes(c.exclusive_to)?`（${c.exclusive_to}）`:"")+(c.dlc?" DLC":"");
 
-const segRow=(i,cls,n,star)=>`<div class="seg" data-i="${i}"><span class="no">${i+1}</span><label>兵種<select id="s-cls-${i}">${clsOpts(U[$("s-unit").value],cls)}</select></label><label>回数<input type="number" id="s-n-${i}" min="0" max="99" value="${n}"></label><div class="opt"><span class="chk"><input type="checkbox" id="s-star-${i}"${star?" checked":""}><label for="s-star-${i}" style="display:inline">星玉の加護</label></span>${i?`<button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目の兵種を消す">消す</button>`:""}</div></div>`;
-const segs=()=>[...document.querySelectorAll("#s-segs .seg")].map((e,i)=>({c:C[$("s-cls-"+i).value],n:Math.max(0,Math.min(99,+$("s-n-"+i).value||0)),star:$("s-star-"+i).checked}));
-const setSegs=list=>{$("s-segs").innerHTML=list.map((x,i)=>segRow(i,x.cls,x.n,x.star)).join("")};
-const readSegs=()=>[...document.querySelectorAll("#s-segs .seg")].map((e,i)=>({cls:$("s-cls-"+i).value,n:$("s-n-"+i).value,star:$("s-star-"+i).checked}));
+let hist=[];
 const status=()=>{
-  const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",sg=segs();
+  const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",sg=hist.map(x=>({c:C[x.cls],n:x.n,star:x.star}));
   const jc=C.find(x=>x.name_en===u.join_class),lv=u.join_level-1+(jc.tier_rank===1?19:0);
-  const lastSeg=sg[sg.length-1],last=lastSeg.c,ups=sg.reduce((a,x)=>a+x.n,0);
-  $("s-info").innerHTML="職歴："+[`加入 ${esc(jc.name_ja)} Lv${u.join_level}`,...sg.map((x,i)=>`${i+1} ${esc(x.c.name_ja)} ${x.n}回${x.star?"（星玉）":""}`)].join(" → ");
+  const fc=C[$("f-cls").value],fs=$("f-star").checked;
+  $("h-out").innerHTML=`<tr><td class="no">加入</td><td>${esc(jc.name_ja)}</td><td>Lv${u.join_level}</td><td></td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr><td class="no">${i+1}</td><td>${esc(x.c.name_ja)}</td><td>${x.n}</td><td>${x.star?"あり":""}</td><td class="del"><button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を消す">消す</button></td></tr>`).join("");
   const R=S.map(([k,name])=>{
     const g=u.growths[k],own=u.offsets.normal[k]+Math.round(g*lv/100);
     const join=jc.bases[k]+own,capOf=c=>c.caps[k]+u.cap_mods[k];
@@ -124,7 +122,7 @@ const status=()=>{
       for(const x of sg){V+=(x.c.bases[k]-prev.bases[k])*100;const cap=capOf(x.c)*100;V=Math.min(V,cap);
         const t=total(u,x.c,x.star)[k].t;V=Math.min(V+t*x.n,cap);prev=x.c;h.push(Math.floor((V+49)/100))}
       now=h[h.length-1]}
-    return {name,h,t:total(u,last,lastSeg.star)[k].t};
+    return {name,h,t:total(u,fc,fs)[k].t};
   });
   const head=`<th class="lab"></th>${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
   $("s-head").innerHTML=head.replace('<th class="lab"></th>','<th class="lab">Lv</th>');$("g-head").innerHTML=head;
@@ -142,11 +140,11 @@ const boot=async()=>{
   const ul=x=>x.name_ja+(x.dlc?" DLC":"");
   fillSel("s-unit",U,ul);
   const ix=(list,en)=>String(list.findIndex(x=>x.name_en===en));
-  const syncCls=()=>{setSegs([{cls:ix(C,U[$("s-unit").value].join_class),n:0,star:false}])};
+  const syncCls=()=>{const u=U[$("s-unit").value];hist=[];$("f-cls").innerHTML=clsOpts(u,ix(C,u.join_class));$("f-star").checked=false;$("f-n").value=1};
   $("s-unit").addEventListener("change",syncCls);
   $("s-unit").value=ix(U,"Kagetsu");syncCls();
-  $("s-add").addEventListener("click",()=>{const l=readSegs();l.push({cls:l[l.length-1].cls,n:0,star:l[l.length-1].star});setSegs(l);all();$("s-cls-"+(l.length-1)).focus()});
-  $("s-segs").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;const l=readSegs();l.splice(+d.dataset.del,1);setSegs(l);all()});
+  $("s-add").addEventListener("click",()=>{hist.push({cls:$("f-cls").value,n:Math.max(0,Math.min(99,+$("f-n").value||0)),star:$("f-star").checked});all()});
+  $("h-out").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;hist.splice(+d.dataset.del,1);all()});
   const all=()=>status();
   document.addEventListener("input",all);
   document.addEventListener("change",all);

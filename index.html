@@ -18,7 +18,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Goth
 .in{max-width:1240px;margin:0 auto}
 header{background:var(--red);color:#fff}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:900}
-h2{font-size:28px;line-height:1.1;margin:0 0 6px}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-bottom:22px}
 label{display:grid;gap:4px;font-weight:700;font-size:14px}
 select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
@@ -48,20 +47,18 @@ footer a{color:var(--blue)}
 </head>
 <body>
 <header class="band"><div class="in">
-<h1>エンゲージステータス計算</h1>
+<h1>ステータス計算</h1>
 </div></header>
 <main>
 <p id="err" class="band" hidden></p>
 
 <section class="band"><div class="in">
-<h2>ステータス</h2>
 <div class="ctl">
 <label>ユニット<select id="s-unit"></select></label>
 <label>難易度<select id="s-diff"><option value="normal">ノーマル</option><option value="hard">ハード</option><option value="lunatic">ルナティック</option></select></label>
 <label>成長方式<select id="s-mode"><option value="fixed">固定</option><option value="exp">ランダム（期待値）</option></select></label>
 <span class="chk"><input type="checkbox" id="s-star"><label for="s-star" style="display:inline">星玉の加護</label></span>
 </div>
-<h3 style="margin:0 0 8px;font-size:18px">兵種ごとのレベルアップ回数</h3>
 <div class="segs" id="s-segs"></div>
 <div class="key"><button type="button" id="s-add" class="btn">兵種を追加</button></div>
 <div class="scroll"><table>

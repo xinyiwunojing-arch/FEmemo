@@ -36,14 +36,14 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right}
 #s-out td,#s-head th,#g-out td,#g-head th{text-align:center}
 table.gr{margin:0 0 14px}
-.scroll table{table-layout:fixed}.lab{width:2.6em;text-align:left}
+.scroll table{table-layout:fixed}.lab{width:3.6em;text-align:left}
 tr.up td{color:var(--redk);font-weight:900;font-size:20px}
 h2{font-size:16px;font-weight:900;margin:18px 0 4px}
 thead th{font-size:14px;color:var(--mute)}
 .btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
 .sum{font-weight:900;border-left:2px solid var(--ink)}
 tbody th{text-align:left;font-size:14px;color:var(--mute)}
-@media (max-width:560px){th,td{padding:6px 1px;font-size:13px;letter-spacing:0}thead th{font-size:11px}tr.up td{font-size:15px}.lab{width:2.2em}}
+@media (max-width:560px){th,td{padding:6px 1px;font-size:13px;letter-spacing:0}thead th{font-size:11px}tr.up td{font-size:15px}.lab{width:3em}}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer a{color:var(--blue)}
 #err{color:var(--redk);font-weight:700}
@@ -73,7 +73,7 @@ footer a{color:var(--blue)}
 <thead><tr id="s-head"></tr></thead>
 <tbody id="s-out"></tbody></table></div>
 <p class="note" id="s-info" style="margin-top:14px"></p>
-<p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。</p>
+<p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、特殊兵種（シーフなど）からクラスチェンジすると21まで上がります。</p>
 </div></section>
 </main>
 <footer class="band"><div class="in">
@@ -127,9 +127,11 @@ const status=()=>{
     return {name,h,t:total(u,last,lastSeg.star)[k].t};
   });
   const head=`<th class="lab"></th>${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
-  $("s-head").innerHTML=head;$("g-head").innerHTML=head;
+  $("s-head").innerHTML=head.replace('<th class="lab"></th>','<th class="lab">内部Lv</th>');$("g-head").innerHTML=head;
   const row=(lab,v,cls,f)=>`<tr${cls}><th class="lab">${lab}</th>${v.map(x=>`<td>${x}${f}</td>`).join("")}<td class="sum">${v.reduce((a,x)=>a+x,0)}${f}</td></tr>`;
-  $("s-out").innerHTML=R[0].h.map((_,i)=>row(i?i:"加入",R.map(x=>x.h[i]),i===sg.length?' class="up"':"","")).join("");
+  const il=[u.initial_internal_level];let pc=jc;
+  for(const x of sg){let v=il[il.length-1];if(pc.tier==="special"&&x.c!==pc)v=Math.max(v,21);il.push(v+x.n);pc=x.c}
+  $("s-out").innerHTML=R[0].h.map((_,i)=>row(il[i],R.map(x=>x.h[i]),i===sg.length?' class="up"':"","")).join("");
   $("g-out").innerHTML=row("",R.map(x=>x.t),"","%");
 };
 const boot=async()=>{

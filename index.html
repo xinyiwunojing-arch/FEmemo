@@ -36,13 +36,13 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right}
 #s-out td,#s-head th,#g-out td,#g-head th{text-align:center}
 table.gr{margin:0 0 14px}
-.scroll table{table-layout:fixed}.scroll th:first-child{width:4.6em}
-th:first-child,td:first-child{text-align:left}
+.scroll table{table-layout:fixed}
+h2{font-size:16px;font-weight:900;margin:18px 0 4px}
 thead th{font-size:14px;color:var(--mute)}
 .btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
 .sum{font-weight:900;border-left:2px solid var(--ink)}
 tbody th{text-align:left;font-size:14px;color:var(--mute)}
-@media (max-width:560px){th,td{padding:6px 1px;font-size:13px;letter-spacing:0}thead th{font-size:11px}.scroll th:first-child{width:4em;font-size:11px}td.up{font-size:15px}}
+@media (max-width:560px){th,td{padding:6px 1px;font-size:13px;letter-spacing:0}thead th{font-size:11px}td.up{font-size:15px}}
 td.up{color:var(--redk);font-weight:900;font-size:20px}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer a{color:var(--blue)}
@@ -63,10 +63,12 @@ footer a{color:var(--blue)}
 <label>成長方式<select id="s-mode"><option value="fixed">固定</option><option value="exp">ランダム（期待値）</option></select></label>
 </div>
 <div class="segs" id="s-segs"></div>
+<h2>成長率</h2>
 <div class="scroll"><table class="gr">
 <thead><tr id="g-head"></tr></thead>
 <tbody id="g-out"></tbody></table></div>
 <div class="key"><button type="button" id="s-add" class="btn">兵種を追加</button></div>
+<h2>ステータス</h2>
 <div class="scroll"><table>
 <thead><tr id="s-head"></tr></thead>
 <tbody id="s-out"></tbody></table></div>
@@ -125,10 +127,10 @@ const status=()=>{
     return {name,now,t:total(u,last,lastSeg.star)[k].t};
   });
   const tot=f=>R.reduce((a,x)=>a+x[f],0);
-  const head=`<th></th>${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
+  const head=`${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
   $("s-head").innerHTML=head;$("g-head").innerHTML=head;
-  $("s-out").innerHTML=`<tr><th>能力値</th>${R.map(x=>`<td class="up">${x.now}</td>`).join("")}<td class="up sum">${tot("now")}</td></tr>`;
-  $("g-out").innerHTML=`<tr><th>成長率%</th>${R.map(x=>`<td>${x.t}</td>`).join("")}<td class="sum">${tot("t")}</td></tr>`;
+  $("s-out").innerHTML=`<tr>${R.map(x=>`<td class="up">${x.now}</td>`).join("")}<td class="up sum">${tot("now")}</td></tr>`;
+  $("g-out").innerHTML=`<tr>${R.map(x=>`<td>${x.t}%</td>`).join("")}<td class="sum">${tot("t")}%</td></tr>`;
 };
 const boot=async()=>{
   try{

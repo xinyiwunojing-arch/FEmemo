@@ -34,14 +34,16 @@ th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);tex
 #s-out td,#s-head th,#g-out td,#g-head th{text-align:center}
 table.gr{margin:0 0 14px}
 .scroll table{table-layout:fixed}
-table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left}table.hist .no{width:2.4em}table.hist .del{width:5em;text-align:right}table.hist .btn{min-height:36px;padding:4px 14px}.lab{width:3.6em;text-align:left}
-tr.up td{color:var(--redk);font-weight:900;font-size:20px}
+table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left;padding-top:6px;padding-bottom:6px}table.hist .no{width:3em;color:var(--mute)}table.hist .n{width:4em;text-align:right}table.hist .del{width:5em;text-align:right}table.hist .btn{min-height:32px;padding:2px 12px;font-size:14px}
+.lab{width:3.6em;text-align:left}
+tbody th.lab{font-size:inherit;color:var(--mute);font-weight:700}
+tr.up td{color:var(--redk);font-weight:900}
 h2{font-size:16px;font-weight:900;margin:18px 0 4px}
 thead th{font-size:14px;color:var(--mute)}
 .btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
 .sum{font-weight:900;border-left:2px solid var(--ink)}
 tbody th{text-align:left;font-size:14px;color:var(--mute)}
-@media (max-width:560px){th,td{padding:6px 1px;font-size:13px;letter-spacing:0}thead th{font-size:11px}tr.up td{font-size:15px}.lab{width:3em}}
+@media (max-width:560px){th,td{padding:6px 1px;font-size:13px;letter-spacing:0}thead th{font-size:11px}.lab{width:3em}}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer a{color:var(--blue)}
 #err{color:var(--redk);font-weight:700}
@@ -66,15 +68,15 @@ footer a{color:var(--blue)}
 <thead><tr id="g-head"></tr></thead>
 <tbody id="g-out"></tbody></table></div>
 <div class="key"><button type="button" id="s-add" class="btn">追加</button></div>
-<h2>ステータス</h2>
+<h2 style="margin-top:22px">ステータス</h2>
 <div class="scroll"><table>
 <thead><tr id="s-head"></tr></thead>
 <tbody id="s-out"></tbody></table></div>
 <h2>履歴</h2>
 <div class="scroll"><table class="hist">
-<thead><tr><th class="no"></th><th>兵種</th><th>回数</th><th class="del"></th></tr></thead>
+<thead><tr><th class="no"></th><th>兵種</th><th class="n">回数</th><th class="del"></th></tr></thead>
 <tbody id="h-out"></tbody></table></div>
-<p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、特殊兵種（シーフなど）からクラスチェンジすると21まで上がります。</p>
+<p class="note" style="margin-top:14px">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、特殊兵種（シーフなど）からクラスチェンジすると21まで上がります。</p>
 </div></section>
 </main>
 <footer class="band"><div class="in">
@@ -108,7 +110,7 @@ const status=()=>{
   const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",sg=hist.map(x=>({c:C[x.cls],n:x.n,star:x.star}));
   const jc=C.find(x=>x.name_en===u.join_class),lv=u.join_level-1+(jc.tier_rank===1?19:0);
   const fc=C[$("f-cls").value],fs=$("f-star").checked;
-  $("h-out").innerHTML=`<tr><td class="no">加入</td><td>${esc(jc.name_ja)}</td><td>Lv${u.join_level}</td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr><td class="no">${i+1}</td><td>${esc(x.c.name_ja)}${x.star?"★":""}</td><td>${x.n}</td><td class="del"><button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を消す">消す</button></td></tr>`).join("");
+  $("h-out").innerHTML=`<tr><td class="no">加入</td><td>${esc(jc.name_ja)} Lv${u.join_level}</td><td class="n"></td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr><td class="no">${i+1}</td><td>${esc(x.c.name_ja)}${x.star?"★":""}</td><td class="n">${x.n}</td><td class="del"><button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を消す">消す</button></td></tr>`).join("");
   const R=S.map(([k,name])=>{
     const g=u.growths[k],own=u.offsets.normal[k]+Math.round(g*lv/100);
     const join=jc.bases[k]+own,capOf=c=>c.caps[k]+u.cap_mods[k];

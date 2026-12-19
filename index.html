@@ -27,26 +27,27 @@ select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{ou
 .chk input{width:22px;height:22px;accent-color:var(--red)}
 .note{font-size:14px;color:var(--mute);margin:6px 0 0}
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 12px}
+.key.add{justify-content:center}
+#s-add{width:100%;border-radius:8px}
 .scroll{overflow-x:auto}
 .seg{display:grid;grid-template-columns:minmax(0,1fr) 5em auto;gap:10px;align-items:end;margin:0 0 6px}
 .seg .star{white-space:nowrap}.seg .star input{width:24px;height:24px;margin:10px 0;accent-color:var(--red)}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right}
+th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right;font-size:18px}
 #s-out td,#s-head th,#g-out td,#g-head th{text-align:center}
 table.gr{margin:0 0 14px}
 .scroll table{table-layout:fixed}
-table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left}table.hist .lv{width:3em}table.hist .no{width:2.4em}table.hist .del{width:5em;text-align:right}table.hist .n{width:5em}table.hist .btn{min-height:36px;padding:4px 14px}.lab{width:4em;text-align:left}
-tr.up td{color:var(--redk);font-weight:900;font-size:20px}
+table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left}table.hist .lv{width:3em}table.hist .no{width:2.4em}table.hist .del{width:5em;text-align:right}table.hist .n{width:5em}table.hist .btn{min-height:28px;padding:2px 10px;font-size:13px}.lab{width:4em;text-align:left}
+tr.up td{font-weight:900;font-size:20px}
 h2{font-size:16px;font-weight:900;margin:28px 0 4px}
 thead th{font-size:14px;color:var(--mute)}
 .btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
 .sum{font-weight:900}
 tbody th{text-align:left;font-size:14px;color:var(--mute)}
-@media (max-width:560px){th,td{padding:6px 1px;font-size:13px;letter-spacing:0}thead th{font-size:11px}tr.up td{font-size:15px}}
+@media (max-width:560px){th,td{padding:6px 1px;font-size:16px;letter-spacing:0}thead th{font-size:12px}tr.up td{font-size:18px}}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer a{color:var(--blue)}
 #err{color:var(--redk);font-weight:700}
-@media(max-width:600px){table{font-size:13px}}
 </style>
 </head>
 <body>
@@ -66,7 +67,7 @@ footer a{color:var(--blue)}
 <div class="scroll"><table class="gr">
 <thead><tr id="g-head"></tr></thead>
 <tbody id="g-out"></tbody></table></div>
-<div class="key"><button type="button" id="s-add" class="btn">追加</button></div>
+<div class="key add"><button type="button" id="s-add" class="btn">追加</button></div>
 <h2>ステータス</h2>
 <div class="scroll"><table>
 <thead><tr id="s-head"></tr></thead>
@@ -130,8 +131,8 @@ const status=()=>{
   const il=[u.initial_internal_level];let pc=jc;
   for(const x of sg){let v=il[il.length-1];if(pc.tier==="special"&&x.c!==pc)v=Math.max(v,21);il.push(v+x.n);pc=x.c}
   $("s-out").innerHTML=R[0].h.map((_,i)=>row(R.map(x=>x.h[i]),i===sg.length?' class="up"':"","",i?String(i):"加入")).join("");
-  $("g-out").innerHTML=row(R.map(x=>x.p),"","%","個人")+row(R.map(x=>x.c),"","%","兵種")+row(R.map(x=>x.t),"","%","合計");
-  $("h-out").innerHTML=`<tr><td class="no">加入</td><td>${esc(jc.name_ja)}</td><td>${u.join_level}</td><td class="lv">${il[0]}</td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr><td class="no">${i+1}</td><td>${esc(x.c.name_ja)}${x.star?"★":""}</td><td>${x.n}</td><td class="lv">${il[i+1]}</td><td class="del"><button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を消す">消す</button></td></tr>`).join("");
+  $("g-out").innerHTML=row(R.map(x=>x.p),"","","個人")+row(R.map(x=>x.c),"","","兵種")+row(R.map(x=>x.t),"","","合計");
+  $("h-out").innerHTML=`<tr><td class="no">加入</td><td>${esc(jc.name_ja)}</td><td>${u.join_level}</td><td class="lv">${il[0]}</td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr><td class="no">${i+1}</td><td>${esc(x.c.name_ja)}${x.star?"★":""}</td><td>${x.n}</td><td class="lv">${il[i+1]}</td><td class="del"><button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を削除">削除</button></td></tr>`).join("");
 };
 const boot=async()=>{
   try{
@@ -143,7 +144,7 @@ const boot=async()=>{
   const ix=(list,en)=>String(list.findIndex(x=>x.name_en===en));
   const syncCls=()=>{const u=U[$("s-unit").value];hist=[];$("f-cls").innerHTML=clsOpts(u,ix(C,u.join_class));$("f-star").checked=false;$("f-n").value=1};
   $("s-unit").addEventListener("change",syncCls);
-  $("s-unit").value=ix(U,"Kagetsu");syncCls();
+  $("s-unit").value=ix(U,"Alear");syncCls();
   $("s-add").addEventListener("click",()=>{hist.push({cls:$("f-cls").value,n:Math.max(0,Math.min(99,+$("f-n").value||0)),star:$("f-star").checked});all()});
   $("h-out").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;hist.splice(+d.dataset.del,1);all()});
   const all=()=>status();

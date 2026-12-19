@@ -127,7 +127,7 @@ const status=()=>{
     return {name,h,t:total(u,last,lastSeg.star)[k].t};
   });
   const head=`<th class="lab"></th>${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
-  $("s-head").innerHTML=head.replace('<th class="lab"></th>','<th class="lab">内部Lv</th>');$("g-head").innerHTML=head;
+  $("s-head").innerHTML=head.replace('<th class="lab"></th>','<th class="lab">Lv</th>');$("g-head").innerHTML=head;
   const row=(lab,v,cls,f)=>`<tr${cls}><th class="lab">${lab}</th>${v.map(x=>`<td>${x}${f}</td>`).join("")}<td class="sum">${v.reduce((a,x)=>a+x,0)}${f}</td></tr>`;
   const il=[u.initial_internal_level];let pc=jc;
   for(const x of sg){let v=il[il.length-1];if(pc.tier==="special"&&x.c!==pc)v=Math.max(v,21);il.push(v+x.n);pc=x.c}

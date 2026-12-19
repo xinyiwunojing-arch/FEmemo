@@ -15,9 +15,10 @@
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.in{max-width:1240px;margin:0 auto}
+.in{max-width:760px;margin:0 auto}
 header{background:var(--red);color:#fff}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:900}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0;font-weight:900}
+header.band{padding-block:16px}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-bottom:22px}
 label{display:grid;gap:4px;font-weight:700;font-size:14px}
 select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
@@ -34,9 +35,9 @@ th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);tex
 #s-out td,#s-head th,#g-out td,#g-head th{text-align:center}
 table.gr{margin:0 0 14px}
 .scroll table{table-layout:fixed}
-table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left}table.hist .no{width:2.4em}table.hist .del{width:5em;text-align:right}table.hist .btn{min-height:36px;padding:4px 14px}.lab{width:3.6em;text-align:left}
+table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left}table.hist .no{width:2.4em}table.hist .del{width:5em;text-align:right}table.hist .n{width:5em}table.hist .btn{min-height:36px;padding:4px 14px}.lab{width:3.6em;text-align:left}
 tr.up td{color:var(--redk);font-weight:900;font-size:20px}
-h2{font-size:16px;font-weight:900;margin:18px 0 4px}
+h2{font-size:16px;font-weight:900;margin:28px 0 4px}
 thead th{font-size:14px;color:var(--mute)}
 .btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
 .sum{font-weight:900;border-left:2px solid var(--ink)}
@@ -72,7 +73,7 @@ footer a{color:var(--blue)}
 <tbody id="s-out"></tbody></table></div>
 <h2>履歴</h2>
 <div class="scroll"><table class="hist">
-<thead><tr><th class="no"></th><th>兵種</th><th>回数</th><th class="del"></th></tr></thead>
+<thead><tr><th class="no"></th><th>兵種</th><th class="n">回数</th><th class="del"></th></tr></thead>
 <tbody id="h-out"></tbody></table></div>
 <p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、特殊兵種（シーフなど）からクラスチェンジすると21まで上がります。</p>
 </div></section>

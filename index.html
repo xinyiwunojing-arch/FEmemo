@@ -18,9 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Goth
 .in{max-width:1240px;margin:0 auto}
 header{background:var(--red);color:#fff}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:900}
-header p{margin:0;max-width:62ch;color:#ffe3e8}
 h2{font-size:28px;line-height:1.1;margin:0 0 6px}
-.lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-bottom:22px}
 label{display:grid;gap:4px;font-weight:700;font-size:14px}
 select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
@@ -51,14 +49,12 @@ footer a{color:var(--blue)}
 <body>
 <header class="band"><div class="in">
 <h1>エンゲージステータス計算</h1>
-<p>ユニット・兵種・レベルを選ぶと、ステータスと上限がわかります。式は「ステータスの仕様」メモのとおりです。</p>
 </div></header>
 <main>
 <p id="err" class="band" hidden></p>
 
 <section class="band"><div class="in">
 <h2>ステータス</h2>
-<p class="lead">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。上限 = 兵種の上限 + 個人の上限補正。兵種を変えると、兵種の基本値の差だけ変わります。加入後は、兵種ごとにレベルアップ回数を上から順に入れてください。</p>
 <div class="ctl">
 <label>ユニット<select id="s-unit"></select></label>
 <label>難易度<select id="s-diff"><option value="normal">ノーマル</option><option value="hard">ハード</option><option value="lunatic">ルナティック</option></select></label>
@@ -68,11 +64,11 @@ footer a{color:var(--blue)}
 <h3 style="margin:0 0 8px;font-size:18px">兵種ごとのレベルアップ回数</h3>
 <div class="segs" id="s-segs"></div>
 <div class="key"><button type="button" id="s-add" class="btn">兵種を追加</button></div>
-<p class="note" id="s-info"></p>
 <div class="scroll"><table>
 <thead><tr><th>能力</th><th>加入時</th><th>今の値</th><th>上限</th><th>成長率</th></tr></thead>
 <tbody id="s-out"></tbody></table></div>
-<p class="note">兵種を変えるたびに兵種の基本値の差を足し、新しい兵種の上限を超えた分は上限に揃えます。レベルアップで上がる数はその時の兵種の成長率と上限で計算します。ランダム成長では、上がる数の期待値を足していき、最後に五捨五超入（ちょうど0.5は切り捨て、0.5を超えたら切り上げ）しています。固定成長のためる値の初期値は個人の成長率で、クラスチェンジしてもリセットしない前提です。ドーピングアイテムの分は入りません。</p>
+<p class="note" id="s-info" style="margin-top:14px"></p>
+<p class="note">加入時 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。上限 = 兵種の上限 + 個人の上限補正。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。</p>
 </div></section>
 </main>
 <footer class="band"><div class="in">

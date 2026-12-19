@@ -110,7 +110,7 @@ const status=()=>{
   const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",sg=segs();
   const jc=C.find(x=>x.name_en===u.join_class),lv=u.join_level-1+(jc.tier_rank===1?19:0);
   const lastSeg=sg[sg.length-1],last=lastSeg.c,ups=sg.reduce((a,x)=>a+x.n,0);
-  $("s-info").textContent=`${u.name_ja}は${jc.name_ja} Lv${u.join_level}で加入。レベル数は${lv}${jc.tier_rank===1?"（上級兵種なので+19）":""}。加入後のレベルアップは合計${ups}回、今の兵種は${last.name_ja}。`;
+  $("s-info").innerHTML="職歴："+[`加入 ${esc(jc.name_ja)} Lv${u.join_level}`,...sg.map((x,i)=>`${i+1} ${esc(x.c.name_ja)} ${x.n}回${x.star?"（星玉）":""}`)].join(" → ");
   const R=S.map(([k,name])=>{
     const g=u.growths[k],own=u.offsets.normal[k]+Math.round(g*lv/100);
     const join=jc.bases[k]+own,capOf=c=>c.caps[k]+u.cap_mods[k];

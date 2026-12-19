@@ -62,7 +62,7 @@ footer a{color:var(--blue)}
 <label>ユニット<select id="s-unit"></select></label>
 <label>成長方式<select id="s-mode"><option value="fixed">固定</option><option value="exp">ランダム（期待値）</option></select></label>
 </div>
-<div class="seg"><label>兵種<select id="f-cls"></select></label><label>回数<input type="number" id="f-n" min="0" max="99" value="1"></label><label class="star">星玉<input type="checkbox" id="f-star"></label></div>
+<div class="seg"><label>兵種<select id="f-cls"></select></label><label>Lv<input type="number" id="f-n" min="1" max="40" value="1"></label><label class="star">星玉<input type="checkbox" id="f-star"></label></div>
 <h2>成長率</h2>
 <div class="scroll"><table class="gr">
 <thead><tr id="g-head"></tr></thead>
@@ -74,7 +74,7 @@ footer a{color:var(--blue)}
 <tbody id="s-out"></tbody></table></div>
 <h2>履歴</h2>
 <div class="scroll"><table class="hist">
-<thead><tr><th class="no"></th><th>兵種</th><th class="n">回数</th><th class="lv">Lv</th><th class="del"></th></tr></thead>
+<thead><tr><th class="no"></th><th>兵種</th><th class="n">Lv</th><th class="lv">内部Lv</th><th class="del"></th></tr></thead>
 <tbody id="h-out"></tbody></table></div>
 <p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、特殊兵種（シーフなど）からクラスチェンジすると21まで上がります。</p>
 </div></section>
@@ -107,8 +107,9 @@ const clsLabel=c=>c.name_ja+(c.dlc?" DLC":"");
 
 let hist=[];
 const status=()=>{
-  const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",sg=hist.map(x=>({c:C[x.cls],n:x.n,star:x.star}));
-  const jc=C.find(x=>x.name_en===u.join_class),lv=u.join_level-1+(jc.tier_rank===1?19:0);
+  const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",jc=C.find(x=>x.name_en===u.join_class);
+  const sg=hist.map((x,i)=>{const c=C[x.cls],st=i===0&&c===jc?u.join_level:1;return {c,lv:x.lv,n:Math.max(0,x.lv-st),star:x.star}});
+  const lv=u.join_level-1+(jc.tier_rank===1?19:0);
   const fc=C[$("f-cls").value],fs=$("f-star").checked;
   const R=S.map(([k,name])=>{
     const g=u.growths[k],own=u.offsets.normal[k]+Math.round(g*lv/100);
@@ -132,7 +133,7 @@ const status=()=>{
   for(const x of sg){let v=il[il.length-1];if(pc.tier==="special"&&x.c!==pc)v=Math.max(v,21);il.push(v+x.n);pc=x.c}
   $("s-out").innerHTML=R[0].h.map((_,i)=>row(R.map(x=>x.h[i]),i===sg.length?' class="up"':"","",i?String(i):"加入")).join("");
   $("g-out").innerHTML=row(R.map(x=>x.p),"","","個人")+row(R.map(x=>x.c),"","","兵種")+row(R.map(x=>x.t),"","","合計");
-  $("h-out").innerHTML=`<tr><td class="no">加入</td><td>${esc(jc.name_ja)}</td><td>${u.join_level}</td><td class="lv">${il[0]}</td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr><td class="no">${i+1}</td><td>${esc(x.c.name_ja)}${x.star?"★":""}</td><td>${x.n}</td><td class="lv">${il[i+1]}</td><td class="del"><button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を削除">削除</button></td></tr>`).join("");
+  $("h-out").innerHTML=`<tr><td class="no">加入</td><td>${esc(jc.name_ja)}</td><td>${u.join_level}</td><td class="lv">${il[0]}</td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr><td class="no">${i+1}</td><td>${esc(x.c.name_ja)}${x.star?"★":""}</td><td>${x.lv}</td><td class="lv">${il[i+1]}</td><td class="del"><button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を削除">削除</button></td></tr>`).join("");
 };
 const boot=async()=>{
   try{
@@ -142,10 +143,10 @@ const boot=async()=>{
   const ul=x=>x.name_ja+(x.dlc?" DLC":"");
   fillSel("s-unit",U,ul);
   const ix=(list,en)=>String(list.findIndex(x=>x.name_en===en));
-  const syncCls=()=>{const u=U[$("s-unit").value];hist=[];$("f-cls").innerHTML=clsOpts(u,ix(C,u.join_class));$("f-star").checked=false;$("f-n").value=1};
+  const syncCls=()=>{const u=U[$("s-unit").value];hist=[];$("f-cls").innerHTML=clsOpts(u,ix(C,u.join_class));$("f-star").checked=false;$("f-n").value=u.join_level};
   $("s-unit").addEventListener("change",syncCls);
   $("s-unit").value=ix(U,"Alear");syncCls();
-  $("s-add").addEventListener("click",()=>{hist.push({cls:$("f-cls").value,n:Math.max(0,Math.min(99,+$("f-n").value||0)),star:$("f-star").checked});all()});
+  $("s-add").addEventListener("click",()=>{hist.push({cls:$("f-cls").value,lv:Math.max(1,Math.min(40,+$("f-n").value||1)),star:$("f-star").checked});all()});
   $("h-out").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;hist.splice(+d.dataset.del,1);all()});
   const all=()=>status();
   document.addEventListener("input",all);

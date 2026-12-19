@@ -28,16 +28,18 @@ select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{ou
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 12px}
 .scroll{overflow-x:auto}
 .segs{display:grid;gap:10px;margin:0 0 10px}
-.seg{display:grid;grid-template-columns:2em minmax(0,2fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.seg{display:grid;grid-template-columns:2em minmax(0,1fr) 6em;gap:10px;align-items:end}
 .seg .no{font-weight:900;font-size:18px;min-height:44px;display:flex;align-items:center}
 .seg .btn{padding:8px 14px}
-.seg .lvl{grid-column:2/5;font-size:13px;color:var(--mute);margin-top:-4px}
+.seg .opt{grid-column:2/4;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.seg .lvl{grid-column:2/4;font-size:13px;color:var(--mute);margin-top:-4px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
 th:first-child,td:first-child{text-align:left}
 thead th{font-size:14px;color:var(--mute)}
 .btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
 td.capd{color:var(--mute)}
+tr.sum td{font-weight:900;border-top:2px solid var(--ink)}
 td.up{color:var(--redk);font-weight:900;font-size:20px}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer a{color:var(--blue)}
@@ -56,7 +58,6 @@ footer a{color:var(--blue)}
 <div class="ctl">
 <label>ユニット<select id="s-unit"></select></label>
 <label>成長方式<select id="s-mode"><option value="fixed">固定</option><option value="exp">ランダム（期待値）</option></select></label>
-<span class="chk"><input type="checkbox" id="s-star"><label for="s-star" style="display:inline">星玉の加護</label></span>
 </div>
 <div class="segs" id="s-segs"></div>
 <div class="key"><button type="button" id="s-add" class="btn">兵種を追加</button></div>
@@ -93,34 +94,35 @@ const canUse=(u,c)=>(!c.exclusive_to_pid||c.exclusive_to_pid===u.pid)&&(!c.femal
 const clsOpts=(u,sel)=>C.map((x,j)=>canUse(u,x)?`<option value="${j}"${j==sel?" selected":""}>${esc(clsLabel(x))}</option>`:"").join("");
 const clsLabel=c=>c.name_ja+(c.exclusive_to&&!c.name_ja.includes(c.exclusive_to)?`（${c.exclusive_to}）`:"")+(c.dlc?" DLC":"");
 
-const ST=[...S,["mov","移動"]];
-const segRow=(i,cls,n)=>`<div class="seg" data-i="${i}"><span class="no">${i+1}</span><label>兵種<select id="s-cls-${i}">${clsOpts(U[$("s-unit").value],cls)}</select></label><label>回数<input type="number" id="s-n-${i}" min="0" max="99" value="${n}"></label>${i?`<button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目の兵種を消す">消す</button>`:"<span></span>"}<span class="lvl" id="s-lv-${i}"></span></div>`;
-const segs=()=>[...document.querySelectorAll("#s-segs .seg")].map((e,i)=>({c:C[$("s-cls-"+i).value],n:Math.max(0,Math.min(99,+$("s-n-"+i).value||0))}));
-const setSegs=list=>{$("s-segs").innerHTML=list.map((x,i)=>segRow(i,x.cls,x.n)).join("")};
-const readSegs=()=>[...document.querySelectorAll("#s-segs .seg")].map((e,i)=>({cls:$("s-cls-"+i).value,n:$("s-n-"+i).value}));
+const segRow=(i,cls,n,star)=>`<div class="seg" data-i="${i}"><span class="no">${i+1}</span><label>兵種<select id="s-cls-${i}">${clsOpts(U[$("s-unit").value],cls)}</select></label><label>回数<input type="number" id="s-n-${i}" min="0" max="99" value="${n}"></label><div class="opt"><span class="chk"><input type="checkbox" id="s-star-${i}"${star?" checked":""}><label for="s-star-${i}" style="display:inline">星玉の加護</label></span>${i?`<button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目の兵種を消す">消す</button>`:""}</div><span class="lvl" id="s-lv-${i}"></span></div>`;
+const segs=()=>[...document.querySelectorAll("#s-segs .seg")].map((e,i)=>({c:C[$("s-cls-"+i).value],n:Math.max(0,Math.min(99,+$("s-n-"+i).value||0)),star:$("s-star-"+i).checked}));
+const setSegs=list=>{$("s-segs").innerHTML=list.map((x,i)=>segRow(i,x.cls,x.n,x.star)).join("")};
+const readSegs=()=>[...document.querySelectorAll("#s-segs .seg")].map((e,i)=>({cls:$("s-cls-"+i).value,n:$("s-n-"+i).value,star:$("s-star-"+i).checked}));
 const status=()=>{
-  const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",star=$("s-star").checked,sg=segs();
+  const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",sg=segs();
   const jc=C.find(x=>x.name_en===u.join_class),lv=u.join_level-1+(jc.tier_rank===1?19:0);
-  const last=sg[sg.length-1].c,ups=sg.reduce((a,x)=>a+x.n,0);
+  const lastSeg=sg[sg.length-1],last=lastSeg.c,ups=sg.reduce((a,x)=>a+x.n,0);
   // 兵種ごとの表示レベル（行が変わるたびにクラスチェンジしてLv1に戻る）
   let L=u.join_level;sg.forEach((x,i)=>{if(i||x.c!==jc)L=1;const end=L+x.n,mx=x.c.max_level;$("s-lv-"+i).textContent=`Lv${L} → Lv${end}${end>mx?`（この兵種の最大Lv${mx}を超えています）`:""}`;L=end});
   $("s-info").textContent=`${u.name_ja}は${jc.name_ja} Lv${u.join_level}で加入。レベル数は${lv}${jc.tier_rank===1?"（上級兵種なので+19）":""}。加入後のレベルアップは合計${ups}回、今の兵種は${last.name_ja}。`;
-  $("s-out").innerHTML=ST.map(([k,name])=>{
-    const g=u.growths[k]||0,own=u.offsets.normal[k]+Math.round(g*lv/100);
+  const sum={join:0,now:0,cap:0,t:0};
+  $("s-out").innerHTML=S.map(([k,name])=>{
+    const g=u.growths[k],own=u.offsets.normal[k]+Math.round(g*lv/100);
     const join=jc.bases[k]+own,capOf=c=>c.caps[k]+u.cap_mods[k];
     let now,prev=jc,a=g,V;
     if(fx){now=join;
       for(const x of sg){now+=x.c.bases[k]-prev.bases[k];const cap=capOf(x.c);now=Math.min(now,cap);
-        const t=k==="mov"?0:total(u,x.c,star)[k].t;
+        const t=total(u,x.c,x.star)[k].t;
         for(let i=0;i<x.n;i++){a+=t;now+=Math.floor(a/100);a%=100;now=Math.min(now,cap)}
         prev=x.c}
     }else{V=join*100;
       for(const x of sg){V+=(x.c.bases[k]-prev.bases[k])*100;const cap=capOf(x.c)*100;V=Math.min(V,cap);
-        const t=k==="mov"?0:total(u,x.c,star)[k].t;V=Math.min(V+t*x.n,cap);prev=x.c}
+        const t=total(u,x.c,x.star)[k].t;V=Math.min(V+t*x.n,cap);prev=x.c}
       now=Math.floor((V+49)/100)}
-    const cap=capOf(last),capped=now>=cap,t=k==="mov"?0:total(u,last,star)[k].t;
-    return `<tr><td>${name}</td><td>${join}</td><td class="up">${now}${capped?"（上限）":""}</td><td class="capd">${cap}</td><td>${k==="mov"?"−":t+"%"}</td></tr>`;
-  }).join("");
+    const cap=capOf(last),capped=now>=cap,t=total(u,last,lastSeg.star)[k].t;
+    sum.join+=join;sum.now+=now;sum.cap+=cap;sum.t+=t;
+    return `<tr><td>${name}</td><td>${join}</td><td class="up">${now}${capped?"（上限）":""}</td><td class="capd">${cap}</td><td>${t}%</td></tr>`;
+  }).join("")+`<tr class="sum"><td>合計</td><td>${sum.join}</td><td class="up">${sum.now}</td><td class="capd">${sum.cap}</td><td>${sum.t}%</td></tr>`;
 };
 const boot=async()=>{
   try{
@@ -130,10 +132,10 @@ const boot=async()=>{
   const ul=x=>x.name_ja+(x.dlc?" DLC":"");
   fillSel("s-unit",U,ul);
   const ix=(list,en)=>String(list.findIndex(x=>x.name_en===en));
-  const syncCls=()=>{setSegs([{cls:ix(C,U[$("s-unit").value].join_class),n:0}])};
+  const syncCls=()=>{setSegs([{cls:ix(C,U[$("s-unit").value].join_class),n:0,star:false}])};
   $("s-unit").addEventListener("change",syncCls);
   $("s-unit").value=ix(U,"Kagetsu");syncCls();
-  $("s-add").addEventListener("click",()=>{const l=readSegs();l.push({cls:l[l.length-1].cls,n:0});setSegs(l);all();$("s-cls-"+(l.length-1)).focus()});
+  $("s-add").addEventListener("click",()=>{const l=readSegs();l.push({cls:l[l.length-1].cls,n:0,star:l[l.length-1].star});setSegs(l);all();$("s-cls-"+(l.length-1)).focus()});
   $("s-segs").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;const l=readSegs();l.splice(+d.dataset.del,1);setSegs(l);all()});
   const all=()=>status();
   document.addEventListener("input",all);

@@ -21,26 +21,21 @@ h1{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0;font-weight:900}
 header.band{padding-block:16px}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-bottom:22px}
 label{display:grid;gap:4px;font-weight:700;font-size:14px}
-select,input[type=number],input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
 select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700}
 .chk input{width:22px;height:22px;accent-color:var(--red)}
 .note{font-size:14px;color:var(--mute);margin:6px 0 0}
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 12px}
 .key.add{justify-content:center}
-#s-add,#s-reg,#s-team{width:100%;border-radius:8px}
-.btn:disabled{opacity:.4;cursor:default}
-.cand{display:flex;gap:6px;margin:10px 0 0}#c-out .cand{margin:6px 0 0}#c-out .cand input{min-height:32px;font-size:14px;padding:2px 8px}#c-out .cand .btn{float:none}#c-out .rtx{cursor:pointer}.cand[hidden]{display:none}.cand input{flex:1}.cand .btn{border-radius:8px;white-space:nowrap}
-h2.first{margin-top:0}
-.tabs{display:grid;grid-template-columns:1fr 1fr;margin:0 0 22px;border-bottom:2px solid var(--line)}.tabs button{font:inherit;font-weight:900;font-size:16px;min-height:44px;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;background:none;color:var(--mute);cursor:pointer}.tabs button[aria-selected=true]{color:var(--redk);border-bottom-color:var(--red)}
+#s-add,#s-reg{width:100%;border-radius:8px}
 .scroll{overflow-x:auto}
 .seg{display:grid;grid-template-columns:minmax(0,1fr) 5em auto;gap:10px;align-items:end;margin:0 0 6px}
 .seg .star{white-space:nowrap}.seg .star input{width:24px;height:24px;margin:10px 0;accent-color:var(--red)}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right;font-size:18px}
-#s-out td,#s-head th,#g-out td,#g-head th,#c-out td,#c-head th,.team td,.team thead th{text-align:center}
-#c-out tr.rt td,.team tr.rt td{text-align:left;white-space:normal;font-size:14px;border-bottom:none;padding-top:14px}#c-out .btn{float:right;min-height:28px;padding:2px 10px;font-size:13px}#c-out .pick{display:inline-flex;vertical-align:middle;margin-right:6px}#c-out .pick input{width:20px;height:20px;margin:0;accent-color:var(--red)}
-.tbar{display:flex;justify-content:space-between;align-items:center;margin:28px 0 0;font-weight:900}.tbar:first-child{margin-top:0}.tbar .btn{min-height:28px;padding:2px 10px;font-size:13px}.team tr.tt td{border-top:2px solid var(--line)}
+#s-out td,#s-head th,#g-out td,#g-head th,#c-out td,#c-head th{text-align:center}
+#c-out tr.rt td{text-align:left;white-space:normal;font-size:14px;border-bottom:none;padding-top:14px}#c-out .btn{float:right;min-height:28px;padding:2px 10px;font-size:13px}
 table.gr{margin:0 0 14px}
 .scroll table{table-layout:fixed}
 table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left}table.hist .lv{width:3em}table.hist .no{width:2.4em}table.hist .del{width:5em;text-align:right}table.hist .n{width:5em}table.hist .btn{min-height:28px;padding:2px 10px;font-size:13px}.lab{width:4em;text-align:left}
@@ -64,8 +59,6 @@ footer a{color:var(--blue)}
 <p id="err" class="band" hidden></p>
 
 <section class="band"><div class="in">
-<div class="tabs" role="tablist"><button type="button" role="tab" id="tab-calc" aria-selected="true" aria-controls="v-calc">ステータス</button><button type="button" role="tab" id="tab-team" aria-selected="false" aria-controls="v-team">編成</button></div>
-<div id="v-calc" role="tabpanel" aria-labelledby="tab-calc">
 <div class="ctl">
 <label>ユニット<select id="s-unit"></select></label>
 <label>成長方式<select id="s-mode"><option value="fixed">固定</option><option value="exp">ランダム（期待値）</option></select></label>
@@ -85,23 +78,13 @@ footer a{color:var(--blue)}
 <thead><tr><th class="no"></th><th>兵種</th><th class="n">Lv</th><th class="lv">内部Lv</th><th class="del"></th></tr></thead>
 <tbody id="h-out"></tbody></table></div>
 <div class="key add"><button type="button" id="s-reg" class="btn">登録</button></div>
-<p class="note" id="r-msg">「登録」を押すと、今のルートを編成のページの候補に登録します。</p>
-<p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、特殊兵種（シーフなど）からクラスチェンジすると21まで上がります。</p>
-</div>
-<div id="v-team" role="tabpanel" aria-labelledby="tab-team" hidden>
-<h2 class="first">候補</h2>
-<p id="c-empty" class="note">候補はまだありません。ステータスのページで「登録」を押してください。</p>
 <div id="c-box" hidden>
+<h2>比較</h2>
 <div class="scroll"><table>
 <thead><tr id="c-head"></tr></thead>
 <tbody id="c-out"></tbody></table></div>
-<p class="note">名前のない候補は、ルートを押すと名前を付けられます。名前を付けた候補にチェックを入れて編成に登録します（1ユニット1ルート）。</p>
-<div class="key add"><button type="button" id="s-team" class="btn" disabled>編成に登録</button></div>
 </div>
-<h2>編成</h2>
-<p id="t-empty" class="note">編成はまだありません。名前を付けた候補にチェックを入れて「編成に登録」を押してください。</p>
-<div id="t-out"></div>
-</div>
+<p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、特殊兵種（シーフなど）からクラスチェンジすると21まで上がります。</p>
 </div></section>
 </main>
 <footer class="band"><div class="in">
@@ -130,10 +113,7 @@ const canUse=(u,c)=>(!c.exclusive_to_pid||c.exclusive_to_pid===u.pid)&&(!c.femal
 const clsOpts=(u,sel)=>C.map((x,j)=>canUse(u,x)?`<option value="${j}"${j==sel?" selected":""}>${esc(clsLabel(x))}</option>`:"").join("");
 const clsLabel=c=>c.name_ja+(c.dlc?" DLC":"");
 
-let hist=[],reg=[],teams=[],cur=null,openC=-1;
-const KEY="fememo-engage-status";
-try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");reg=d.reg||[];teams=d.teams||[]}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({reg,teams}))}catch(e){}};
+let hist=[],reg=[],cur=null;
 const status=()=>{
   const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",jc=C.find(x=>x.name_en===u.join_class);
   const sg=hist.map((x,i)=>{const c=C[x.cls],st=i===0&&c===jc?u.join_level:1;return {c,lv:x.lv,n:Math.max(0,x.lv-st),star:x.star}});
@@ -161,12 +141,9 @@ const status=()=>{
   for(const x of sg){let v=il[il.length-1];if(pc.tier==="special"&&x.c!==pc)v=Math.max(v,21);il.push(v+x.n);pc=x.c}
   $("s-out").innerHTML=R[0].h.map((_,i)=>row(R.map(x=>x.h[i]),i===sg.length?' class="up"':"","",i?String(i):"加入")).join("");
   $("g-out").innerHTML=row(R.map(x=>x.p),"","","個人")+row(R.map(x=>x.c),"","","兵種")+row(R.map(x=>x.t),"","","合計");
-  cur={unit:u.name_en,name:u.name_ja,route:`${u.name_ja}（${fx?"固定":"ランダム"}）：${jc.name_ja}Lv${u.join_level}`+sg.map(x=>`→${x.c.name_ja}${x.star?"★":""}Lv${x.lv}`).join(""),v:R.map(x=>x.h[x.h.length-1])};
-  $("c-box").hidden=!reg.length;$("c-empty").hidden=!!reg.length;
-  $("c-out").innerHTML=reg.map((r,i)=>`<tr class="rt"><td colspan="${S.length+2}"><button type="button" class="btn" data-rdel="${i}" aria-label="候補の${i+1}番目を削除">削除</button>${r.title?`<label class="pick"><input type="checkbox" data-pick="${i}"${r.pick?" checked":""} aria-label="${esc(r.title)}を編成に入れる"></label>${i+1}. <b>${esc(r.title)}</b> ${esc(r.route)}`:`<span class="rtx" role="button" tabindex="0" data-open="${i}" aria-expanded="${i===openC}">${i+1}. ${esc(r.route)}</span>${i===openC?`<span class="cand"><input type="text" data-title="${i}" maxlength="30" autocomplete="off" placeholder="ルート名" aria-label="${i+1}番目のルート名"><button type="button" class="btn" data-cand="${i}">名前を付ける</button></span>`:""}`}</td></tr>`+row(r.v,"","",String(i+1))).join("");
-  $("s-team").disabled=!reg.some(r=>r.pick&&r.title);
-  $("t-empty").hidden=!!teams.length;$("tab-team").textContent=teams.length?`編成（${teams.length}）`:"編成";
-  $("t-out").innerHTML=teams.map((t,i)=>`<p class="tbar">編成${i+1}<button type="button" class="btn" data-tdel="${i}" aria-label="編成${i+1}を削除">削除</button></p><div class="scroll"><table class="team"><thead><tr><th class="lab"></th>${head}</tr></thead><tbody>${t.map((m,j)=>`<tr class="rt"><td colspan="${S.length+2}">${j+1}. ${m.title?`<b>${esc(m.title)}</b> `:""}${esc(m.route)}</td></tr>`+row(m.v,"","",String(j+1))).join("")}${t.length>1?row(S.map((_,k)=>t.reduce((a,m)=>a+m.v[k],0))," class=\"tt\"","","合計"):""}</tbody></table></div>`).join("");
+  cur={route:`${u.name_ja}（${fx?"固定":"ランダム"}）：${jc.name_ja}Lv${u.join_level}`+sg.map(x=>`→${x.c.name_ja}${x.star?"★":""}Lv${x.lv}`).join(""),v:R.map(x=>x.h[x.h.length-1])};
+  $("c-box").hidden=!reg.length;
+  $("c-out").innerHTML=reg.map((r,i)=>`<tr class="rt"><td colspan="${S.length+2}"><button type="button" class="btn" data-rdel="${i}" aria-label="比較の${i+1}番目を削除">削除</button>${i+1}. ${esc(r.route)}</td></tr>`+row(r.v,"","",String(i+1))).join("");
   $("h-out").innerHTML=`<tr><td class="no">加入</td><td>${esc(jc.name_ja)}</td><td>${u.join_level}</td><td class="lv">${il[0]}</td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr><td class="no">${i+1}</td><td>${esc(x.c.name_ja)}${x.star?"★":""}</td><td>${x.lv}</td><td class="lv">${il[i+1]}</td><td class="del"><button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を削除">削除</button></td></tr>`).join("");
 };
 const boot=async()=>{
@@ -182,18 +159,8 @@ const boot=async()=>{
   $("s-unit").value=ix(U,"Alear");syncCls();
   $("s-add").addEventListener("click",()=>{hist.push({cls:$("f-cls").value,lv:Math.max(1,Math.min(40,+$("f-n").value||1)),star:$("f-star").checked});all()});
   $("h-out").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;hist.splice(+d.dataset.del,1);all()});
-  $("s-reg").addEventListener("click",()=>{if(cur)reg.push({...cur,title:""});$("r-msg").textContent=`候補に登録しました（${reg.length}件）。`;save();all()});
-  $("c-out").addEventListener("click",e=>{const c=e.target.closest("[data-cand]");if(c){const f=$("c-out").querySelector(`[data-title="${c.dataset.cand}"]`),t=f.value.trim();if(!t){f.focus();return}reg[+c.dataset.cand].title=t;openC=-1;save();all();return}
-    const o=e.target.closest("[data-open]");if(o){openC=openC===+o.dataset.open?-1:+o.dataset.open;all();$("c-out").querySelector("[data-title]")?.focus();return}
-    const d=e.target.closest("[data-rdel]");if(!d)return;reg.splice(+d.dataset.rdel,1);openC=-1;save();all()});
-  $("c-out").addEventListener("change",e=>{if(e.target.matches("[data-title]"))e.stopPropagation()});
-  $("c-out").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-open]")){e.preventDefault();e.target.click();return}if(e.key==="Enter"&&e.target.matches("[data-title]"))$("c-out").querySelector(`[data-cand="${e.target.dataset.title}"]`).click()});
-  $("c-out").addEventListener("input",e=>{if(e.target.matches("[data-title]")){e.stopPropagation();return}const d=e.target.closest("[data-pick]");if(!d)return;const r=reg[+d.dataset.pick];
-    if(d.checked)reg.forEach(x=>{if(x.unit===r.unit)x.pick=false});r.pick=d.checked;save()});
-  $("s-team").addEventListener("click",()=>{const t=reg.filter(r=>r.pick&&r.title).map(({unit,name,title,route,v})=>({unit,name,title,route,v}));if(!t.length)return;teams.push(t);reg.forEach(r=>r.pick=false);save();all()});
-  $("t-out").addEventListener("click",e=>{const d=e.target.closest("[data-tdel]");if(!d)return;teams.splice(+d.dataset.tdel,1);save();all()});
-  const tab=t=>{for(const k of["calc","team"]){$("tab-"+k).setAttribute("aria-selected",k===t);$("v-"+k).hidden=k!==t}};
-  $("tab-calc").addEventListener("click",()=>tab("calc"));$("tab-team").addEventListener("click",()=>tab("team"));
+  $("s-reg").addEventListener("click",()=>{if(cur)reg.push(cur);all()});
+  $("c-out").addEventListener("click",e=>{const d=e.target.closest("[data-rdel]");if(!d)return;reg.splice(+d.dataset.rdel,1);all()});
   const all=()=>status();
   document.addEventListener("input",all);
   document.addEventListener("change",all);

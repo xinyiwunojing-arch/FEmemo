@@ -29,13 +29,16 @@ select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{ou
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 12px}
 .key.add{justify-content:center}
 #s-add,#s-reg{width:100%;border-radius:8px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:0 0 22px;border-bottom:2px solid var(--line)}.tabs button{font:inherit;font-weight:900;font-size:16px;min-height:44px;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;background:none;color:var(--mute);cursor:pointer}.tabs button[aria-selected=true]{color:var(--redk);border-bottom-color:var(--red)}
+h2.first{margin-top:0}
 .scroll{overflow-x:auto}
 .seg{display:grid;grid-template-columns:minmax(0,1fr) 5em auto;gap:10px;align-items:end;margin:0 0 6px}
 .seg .star{white-space:nowrap}.seg .star input{width:24px;height:24px;margin:10px 0;accent-color:var(--red)}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right;font-size:18px}
-#s-out td,#s-head th,#g-out td,#g-head th,#c-out td,#c-head th{text-align:center}
-#c-out tr.rt td{text-align:left;white-space:normal;font-size:14px;border-bottom:none;padding-top:14px}#c-out .btn{float:right;min-height:28px;padding:2px 10px;font-size:13px}
+#s-out td,#s-head th,#g-out td,#g-head th,#c-out td,#c-head th,#k-out td,#k-head th,#m-out td,#m-head th{text-align:center}
+#c-out tr.rt td,#k-out tr.rt td,#m-out tr.rt td{text-align:left;white-space:normal;font-size:14px;border-bottom:none;padding-top:14px}#c-out .btn,#k-out .btn,#m-out .btn{float:right;min-height:28px;padding:2px 10px;font-size:13px;margin-left:6px}
+.pk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.pk select{width:auto;min-height:32px;font-size:14px;padding:2px 8px}#k-out .pk .btn,#c-out .pk .btn{float:none;margin:0}.pk input{width:12em;min-height:32px;font:inherit;font-size:14px;padding:2px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#c-out .rtx{cursor:pointer}.btn:disabled{opacity:.4;cursor:default}
 table.gr{margin:0 0 14px}
 .scroll table{table-layout:fixed}
 table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left}table.hist .lv{width:3em}table.hist .no{width:2.4em}table.hist .del{width:5em;text-align:right}table.hist .n{width:5em}table.hist .btn{min-height:28px;padding:2px 10px;font-size:13px}.lab{width:4em;text-align:left}
@@ -59,6 +62,8 @@ footer a{color:var(--blue)}
 <p id="err" class="band" hidden></p>
 
 <section class="band"><div class="in">
+<div class="tabs" role="tablist"><button type="button" role="tab" id="tab-calc" aria-selected="true" aria-controls="v-calc">ステータス</button><button type="button" role="tab" id="tab-team" aria-selected="false" aria-controls="v-team">編成</button></div>
+<div id="v-calc" role="tabpanel" aria-labelledby="tab-calc">
 <div class="ctl">
 <label>ユニット<select id="s-unit"></select></label>
 <label>成長方式<select id="s-mode"><option value="fixed">固定</option><option value="exp">ランダム（期待値）</option></select></label>
@@ -79,12 +84,29 @@ footer a{color:var(--blue)}
 <tbody id="h-out"></tbody></table></div>
 <div class="key add"><button type="button" id="s-reg" class="btn">登録</button></div>
 <div id="c-box" hidden>
-<h2>比較</h2>
+<h2>登録ルート一覧</h2>
 <div class="scroll"><table>
 <thead><tr id="c-head"></tr></thead>
 <tbody id="c-out"></tbody></table></div>
 </div>
 <p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、特殊兵種（シーフなど）からクラスチェンジすると21まで上がります。</p>
+</div>
+<div id="v-team" role="tabpanel" aria-labelledby="tab-team" hidden>
+<h2 class="first">候補</h2>
+<p id="k-empty" class="note">候補はまだありません。ステータスのページで登録ルート一覧のルートを押し、名前を付けて登録してください。</p>
+<div id="k-box" hidden>
+<div class="scroll"><table>
+<thead><tr id="k-head"></tr></thead>
+<tbody id="k-out"></tbody></table></div>
+</div>
+<h2 id="m-title">出撃メンバー</h2>
+<p id="m-empty" class="note">メンバーはまだいません。候補の「メンバーにする」を押してください。</p>
+<div id="m-box" hidden>
+<div class="scroll"><table>
+<thead><tr id="m-head"></tr></thead>
+<tbody id="m-out"></tbody></table></div>
+</div>
+</div>
 </div></section>
 </main>
 <footer class="band"><div class="in">
@@ -113,7 +135,11 @@ const canUse=(u,c)=>(!c.exclusive_to_pid||c.exclusive_to_pid===u.pid)&&(!c.femal
 const clsOpts=(u,sel)=>C.map((x,j)=>canUse(u,x)?`<option value="${j}"${j==sel?" selected":""}>${esc(clsLabel(x))}</option>`:"").join("");
 const clsLabel=c=>c.name_ja+(c.dlc?" DLC":"");
 
-let hist=[],reg=[],cur=null;
+let hist=[],reg=[],cur=null,cand=[],mem=[],openC=-1;
+// 紋章士（後ろの7つはDLC）と出撃メンバーの上限。候補とメンバーはこのブラウザに保存する
+const E=["マルス","シグルド","セリカ","ミカヤ","ロイ","リーフ","ルキナ","リン","アイク","ベレト","カムイ","エイリーク","エーデルガルト","ティキ","ヘクトル","セネリオ","カミラ","クロム","ヴェロニカ"],ED=12,MAX=14,KEY="fememo-engage-team";
+try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");cand=d.cand||[];mem=d.mem||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cand,mem}))}catch(e){}};
 const status=()=>{
   const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",jc=C.find(x=>x.name_en===u.join_class);
   const sg=hist.map((x,i)=>{const c=C[x.cls],st=i===0&&c===jc?u.join_level:1;return {c,lv:x.lv,n:Math.max(0,x.lv-st),star:x.star}});
@@ -135,15 +161,23 @@ const status=()=>{
     const g2=total(u,fc,fs)[k];return {name,h,p:g2.p,c:fc.growths[k],t:g2.t};
   });
   const head=`${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
-  $("s-head").innerHTML=$("g-head").innerHTML=$("c-head").innerHTML=`<th class="lab"></th>`+head;
+  $("s-head").innerHTML=$("g-head").innerHTML=$("c-head").innerHTML=$("k-head").innerHTML=$("m-head").innerHTML=`<th class="lab"></th>`+head;
   const row=(v,cls,f,lab)=>`<tr${cls}>${lab?`<th class="lab">${lab}</th>`:""}${v.map(x=>`<td>${x}${f}</td>`).join("")}<td class="sum">${v.reduce((a,x)=>a+x,0)}${f}</td></tr>`;
   const il=[u.initial_internal_level];let pc=jc;
   for(const x of sg){let v=il[il.length-1];if(pc.tier==="special"&&x.c!==pc)v=Math.max(v,21);il.push(v+x.n);pc=x.c}
   $("s-out").innerHTML=R[0].h.map((_,i)=>row(R.map(x=>x.h[i]),i===sg.length?' class="up"':"","",i?String(i):"加入")).join("");
   $("g-out").innerHTML=row(R.map(x=>x.p),"","","個人")+row(R.map(x=>x.c),"","","兵種")+row(R.map(x=>x.t),"","","合計");
-  cur={route:`${u.name_ja}（${fx?"固定":"ランダム"}）：${jc.name_ja}Lv${u.join_level}`+sg.map(x=>`→${x.c.name_ja}${x.star?"★":""}Lv${x.lv}`).join(""),v:R.map(x=>x.h[x.h.length-1])};
+  cur={unit:u.name_en,route:`${u.name_ja}（${fx?"固定":"ランダム"}）：${jc.name_ja}Lv${u.join_level}`+sg.map(x=>`→${x.c.name_ja}${x.star?"★":""}Lv${x.lv}`).join(""),v:R.map(x=>x.h[x.h.length-1])};
+  const used=new Set(mem.map(m=>m.emb).filter(Boolean)),full=mem.length>=MAX;
+  const embOpts=sel=>`<option value="">紋章士なし</option>`+E.map((e,j)=>`<option value="${esc(e)}"${e===sel?" selected":""}${used.has(e)?" disabled":""}>${esc(e)}${j>=ED?" DLC":""}</option>`).join("");
+  const who=r=>`<b>${esc(r.title)}</b> ${r.emb?esc(r.emb):"紋章士なし"} `;
   $("c-box").hidden=!reg.length;
-  $("c-out").innerHTML=reg.map((r,i)=>`<tr class="rt"><td colspan="${S.length+2}"><button type="button" class="btn" data-rdel="${i}" aria-label="比較の${i+1}番目を削除">削除</button>${i+1}. ${esc(r.route)}</td></tr>`+row(r.v,"","",String(i+1))).join("");
+  $("c-out").innerHTML=reg.map((r,i)=>`<tr class="rt"><td colspan="${S.length+2}"><button type="button" class="btn" data-rdel="${i}" aria-label="登録ルート一覧の${i+1}番目を削除">削除</button><span class="rtx" role="button" tabindex="0" data-open="${i}" aria-expanded="${i===openC}">${i+1}. ${esc(r.route)}</span>${i===openC?`<div class="pk"><input type="text" id="o-name" maxlength="30" autocomplete="off" placeholder="名前" aria-label="候補の名前"><select id="o-emb" aria-label="付ける紋章士">${embOpts("")}</select><button type="button" class="btn" data-cand="${i}">登録</button><span id="o-msg"></span></div>`:""}</td></tr>`+row(r.v,"","",String(i+1))).join("");
+  $("k-box").hidden=!cand.length;$("k-empty").hidden=!!cand.length;
+  $("k-out").innerHTML=cand.map((r,i)=>{const dup=mem.some(m=>m.unit===r.unit);
+    return `<tr class="rt"><td colspan="${S.length+2}"><button type="button" class="btn" data-kdel="${i}" aria-label="候補の${i+1}番目を削除">削除</button>${i+1}. ${who(r)}${esc(r.route)}<div class="pk"><select data-emb="${i}" aria-label="${esc(r.title)}に付ける紋章士">${embOpts(r.emb)}</select><button type="button" class="btn" data-kin="${i}"${full||dup?" disabled":""}>メンバーにする</button>${dup?"<span>同じユニットがメンバーにいます</span>":full?`<span>メンバーは${MAX}人までです</span>`:""}</div></td></tr>`+row(r.v,"","",String(i+1))}).join("");
+  $("m-box").hidden=!mem.length;$("m-empty").hidden=!!mem.length;$("m-title").textContent=`出撃メンバー（${mem.length}/${MAX}）`;
+  $("m-out").innerHTML=mem.map((m,i)=>`<tr class="rt"><td colspan="${S.length+2}"><button type="button" class="btn" data-mout="${i}" aria-label="メンバーの${i+1}番目を外して候補に戻す">外す</button>${i+1}. ${who(m)}${esc(m.route)}</td></tr>`+row(m.v,"","",String(i+1))).join("");
   $("h-out").innerHTML=`<tr><td class="no">加入</td><td>${esc(jc.name_ja)}</td><td>${u.join_level}</td><td class="lv">${il[0]}</td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr><td class="no">${i+1}</td><td>${esc(x.c.name_ja)}${x.star?"★":""}</td><td>${x.lv}</td><td class="lv">${il[i+1]}</td><td class="del"><button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を削除">削除</button></td></tr>`).join("");
 };
 const boot=async()=>{
@@ -159,8 +193,21 @@ const boot=async()=>{
   $("s-unit").value=ix(U,"Alear");syncCls();
   $("s-add").addEventListener("click",()=>{hist.push({cls:$("f-cls").value,lv:Math.max(1,Math.min(40,+$("f-n").value||1)),star:$("f-star").checked});all()});
   $("h-out").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;hist.splice(+d.dataset.del,1);all()});
-  $("s-reg").addEventListener("click",()=>{if(cur)reg.push(cur);all()});
-  $("c-out").addEventListener("click",e=>{const d=e.target.closest("[data-rdel]");if(!d)return;reg.splice(+d.dataset.rdel,1);all()});
+  $("s-reg").addEventListener("click",()=>{if(cur)reg.push(cur);openC=-1;all()});
+  // 登録ルート一覧のルートを押すと、名前と紋章士を選んで候補に登録するフォームを開く（名前は必須）
+  $("c-out").addEventListener("click",e=>{const c=e.target.closest("[data-cand]");if(c){const t=$("o-name").value.trim();if(!t){$("o-msg").textContent="名前を入れてください";$("o-name").focus();return}
+      cand.push({...reg[+c.dataset.cand],title:t,emb:$("o-emb").value});openC=-1;save();all();return}
+    const o=e.target.closest("[data-open]");if(o){openC=openC===+o.dataset.open?-1:+o.dataset.open;all();$("o-name")?.focus();return}
+    const d=e.target.closest("[data-rdel]");if(!d)return;reg.splice(+d.dataset.rdel,1);openC=-1;all()});
+  for(const x of["input","change"])$("c-out").addEventListener(x,e=>{if(!e.target.closest(".pk"))return;e.stopPropagation();if(e.target.id==="o-name")$("o-msg").textContent=""});
+  $("c-out").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-open]")){e.preventDefault();e.target.click()}else if(e.key==="Enter"&&e.target.id==="o-name")$("c-out").querySelector("[data-cand]").click()});
+  $("k-out").addEventListener("input",e=>{const s=e.target.closest("[data-emb]");if(!s)return;cand[+s.dataset.emb].emb=s.value;save()});
+  $("k-out").addEventListener("click",e=>{const d=e.target.closest("[data-kdel]");if(d){cand.splice(+d.dataset.kdel,1);save();all();return}
+    const a=e.target.closest("[data-kin]");if(!a)return;const r=cand[+a.dataset.kin];if(mem.length>=MAX||mem.some(m=>m.unit===r.unit)||(r.emb&&mem.some(m=>m.emb===r.emb)))return;
+    cand.splice(+a.dataset.kin,1);mem.push(r);if(r.emb)cand.forEach(x=>{if(x.emb===r.emb)x.emb=""});save();all()});
+  $("m-out").addEventListener("click",e=>{const d=e.target.closest("[data-mout]");if(!d)return;const [m]=mem.splice(+d.dataset.mout,1);cand.push({...m,emb:""});save();all()});
+  const tab=t=>{for(const k of["calc","team"]){$("tab-"+k).setAttribute("aria-selected",k===t);$("v-"+k).hidden=k!==t}};
+  $("tab-calc").addEventListener("click",()=>tab("calc"));$("tab-team").addEventListener("click",()=>tab("team"));
   const all=()=>status();
   document.addEventListener("input",all);
   document.addEventListener("change",all);

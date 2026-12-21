@@ -190,6 +190,7 @@ const boot=async()=>{
   const ix=(list,en)=>String(list.findIndex(x=>x.name_en===en));
   const syncCls=()=>{const u=U[$("s-unit").value];hist=[];$("f-cls").innerHTML=clsOpts(u,ix(C,u.join_class));$("f-star").checked=false;$("f-n").value=""};
   $("s-unit").addEventListener("change",syncCls);
+  $("f-cls").addEventListener("change",()=>{$("f-n").value=""});
   $("s-unit").value=ix(U,"Alear");syncCls();
   $("s-add").addEventListener("click",()=>{if($("f-n").value===""){$("f-n").focus();return}hist.push({cls:$("f-cls").value,lv:Math.max(1,Math.min(40,+$("f-n").value||1)),star:$("f-star").checked});all()});
   $("h-out").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;hist.splice(+d.dataset.del,1);all()});

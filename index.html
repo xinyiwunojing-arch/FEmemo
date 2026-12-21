@@ -92,19 +92,19 @@ footer a{color:var(--blue)}
 <p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、特殊兵種（シーフなど）からクラスチェンジすると21まで上がります。</p>
 </div>
 <div id="v-team" role="tabpanel" aria-labelledby="tab-team" hidden>
-<h2 class="first">候補</h2>
-<p id="k-empty" class="note">候補はまだありません。ステータスのページで登録ルート一覧のルートを押し、名前を付けて登録してください。</p>
-<div id="k-box" hidden>
-<div class="scroll"><table>
-<thead><tr id="k-head"></tr></thead>
-<tbody id="k-out"></tbody></table></div>
-</div>
-<h2 id="m-title">出撃メンバー</h2>
+<h2 id="m-title" class="first">出撃メンバー</h2>
 <p id="m-empty" class="note">メンバーはまだいません。候補の「メンバーにする」を押してください。</p>
 <div id="m-box" hidden>
 <div class="scroll"><table>
 <thead><tr id="m-head"></tr></thead>
 <tbody id="m-out"></tbody></table></div>
+</div>
+<h2>候補</h2>
+<p id="k-empty" class="note">候補はまだありません。ステータスのページで登録ルート一覧のルートを押し、名前を付けて登録してください。</p>
+<div id="k-box" hidden>
+<div class="scroll"><table>
+<thead><tr id="k-head"></tr></thead>
+<tbody id="k-out"></tbody></table></div>
 </div>
 </div>
 </div></section>
@@ -136,10 +136,10 @@ const clsOpts=(u,sel)=>C.map((x,j)=>canUse(u,x)?`<option value="${j}"${j==sel?" 
 const clsLabel=c=>c.name_ja+(c.dlc?" DLC":"");
 
 let hist=[],reg=[],cur=null,cand=[],mem=[],openC=-1;
-// 紋章士（後ろの7つはDLC）と出撃メンバーの上限。候補とメンバーはこのブラウザに保存する
+// 紋章士（後ろの7つはDLC）と出撃メンバーの上限。登録ルート一覧と候補とメンバーはこのブラウザに保存する
 const E=["マルス","シグルド","セリカ","ミカヤ","ロイ","リーフ","ルキナ","リン","アイク","ベレト","カムイ","エイリーク","エーデルガルト","ティキ","ヘクトル","セネリオ","カミラ","クロム","ヴェロニカ"],ED=12,MAX=14,KEY="fememo-engage-team";
-try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");cand=d.cand||[];mem=d.mem||[]}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cand,mem}))}catch(e){}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");reg=d.reg||[];cand=d.cand||[];mem=d.mem||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({reg,cand,mem}))}catch(e){}};
 const status=()=>{
   const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",jc=C.find(x=>x.name_en===u.join_class);
   const sg=hist.map((x,i)=>{const c=C[x.cls],st=i===0&&c===jc?u.join_level:1;return {c,lv:x.lv,n:Math.max(0,x.lv-st),star:x.star}});
@@ -194,12 +194,12 @@ const boot=async()=>{
   $("s-unit").value=ix(U,"Alear");syncCls();
   $("s-add").addEventListener("click",()=>{if($("f-n").value===""){$("f-n").focus();return}hist.push({cls:$("f-cls").value,lv:Math.max(1,Math.min(40,+$("f-n").value||1)),star:$("f-star").checked});all()});
   $("h-out").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;hist.splice(+d.dataset.del,1);all()});
-  $("s-reg").addEventListener("click",()=>{if(cur)reg.push(cur);openC=-1;all()});
+  $("s-reg").addEventListener("click",()=>{if(cur)reg.push(cur);openC=-1;save();all()});
   // 登録ルート一覧のルートを押すと、名前と紋章士を選んで候補に登録するフォームを開く（名前は必須）
   $("c-out").addEventListener("click",e=>{const c=e.target.closest("[data-cand]");if(c){const t=$("o-name").value.trim();if(!t){$("o-msg").textContent="名前を入れてください";$("o-name").focus();return}
       cand.push({...reg[+c.dataset.cand],title:t,emb:$("o-emb").value});openC=-1;save();all();return}
     const o=e.target.closest("[data-open]");if(o){openC=openC===+o.dataset.open?-1:+o.dataset.open;all();$("o-name")?.focus();return}
-    const d=e.target.closest("[data-rdel]");if(!d)return;reg.splice(+d.dataset.rdel,1);openC=-1;all()});
+    const d=e.target.closest("[data-rdel]");if(!d)return;reg.splice(+d.dataset.rdel,1);openC=-1;save();all()});
   for(const x of["input","change"])$("c-out").addEventListener(x,e=>{if(!e.target.closest(".pk"))return;e.stopPropagation();if(e.target.id==="o-name")$("o-msg").textContent=""});
   $("c-out").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-open]")){e.preventDefault();e.target.click()}else if(e.key==="Enter"&&e.target.id==="o-name")$("c-out").querySelector("[data-cand]").click()});
   $("k-out").addEventListener("input",e=>{const s=e.target.closest("[data-emb]");if(!s)return;cand[+s.dataset.emb].emb=s.value;save()});

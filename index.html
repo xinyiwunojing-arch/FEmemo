@@ -28,9 +28,9 @@ select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{ou
 .note{font-size:14px;color:var(--mute);margin:6px 0 0}
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 12px}
 .key.add{justify-content:center}
-#s-add,#s-reg,#s-team{width:100%;border-radius:8px}
+#s-add,#s-team{width:100%;border-radius:8px}
 .btn:disabled{opacity:.4;cursor:default}
-.cand{display:flex;gap:6px;margin:10px 0 0}.cand[hidden]{display:none}.cand input{flex:1}.cand .btn{border-radius:8px;white-space:nowrap}
+#h-out tr{cursor:pointer}.cand{display:flex;gap:6px;margin:10px 0 0}.cand[hidden]{display:none}.cand input{flex:1}.cand .btn{border-radius:8px;white-space:nowrap}
 h2.first{margin-top:0}
 .tabs{display:grid;grid-template-columns:1fr 1fr;margin:0 0 22px;border-bottom:2px solid var(--line)}.tabs button{font:inherit;font-weight:900;font-size:16px;min-height:44px;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;background:none;color:var(--mute);cursor:pointer}.tabs button[aria-selected=true]{color:var(--redk);border-bottom-color:var(--red)}
 .scroll{overflow-x:auto}
@@ -84,14 +84,13 @@ footer a{color:var(--blue)}
 <div class="scroll"><table class="hist">
 <thead><tr><th class="no"></th><th>兵種</th><th class="n">Lv</th><th class="lv">内部Lv</th><th class="del"></th></tr></thead>
 <tbody id="h-out"></tbody></table></div>
-<div class="key add"><button type="button" id="s-reg" class="btn" aria-expanded="false" aria-controls="r-form">ルートを登録</button></div>
 <div class="cand" id="r-form" hidden><input type="text" id="r-name" maxlength="30" autocomplete="off" placeholder="ルート名" aria-label="ルート名"><button type="button" id="r-add" class="btn">候補に登録</button></div>
-<p class="note" id="r-msg">「ルートを登録」を押すと、名前を付けて編成の候補に登録できます。</p>
+<p class="note" id="r-msg">ルートの表を押すと、名前を付けて編成の候補に登録できます。</p>
 <p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、特殊兵種（シーフなど）からクラスチェンジすると21まで上がります。</p>
 </div>
 <div id="v-team" role="tabpanel" aria-labelledby="tab-team" hidden>
 <h2 class="first">候補</h2>
-<p id="c-empty" class="note">候補はまだありません。ステータスのページで「ルートを登録」を押し、名前を付けて候補に登録してください。</p>
+<p id="c-empty" class="note">候補はまだありません。ステータスのページでルートの表を押し、名前を付けて候補に登録してください。</p>
 <div id="c-box" hidden>
 <div class="scroll"><table>
 <thead><tr id="c-head"></tr></thead>
@@ -183,8 +182,8 @@ const boot=async()=>{
   $("s-unit").value=ix(U,"Alear");syncCls();
   $("s-add").addEventListener("click",()=>{hist.push({cls:$("f-cls").value,lv:Math.max(1,Math.min(40,+$("f-n").value||1)),star:$("f-star").checked});all()});
   $("h-out").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;hist.splice(+d.dataset.del,1);all()});
-  $("s-reg").addEventListener("click",()=>{const f=$("r-form");f.hidden=!f.hidden;$("s-reg").setAttribute("aria-expanded",!f.hidden);$("r-msg").textContent="「ルートを登録」を押すと、名前を付けて編成の候補に登録できます。";if(!f.hidden)$("r-name").focus()});
-  const addCand=()=>{const t=$("r-name").value.trim();if(!t){$("r-name").focus();return}if(cur)reg.push({...cur,title:t});$("r-name").value="";$("r-msg").textContent=`「${t}」を編成の候補に登録しました。`;$("r-form").hidden=true;$("s-reg").setAttribute("aria-expanded",false);save();all()};
+  $("h-out").addEventListener("click",e=>{if(e.target.closest("[data-del]"))return;const f=$("r-form");f.hidden=!f.hidden;$("r-msg").textContent="ルートの表を押すと、名前を付けて編成の候補に登録できます。";if(!f.hidden)$("r-name").focus()});
+  const addCand=()=>{const t=$("r-name").value.trim();if(!t){$("r-name").focus();return}if(cur)reg.push({...cur,title:t});$("r-name").value="";$("r-msg").textContent=`「${t}」を編成の候補に登録しました。`;$("r-form").hidden=true;save();all()};
   $("r-add").addEventListener("click",addCand);
   $("r-name").addEventListener("keydown",e=>{if(e.key==="Enter")addCand()});
   $("r-name").addEventListener("input",e=>e.stopPropagation());$("r-name").addEventListener("change",e=>e.stopPropagation());

@@ -28,9 +28,11 @@ select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{ou
 .note{font-size:14px;color:var(--mute);margin:6px 0 0}
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 12px}
 .key.add{justify-content:center}
-#s-add,#s-reg,#s-team{width:100%;border-radius:8px}
+#s-add,#s-team{width:100%;border-radius:8px}
 .btn:disabled{opacity:.4;cursor:default}
-.ctl.reg{margin:12px 0 10px}
+#h-out tr{cursor:pointer}.cand{display:flex;gap:6px;margin:10px 0 0}.cand[hidden]{display:none}.cand input{flex:1}.cand .btn{border-radius:8px;white-space:nowrap}
+h2.first{margin-top:0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:0 0 22px;border-bottom:2px solid var(--line)}.tabs button{font:inherit;font-weight:900;font-size:16px;min-height:44px;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;background:none;color:var(--mute);cursor:pointer}.tabs button[aria-selected=true]{color:var(--redk);border-bottom-color:var(--red)}
 .scroll{overflow-x:auto}
 .seg{display:grid;grid-template-columns:minmax(0,1fr) 5em auto;gap:10px;align-items:end;margin:0 0 6px}
 .seg .star{white-space:nowrap}.seg .star input{width:24px;height:24px;margin:10px 0;accent-color:var(--red)}
@@ -38,7 +40,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right;font-size:18px}
 #s-out td,#s-head th,#g-out td,#g-head th,#c-out td,#c-head th,.team td,.team thead th{text-align:center}
 #c-out tr.rt td,.team tr.rt td{text-align:left;white-space:normal;font-size:14px;border-bottom:none;padding-top:14px}#c-out .btn{float:right;min-height:28px;padding:2px 10px;font-size:13px}#c-out .pick{display:inline-flex;vertical-align:middle;margin-right:6px}#c-out .pick input{width:20px;height:20px;margin:0;accent-color:var(--red)}
-.tbar{display:flex;justify-content:space-between;align-items:center;margin:18px 0 0;font-weight:900}.tbar .btn{min-height:28px;padding:2px 10px;font-size:13px}.team tr.tt td{border-top:2px solid var(--line)}
+.tbar{display:flex;justify-content:space-between;align-items:center;margin:28px 0 0;font-weight:900}.tbar:first-child{margin-top:0}.tbar .btn{min-height:28px;padding:2px 10px;font-size:13px}.team tr.tt td{border-top:2px solid var(--line)}
 table.gr{margin:0 0 14px}
 .scroll table{table-layout:fixed}
 table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left}table.hist .lv{width:3em}table.hist .no{width:2.4em}table.hist .del{width:5em;text-align:right}table.hist .n{width:5em}table.hist .btn{min-height:28px;padding:2px 10px;font-size:13px}.lab{width:4em;text-align:left}
@@ -62,6 +64,8 @@ footer a{color:var(--blue)}
 <p id="err" class="band" hidden></p>
 
 <section class="band"><div class="in">
+<div class="tabs" role="tablist"><button type="button" role="tab" id="tab-calc" aria-selected="true" aria-controls="v-calc">ステータス</button><button type="button" role="tab" id="tab-team" aria-selected="false" aria-controls="v-team">編成</button></div>
+<div id="v-calc" role="tabpanel" aria-labelledby="tab-calc">
 <div class="ctl">
 <label>ユニット<select id="s-unit"></select></label>
 <label>成長方式<select id="s-mode"><option value="fixed">固定</option><option value="exp">ランダム（期待値）</option></select></label>
@@ -80,21 +84,24 @@ footer a{color:var(--blue)}
 <div class="scroll"><table class="hist">
 <thead><tr><th class="no"></th><th>兵種</th><th class="n">Lv</th><th class="lv">内部Lv</th><th class="del"></th></tr></thead>
 <tbody id="h-out"></tbody></table></div>
-<div class="ctl reg"><label>ルート名<input type="text" id="f-name" maxlength="30" autocomplete="off"></label></div>
-<div class="key add"><button type="button" id="s-reg" class="btn">登録</button></div>
+<div class="cand" id="r-form" hidden><input type="text" id="r-name" maxlength="30" autocomplete="off" placeholder="ルート名" aria-label="ルート名"><button type="button" id="r-add" class="btn">候補に登録</button></div>
+<p class="note" id="r-msg">ルートの表を押すと、名前を付けて編成の候補に登録できます。</p>
+<p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、特殊兵種（シーフなど）からクラスチェンジすると21まで上がります。</p>
+</div>
+<div id="v-team" role="tabpanel" aria-labelledby="tab-team" hidden>
+<h2 class="first">候補</h2>
+<p id="c-empty" class="note">候補はまだありません。ステータスのページでルートの表を押し、名前を付けて候補に登録してください。</p>
 <div id="c-box" hidden>
-<h2>比較</h2>
 <div class="scroll"><table>
 <thead><tr id="c-head"></tr></thead>
 <tbody id="c-out"></tbody></table></div>
-<p class="note">ルート名を付けて登録したルートが編成の候補になります。チェックしたルートを編成に登録します（1ユニット1ルート）。</p>
+<p class="note">チェックした候補を編成に登録します（1ユニット1ルート）。</p>
 <div class="key add"><button type="button" id="s-team" class="btn" disabled>編成に登録</button></div>
 </div>
-<div id="t-box" hidden>
 <h2>編成</h2>
+<p id="t-empty" class="note">編成はまだありません。候補にチェックを入れて「編成に登録」を押してください。</p>
 <div id="t-out"></div>
 </div>
-<p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、特殊兵種（シーフなど）からクラスチェンジすると21まで上がります。</p>
 </div></section>
 </main>
 <footer class="band"><div class="in">
@@ -155,10 +162,10 @@ const status=()=>{
   $("s-out").innerHTML=R[0].h.map((_,i)=>row(R.map(x=>x.h[i]),i===sg.length?' class="up"':"","",i?String(i):"加入")).join("");
   $("g-out").innerHTML=row(R.map(x=>x.p),"","","個人")+row(R.map(x=>x.c),"","","兵種")+row(R.map(x=>x.t),"","","合計");
   cur={unit:u.name_en,name:u.name_ja,route:`${u.name_ja}（${fx?"固定":"ランダム"}）：${jc.name_ja}Lv${u.join_level}`+sg.map(x=>`→${x.c.name_ja}${x.star?"★":""}Lv${x.lv}`).join(""),v:R.map(x=>x.h[x.h.length-1])};
-  $("c-box").hidden=!reg.length;
-  $("c-out").innerHTML=reg.map((r,i)=>`<tr class="rt"><td colspan="${S.length+2}"><button type="button" class="btn" data-rdel="${i}" aria-label="比較の${i+1}番目を削除">削除</button>${r.title?`<label class="pick"><input type="checkbox" data-pick="${i}"${r.pick?" checked":""} aria-label="${esc(r.title)}を編成に入れる"></label>`:""}${i+1}. ${r.title?`<b>${esc(r.title)}</b> `:""}${esc(r.route)}</td></tr>`+row(r.v,"","",String(i+1))).join("");
-  $("s-team").disabled=!reg.some(r=>r.pick&&r.title);
-  $("t-box").hidden=!teams.length;
+  $("c-box").hidden=!reg.length;$("c-empty").hidden=!!reg.length;
+  $("c-out").innerHTML=reg.map((r,i)=>`<tr class="rt"><td colspan="${S.length+2}"><button type="button" class="btn" data-rdel="${i}" aria-label="候補の${i+1}番目を削除">削除</button><label class="pick"><input type="checkbox" data-pick="${i}"${r.pick?" checked":""} aria-label="${esc(r.title)}を編成に入れる"></label>${i+1}. <b>${esc(r.title)}</b> ${esc(r.route)}</td></tr>`+row(r.v,"","",String(i+1))).join("");
+  $("s-team").disabled=!reg.some(r=>r.pick);
+  $("t-empty").hidden=!!teams.length;$("tab-team").textContent=teams.length?`編成（${teams.length}）`:"編成";
   $("t-out").innerHTML=teams.map((t,i)=>`<p class="tbar">編成${i+1}<button type="button" class="btn" data-tdel="${i}" aria-label="編成${i+1}を削除">削除</button></p><div class="scroll"><table class="team"><thead><tr><th class="lab"></th>${head}</tr></thead><tbody>${t.map((m,j)=>`<tr class="rt"><td colspan="${S.length+2}">${j+1}. ${m.title?`<b>${esc(m.title)}</b> `:""}${esc(m.route)}</td></tr>`+row(m.v,"","",String(j+1))).join("")}${t.length>1?row(S.map((_,k)=>t.reduce((a,m)=>a+m.v[k],0))," class=\"tt\"","","合計"):""}</tbody></table></div>`).join("");
   $("h-out").innerHTML=`<tr><td class="no">加入</td><td>${esc(jc.name_ja)}</td><td>${u.join_level}</td><td class="lv">${il[0]}</td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr><td class="no">${i+1}</td><td>${esc(x.c.name_ja)}${x.star?"★":""}</td><td>${x.lv}</td><td class="lv">${il[i+1]}</td><td class="del"><button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を削除">削除</button></td></tr>`).join("");
 };
@@ -175,12 +182,18 @@ const boot=async()=>{
   $("s-unit").value=ix(U,"Alear");syncCls();
   $("s-add").addEventListener("click",()=>{hist.push({cls:$("f-cls").value,lv:Math.max(1,Math.min(40,+$("f-n").value||1)),star:$("f-star").checked});all()});
   $("h-out").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;hist.splice(+d.dataset.del,1);all()});
-  $("s-reg").addEventListener("click",()=>{if(cur)reg.push({...cur,title:$("f-name").value.trim()});$("f-name").value="";save();all()});
+  $("h-out").addEventListener("click",e=>{if(e.target.closest("[data-del]"))return;const f=$("r-form");f.hidden=!f.hidden;$("r-msg").textContent="ルートの表を押すと、名前を付けて編成の候補に登録できます。";if(!f.hidden)$("r-name").focus()});
+  const addCand=()=>{const t=$("r-name").value.trim();if(!t){$("r-name").focus();return}if(cur)reg.push({...cur,title:t});$("r-name").value="";$("r-msg").textContent=`「${t}」を編成の候補に登録しました。`;$("r-form").hidden=true;save();all()};
+  $("r-add").addEventListener("click",addCand);
+  $("r-name").addEventListener("keydown",e=>{if(e.key==="Enter")addCand()});
+  $("r-name").addEventListener("input",e=>e.stopPropagation());$("r-name").addEventListener("change",e=>e.stopPropagation());
   $("c-out").addEventListener("click",e=>{const d=e.target.closest("[data-rdel]");if(!d)return;reg.splice(+d.dataset.rdel,1);save();all()});
   $("c-out").addEventListener("input",e=>{const d=e.target.closest("[data-pick]");if(!d)return;const r=reg[+d.dataset.pick];
     if(d.checked)reg.forEach(x=>{if(x.unit===r.unit)x.pick=false});r.pick=d.checked;save()});
-  $("s-team").addEventListener("click",()=>{const t=reg.filter(r=>r.pick&&r.title).map(({unit,name,title,route,v})=>({unit,name,title,route,v}));if(!t.length)return;teams.push(t);reg.forEach(r=>r.pick=false);save();all()});
+  $("s-team").addEventListener("click",()=>{const t=reg.filter(r=>r.pick).map(({unit,name,title,route,v})=>({unit,name,title,route,v}));if(!t.length)return;teams.push(t);reg.forEach(r=>r.pick=false);save();all()});
   $("t-out").addEventListener("click",e=>{const d=e.target.closest("[data-tdel]");if(!d)return;teams.splice(+d.dataset.tdel,1);save();all()});
+  const tab=t=>{for(const k of["calc","team"]){$("tab-"+k).setAttribute("aria-selected",k===t);$("v-"+k).hidden=k!==t}};
+  $("tab-calc").addEventListener("click",()=>tab("calc"));$("tab-team").addEventListener("click",()=>tab("team"));
   const all=()=>status();
   document.addEventListener("input",all);
   document.addEventListener("change",all);

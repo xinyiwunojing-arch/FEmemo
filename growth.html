@@ -30,7 +30,7 @@ th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);tex
 .num{color:var(--redk);font-weight:900}.list{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 16px}
 .chip{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:4px 14px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}.chip[aria-pressed=true]{background:var(--red);color:#fff}.chip[hidden]{display:none}
 th,td{text-align:center}tr.rt td{text-align:left;white-space:normal;font-size:14px;border-bottom:none;padding-top:14px}tr.rt .btn{float:right;min-height:28px;padding:2px 10px;font-size:13px;margin-left:6px}
-.tier{display:flex;gap:8px;margin:0 0 20px}.tier .chip{background:var(--field);color:var(--mute)}.tier .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tier{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.tier .chip{background:var(--field);color:var(--mute)}.tier .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .so{font:inherit;color:inherit;width:100%;min-height:44px;padding:0;border:0;background:none;cursor:pointer}[aria-sort] .so{color:var(--redk);font-weight:900}td.on{color:var(--redk);font-weight:900}
 .scroll table{table-layout:fixed}
 h2{font-size:16px;font-weight:900;margin:28px 0 4px}
@@ -51,7 +51,7 @@ footer a{color:var(--blue)}
 <main>
 <p id="err" class="band" hidden></p>
 <section class="band"><div class="in">
-<div class="tier" id="show"><button type="button" class="chip" data-off="base">下級職</button><button type="button" class="chip" data-off="advanced">上級職</button><button type="button" class="chip" data-off="dlc">DLC</button></div>
+<div class="tier" id="show"><button type="button" class="chip" data-off="base">下級職</button><button type="button" class="chip" data-off="advanced">上級職</button><button type="button" class="chip" data-off="special">特殊職</button><button type="button" class="chip" data-off="dlc">DLC</button></div>
 <div class="hd first"><h2>ユニット</h2><button type="button" class="tx" id="pu-all">全件追加</button><button type="button" class="tx" id="pu-clr">全件削除</button></div>
 <details class="pick"><summary>ユニットを選ぶ<span class="num" id="pu-num"></span></summary><div class="list" id="pu-list"></div></details>
 <div class="scroll"><table id="pu-box" hidden>
@@ -78,7 +78,7 @@ const CMP="fememo-engage-growth-compare";
 const compare=(U,C)=>{
   let sv={};try{sv=JSON.parse(localStorage.getItem(CMP)||"{}")||{}}catch(e){}
   const keys=[...S,["sum","合計"]],draws=[];
-  // offは表と候補から隠すもの（下級職・上級職・DLC）。ユニットとクラスの両方に効く。隠しても追加した内容は残る
+  // offは表と候補から隠すもの（下級職・上級職・特殊職・DLC）。ユニットとクラスの両方に効く。隠しても追加した内容は残る
   const st={off:sv.off||sv.pc?.off||[]},save=()=>{try{localStorage.setItem(CMP,JSON.stringify(st))}catch(e){}};
   for(const [k,list,id] of[["pu",U,"pid"],["pc",C,"jid"]]){
     const by=new Map(list.map(x=>[x[id],{name:x.name_ja+(x.dlc?" DLC":""),tags:[x.tier,x.dlc&&"dlc"],v:{...x.growths,sum:S.reduce((a,[s])=>a+x.growths[s],0)}}]));

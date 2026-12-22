@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エンゲージ成長率比較</title>
+<meta name="claude:search" content="ファイアーエムブレム エンゲージのユニットの個人成長率とクラスの兵種成長率を比べるページ。1件ずつ、または全件を表に追加し、HPや速さなどの各パラメーターと合計の高い順に並び替える。赤い帯の下にユニットとクラスの2つの表が並ぶ。成長率の比較表、ランキング。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#17121a,#f3eef0);--mute:light-dark(#5e5660,#b4a9ae);--line:light-dark(#e6dfe2,#352c31);--red:#a3122a;--redk:light-dark(#a3122a,#e0485e);--blue:light-dark(#1f6fd1,#5aa8ff);--field:light-dark(#f6f2f3,#1f191c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:760px;margin:0 auto}
+header{background:var(--red);color:#fff}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0;font-weight:900}
+header.band{padding-block:16px}
+label{display:grid;gap:4px;font-weight:700;font-size:14px}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h2.first{margin-top:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right;font-size:18px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end;margin:0 0 12px}.pick .btn{border-radius:8px;padding:8px 12px}
+th,td{text-align:center}tr.rt td{text-align:left;white-space:normal;font-size:14px;border-bottom:none;padding-top:14px}tr.rt .btn{float:right;min-height:28px;padding:2px 10px;font-size:13px;margin-left:6px}
+.so{font:inherit;color:inherit;width:100%;min-height:44px;padding:0;border:0;background:none;cursor:pointer}[aria-sort] .so{color:var(--redk);font-weight:900}td.on{color:var(--redk);font-weight:900}
+.scroll table{table-layout:fixed}
+h2{font-size:16px;font-weight:900;margin:28px 0 4px}
+thead th{font-size:14px;color:var(--mute)}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
+.sum{font-weight:900}
+@media (max-width:560px){th,td{padding:6px 1px;font-size:16px;letter-spacing:0}thead th{font-size:12px}}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer a{color:var(--blue)}
+#err{color:var(--redk);font-weight:700}
+.btn:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>成長率比較</h1>
+</div></header>
+<main>
+<p id="err" class="band" hidden></p>
+<section class="band"><div class="in">
+<h2 class="first">ユニット</h2>
+<div class="pick"><label>ユニットを選択<select id="pu-sel"></select></label><button type="button" class="btn" id="pu-add">追加</button><button type="button" class="btn" id="pu-all">全件追加</button></div>
+<div class="scroll"><table id="pu-box" hidden>
+<thead><tr id="pu-head"></tr></thead>
+<tbody id="pu-out"></tbody></table></div>
+<h2>クラス</h2>
+<div class="pick"><label>クラスを選択<select id="pc-sel"></select></label><button type="button" class="btn" id="pc-add">追加</button><button type="button" class="btn" id="pc-all">全件追加</button></div>
+<div class="scroll"><table id="pc-box" hidden>
+<thead><tr id="pc-head"></tr></thead>
+<tbody id="pc-out"></tbody></table></div>
+</div></section>
+</main>
+<footer class="band"><div class="in">
+成長率：<a href="https://serenesforest.net/engage/characters/growth-rates/">Serenes Forest</a>（ゲーマチ、アプリメディア、天馬騎士団と照合）。
+</div></footer>
+
+<script>
+{
+const S=[["hp","HP"],["str","力"],["mag","魔力"],["dex","技"],["spd","速さ"],["def","守備"],["res","魔防"],["lck","幸運"],["bld","体格"]];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+// 成長率比較：ユニット（個人成長率）とクラス（兵種成長率）の2つの表。idsは追加した順、sortは高い順に並べる項目（空なら追加順）
+const CMP="fememo-engage-growth-compare";
+const compare=(U,C)=>{
+  let sv={};try{sv=JSON.parse(localStorage.getItem(CMP)||"{}")||{}}catch(e){}
+  const keys=[...S,["sum","合計"]],st={};
+  for(const [k,list,id] of[["pu",U,"pid"],["pc",C,"jid"]]){
+    const by=new Map(list.map(x=>[x[id],{name:x.name_ja+(x.dlc?" DLC":""),v:{...x.growths,sum:S.reduce((a,[s])=>a+x.growths[s],0)}}]));
+    const o=st[k]={ids:(sv[k]?.ids||[]).filter(i=>by.has(i)),sort:sv[k]?.sort||""};
+    const draw=()=>{
+      // 追加済みは選べなくするが、選択は動かさない（続けて押しても別のものが追加されない）
+      const rest=[...by.keys()].filter(i=>!o.ids.includes(i)),cur=$(k+"-sel").value||rest[0];
+      $(k+"-sel").innerHTML=[...by].map(([i,x])=>`<option value="${esc(i)}"${o.ids.includes(i)?" disabled":""}${i===cur?" selected":""}>${esc(x.name)}</option>`).join("");
+      $(k+"-all").disabled=!rest.length;
+      const ids=[...o.ids];if(o.sort)ids.sort((a,b)=>by.get(b).v[o.sort]-by.get(a).v[o.sort]);
+      $(k+"-box").hidden=!ids.length;
+      $(k+"-head").innerHTML=keys.map(([s,n])=>`<th scope="col"${s===o.sort?' aria-sort="descending"':""}><button type="button" class="so" data-sort="${s}">${n}${s===o.sort?"<br>▼":""}</button></th>`).join("");
+      $(k+"-out").innerHTML=ids.map(i=>{const x=by.get(i);return `<tr class="rt"><td colspan="${keys.length}"><button type="button" class="btn" data-pdel="${esc(i)}" aria-label="${esc(x.name)}を削除">削除</button><b>${esc(x.name)}</b></td></tr><tr>${keys.map(([s])=>`<td class="${s===o.sort?"on":s==="sum"?"sum":""}">${x.v[s]}</td>`).join("")}</tr>`}).join("");
+    };
+    const upd=()=>{try{localStorage.setItem(CMP,JSON.stringify(st))}catch(e){}draw()};
+    $(k+"-add").addEventListener("click",()=>{const i=$(k+"-sel").value;if(!by.has(i)||o.ids.includes(i))return;o.ids.push(i);upd()});
+    $(k+"-all").addEventListener("click",()=>{for(const i of by.keys())if(!o.ids.includes(i))o.ids.push(i);upd()});
+    $(k+"-head").addEventListener("click",e=>{const b=e.target.closest("[data-sort]");if(!b)return;o.sort=b.dataset.sort;upd();$(k+"-head").querySelector(`[data-sort="${o.sort}"]`).focus()});
+    $(k+"-out").addEventListener("click",e=>{const b=e.target.closest("[data-pdel]");if(!b)return;o.ids=o.ids.filter(i=>i!==b.dataset.pdel);upd()});
+    draw();
+  }
+};
+const boot=async()=>{
+  let u,c;
+  try{
+    [u,c]=await Promise.all(["data/engage_growth_rates.json","data/engage_class_growth_rates.json"].map(p=>fetch(p).then(r=>{if(!r.ok)throw new Error(p);return r.json()})));
+  }catch(e){$("err").hidden=false;$("err").textContent="成長率データを読み込めませんでした。";return}
+  compare(u.units,c.classes);
+};
+boot();
+}
+</script>
+</body>
+</html>

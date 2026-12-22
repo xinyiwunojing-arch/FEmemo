@@ -25,7 +25,7 @@ h2.first{margin-top:0}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right;font-size:18px}
-.pick{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end;margin:0 0 12px}.pick .btn{border-radius:8px;padding:8px 12px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.pick label{grid-column:1/-1}.pick .btn{border-radius:8px;padding:8px 12px}
 th,td{text-align:center}tr.rt td{text-align:left;white-space:normal;font-size:14px;border-bottom:none;padding-top:14px}tr.rt .btn{float:right;min-height:28px;padding:2px 10px;font-size:13px;margin-left:6px}
 .so{font:inherit;color:inherit;width:100%;min-height:44px;padding:0;border:0;background:none;cursor:pointer}[aria-sort] .so{color:var(--redk);font-weight:900}td.on{color:var(--redk);font-weight:900}
 .scroll table{table-layout:fixed}
@@ -48,12 +48,12 @@ footer a{color:var(--blue)}
 <p id="err" class="band" hidden></p>
 <section class="band"><div class="in">
 <h2 class="first">ユニット</h2>
-<div class="pick"><label>ユニットを選択<select id="pu-sel"></select></label><button type="button" class="btn" id="pu-add">追加</button><button type="button" class="btn" id="pu-all">全件追加</button></div>
+<div class="pick"><label>ユニットを選択<select id="pu-sel"></select></label><button type="button" class="btn" id="pu-add">追加</button><button type="button" class="btn" id="pu-all">全件追加</button><button type="button" class="btn" id="pu-clr">全件削除</button></div>
 <div class="scroll"><table id="pu-box" hidden>
 <thead><tr id="pu-head"></tr></thead>
 <tbody id="pu-out"></tbody></table></div>
 <h2>クラス</h2>
-<div class="pick"><label>クラスを選択<select id="pc-sel"></select></label><button type="button" class="btn" id="pc-add">追加</button><button type="button" class="btn" id="pc-all">全件追加</button></div>
+<div class="pick"><label>クラスを選択<select id="pc-sel"></select></label><button type="button" class="btn" id="pc-add">追加</button><button type="button" class="btn" id="pc-all">全件追加</button><button type="button" class="btn" id="pc-clr">全件削除</button></div>
 <div class="scroll"><table id="pc-box" hidden>
 <thead><tr id="pc-head"></tr></thead>
 <tbody id="pc-out"></tbody></table></div>
@@ -80,7 +80,7 @@ const compare=(U,C)=>{
       // 追加済みは選べなくするが、選択は動かさない（続けて押しても別のものが追加されない）
       const rest=[...by.keys()].filter(i=>!o.ids.includes(i)),cur=$(k+"-sel").value||rest[0];
       $(k+"-sel").innerHTML=[...by].map(([i,x])=>`<option value="${esc(i)}"${o.ids.includes(i)?" disabled":""}${i===cur?" selected":""}>${esc(x.name)}</option>`).join("");
-      $(k+"-all").disabled=!rest.length;
+      $(k+"-all").disabled=!rest.length;$(k+"-clr").disabled=!o.ids.length;
       const ids=[...o.ids];if(o.sort)ids.sort((a,b)=>by.get(b).v[o.sort]-by.get(a).v[o.sort]);
       $(k+"-box").hidden=!ids.length;
       $(k+"-head").innerHTML=keys.map(([s,n])=>`<th scope="col"${s===o.sort?' aria-sort="descending"':""}><button type="button" class="so" data-sort="${s}">${n}${s===o.sort?"<br>▼":""}</button></th>`).join("");
@@ -89,6 +89,7 @@ const compare=(U,C)=>{
     const upd=()=>{try{localStorage.setItem(CMP,JSON.stringify(st))}catch(e){}draw()};
     $(k+"-add").addEventListener("click",()=>{const i=$(k+"-sel").value;if(!by.has(i)||o.ids.includes(i))return;o.ids.push(i);upd()});
     $(k+"-all").addEventListener("click",()=>{for(const i of by.keys())if(!o.ids.includes(i))o.ids.push(i);upd()});
+    $(k+"-clr").addEventListener("click",()=>{o.ids=[];upd()});
     $(k+"-head").addEventListener("click",e=>{const b=e.target.closest("[data-sort]");if(!b)return;o.sort=b.dataset.sort;upd();$(k+"-head").querySelector(`[data-sort="${o.sort}"]`).focus()});
     $(k+"-out").addEventListener("click",e=>{const b=e.target.closest("[data-pdel]");if(!b)return;o.ids=o.ids.filter(i=>i!==b.dataset.pdel);upd()});
     draw();

@@ -27,6 +27,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right;font-size:18px}
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.pick label{grid-column:1/-1}.pick .btn{border-radius:8px;padding:8px 12px}
 th,td{text-align:center}tr.rt td{text-align:left;white-space:normal;font-size:14px;border-bottom:none;padding-top:14px}tr.rt .btn{float:right;min-height:28px;padding:2px 10px;font-size:13px;margin-left:6px}
+.tier{display:flex;gap:24px;margin:0 0 8px}.tier label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:16px}.tier input{width:22px;height:22px;margin:0;accent-color:var(--red)}.tier input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .so{font:inherit;color:inherit;width:100%;min-height:44px;padding:0;border:0;background:none;cursor:pointer}[aria-sort] .so{color:var(--redk);font-weight:900}td.on{color:var(--redk);font-weight:900}
 .scroll table{table-layout:fixed}
 h2{font-size:16px;font-weight:900;margin:28px 0 4px}
@@ -53,6 +54,7 @@ footer a{color:var(--blue)}
 <thead><tr id="pu-head"></tr></thead>
 <tbody id="pu-out"></tbody></table></div>
 <h2>クラス</h2>
+<div class="tier"><label><input type="checkbox" id="pc-base" data-tier="base">下級職</label><label><input type="checkbox" id="pc-advanced" data-tier="advanced">上級職</label></div>
 <div class="pick"><label>クラスを選択<select id="pc-sel"></select></label><button type="button" class="btn" id="pc-add">追加</button><button type="button" class="btn" id="pc-all">全件追加</button><button type="button" class="btn" id="pc-clr">全件削除</button></div>
 <div class="scroll"><table id="pc-box" hidden>
 <thead><tr id="pc-head"></tr></thead>
@@ -74,24 +76,27 @@ const compare=(U,C)=>{
   let sv={};try{sv=JSON.parse(localStorage.getItem(CMP)||"{}")||{}}catch(e){}
   const keys=[...S,["sum","合計"]],st={};
   for(const [k,list,id] of[["pu",U,"pid"],["pc",C,"jid"]]){
-    const by=new Map(list.map(x=>[x[id],{name:x.name_ja+(x.dlc?" DLC":""),v:{...x.growths,sum:S.reduce((a,[s])=>a+x.growths[s],0)}}]));
-    const o=st[k]={ids:(sv[k]?.ids||[]).filter(i=>by.has(i)),sort:sv[k]?.sort||""};
+    const by=new Map(list.map(x=>[x[id],{name:x.name_ja+(x.dlc?" DLC":""),tier:x.tier,v:{...x.growths,sum:S.reduce((a,[s])=>a+x.growths[s],0)}}]));
+    const o=st[k]={ids:(sv[k]?.ids||[]).filter(i=>by.has(i)),sort:sv[k]?.sort||"",off:sv[k]?.off||[]};
+    // offは表と候補から隠す職（下級職・上級職）。特殊職は常に出す。隠しても追加した内容は残る
+    const on=i=>!o.off.includes(by.get(i).tier);
     const draw=()=>{
       // 追加済みは選べなくするが、選択は動かさない（続けて押しても別のものが追加されない）
-      const rest=[...by.keys()].filter(i=>!o.ids.includes(i)),cur=$(k+"-sel").value||rest[0];
-      $(k+"-sel").innerHTML=[...by].map(([i,x])=>`<option value="${esc(i)}"${o.ids.includes(i)?" disabled":""}${i===cur?" selected":""}>${esc(x.name)}</option>`).join("");
-      $(k+"-all").disabled=!rest.length;$(k+"-clr").disabled=!o.ids.length;
-      const ids=[...o.ids];if(o.sort)ids.sort((a,b)=>by.get(b).v[o.sort]-by.get(a).v[o.sort]);
+      const all=[...by.keys()].filter(on),rest=all.filter(i=>!o.ids.includes(i)),old=$(k+"-sel").value,cur=all.includes(old)?old:rest[0]||all[0];
+      $(k+"-sel").innerHTML=all.map(i=>`<option value="${esc(i)}"${o.ids.includes(i)?" disabled":""}${i===cur?" selected":""}>${esc(by.get(i).name)}</option>`).join("");
+      $(k+"-all").disabled=!rest.length;const ids=o.ids.filter(on);$(k+"-clr").disabled=!ids.length;
+      if(o.sort)ids.sort((a,b)=>by.get(b).v[o.sort]-by.get(a).v[o.sort]);
       $(k+"-box").hidden=!ids.length;
       $(k+"-head").innerHTML=keys.map(([s,n])=>`<th scope="col"${s===o.sort?' aria-sort="descending"':""}><button type="button" class="so" data-sort="${s}">${n}${s===o.sort?"<br>▼":""}</button></th>`).join("");
       $(k+"-out").innerHTML=ids.map(i=>{const x=by.get(i);return `<tr class="rt"><td colspan="${keys.length}"><button type="button" class="btn" data-pdel="${esc(i)}" aria-label="${esc(x.name)}を削除">削除</button><b>${esc(x.name)}</b></td></tr><tr>${keys.map(([s])=>`<td class="${s===o.sort?"on":s==="sum"?"sum":""}">${x.v[s]}</td>`).join("")}</tr>`}).join("");
     };
     const upd=()=>{try{localStorage.setItem(CMP,JSON.stringify(st))}catch(e){}draw()};
     $(k+"-add").addEventListener("click",()=>{const i=$(k+"-sel").value;if(!by.has(i)||o.ids.includes(i))return;o.ids.push(i);upd()});
-    $(k+"-all").addEventListener("click",()=>{for(const i of by.keys())if(!o.ids.includes(i))o.ids.push(i);upd()});
-    $(k+"-clr").addEventListener("click",()=>{o.ids=[];upd()});
+    $(k+"-all").addEventListener("click",()=>{for(const i of by.keys())if(on(i)&&!o.ids.includes(i))o.ids.push(i);upd()});
+    $(k+"-clr").addEventListener("click",()=>{o.ids=o.ids.filter(i=>!on(i));upd()});
     $(k+"-head").addEventListener("click",e=>{const b=e.target.closest("[data-sort]");if(!b)return;o.sort=b.dataset.sort;upd();$(k+"-head").querySelector(`[data-sort="${o.sort}"]`).focus()});
     $(k+"-out").addEventListener("click",e=>{const b=e.target.closest("[data-pdel]");if(!b)return;o.ids=o.ids.filter(i=>i!==b.dataset.pdel);upd()});
+    document.querySelectorAll(`[id^="${k}-"][data-tier]`).forEach(b=>{const t=b.dataset.tier;b.checked=!o.off.includes(t);b.addEventListener("change",()=>{o.off=o.off.filter(x=>x!==t);if(!b.checked)o.off.push(t);upd()})});
     draw();
   }
 };

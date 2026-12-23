@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>エンゲージ成長率比較</title>
-<meta name="claude:search" content="ファイアーエムブレム エンゲージのユニットの個人成長率とクラスの兵種成長率を比べるページ。1件ずつ、または全件を表に追加し、HPや速さなどの各パラメーターと合計の高い順に並び替える。赤い帯の下にユニットとクラスの2つの表が並ぶ。成長率の比較表、ランキング。">
+<meta name="claude:search" content="ファイアーエムブレム エンゲージのユニットの個人成長率と兵種の成長率を比べるページ。1件ずつ、または全件を表に追加し、HPや速さなどの各パラメーターと合計の高い順に並び替える。赤い帯の下にユニットと兵種の2つの表が並ぶ。成長率の比較表、ランキング。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -47,14 +47,14 @@ thead th{font-size:14px;color:var(--mute)}
 <main>
 <p id="err" class="band" hidden></p>
 <section class="band"><div class="in">
-<div class="tier" id="show"><button type="button" class="chip" data-off="base">下級兵種</button><button type="button" class="chip" data-off="advanced">上級兵種</button><button type="button" class="chip" data-off="special">特殊兵種</button><button type="button" class="chip" data-off="dlc">DLC</button></div>
+<div class="tier" id="show"><button type="button" class="chip" data-off="base">基本兵種</button><button type="button" class="chip" data-off="advanced">上級兵種</button><button type="button" class="chip" data-off="special">特殊兵種</button><button type="button" class="chip" data-off="dlc">DLC</button></div>
 <div class="hd first"><h2>ユニット</h2><button type="button" class="tx" id="pu-all">全件追加</button><button type="button" class="tx" id="pu-clr">全件削除</button></div>
 <details class="pick"><summary>ユニットを選ぶ<span class="num" id="pu-num"></span></summary><div class="list" id="pu-list"></div></details>
 <div class="scroll"><table id="pu-box" hidden>
 <thead><tr id="pu-head"></tr></thead>
 <tbody id="pu-out"></tbody></table></div>
-<div class="hd"><h2>クラス</h2><button type="button" class="tx" id="pc-all">全件追加</button><button type="button" class="tx" id="pc-clr">全件削除</button></div>
-<details class="pick"><summary>クラスを選ぶ<span class="num" id="pc-num"></span></summary><div class="list" id="pc-list"></div></details>
+<div class="hd"><h2>兵種</h2><button type="button" class="tx" id="pc-all">全件追加</button><button type="button" class="tx" id="pc-clr">全件削除</button></div>
+<details class="pick"><summary>兵種を選ぶ<span class="num" id="pc-num"></span></summary><div class="list" id="pc-list"></div></details>
 <div class="scroll"><table id="pc-box" hidden>
 <thead><tr id="pc-head"></tr></thead>
 <tbody id="pc-out"></tbody></table></div>
@@ -66,12 +66,12 @@ thead th{font-size:14px;color:var(--mute)}
 const S=[["hp","HP"],["str","力"],["mag","魔力"],["dex","技"],["spd","速さ"],["def","守備"],["res","魔防"],["lck","幸運"],["bld","体格"]];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-// 成長率比較：ユニット（個人成長率）とクラス（兵種成長率）の2つの表。idsは追加した順、sortは高い順に並べる項目（空なら追加順）
+// 成長率比較：ユニット（個人成長率）と兵種（兵種成長率）の2つの表。idsは追加した順、sortは高い順に並べる項目（空なら追加順）
 const CMP="fememo-engage-growth-compare";
 const compare=(U,C)=>{
   let sv={};try{sv=JSON.parse(localStorage.getItem(CMP)||"{}")||{}}catch(e){}
   const keys=[...S,["sum","合計"]],draws=[];
-  // offは表と候補から隠すもの（下級兵種・上級兵種・特殊兵種・DLC）。ユニットとクラスの両方に効く。隠しても追加した内容は残る
+  // offは表と候補から隠すもの（基本兵種・上級兵種・特殊兵種・DLC）。ユニットと兵種の両方に効く。隠しても追加した内容は残る
   const st={off:sv.off||sv.pc?.off||[]},save=()=>{try{localStorage.setItem(CMP,JSON.stringify(st))}catch(e){}};
   for(const [k,list,id] of[["pu",U,"pid"],["pc",C,"jid"]]){
     const by=new Map(list.map(x=>[x[id],{name:x.name_ja+(x.dlc?" DLC":""),tags:[x.tier,x.dlc&&"dlc"],v:{...x.growths,sum:S.reduce((a,[s])=>a+x.growths[s],0)}}]));

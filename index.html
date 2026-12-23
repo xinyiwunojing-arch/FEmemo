@@ -116,7 +116,7 @@ const SP=21;
 const total=(u,c,k,star)=>Math.max(0,u.growths[k]+c.growths[k]*(u.name_en==="Jean"?2:1)+(star?15:0));
 
 const fillSel=(id,list,label)=>{$(id).innerHTML=list.map((x,i)=>`<option value="${i}">${esc(label(x))}</option>`).join("")};
-// そのユニットが就ける兵種か（専用クラスは持ち主だけ、ペガサスは女性だけ。リュールは性別を選べるので女性扱いにもなる）
+// そのユニットが就ける兵種か（専用兵種は持ち主だけ、ペガサスは女性だけ。リュールは性別を選べるので女性扱いにもなる）
 const canUse=(u,c)=>(!c.exclusive_to_pid||c.exclusive_to_pid===u.pid)&&(!c.female_only||u.gender!=="male");
 const clsOpts=(u,sel)=>C.map((x,j)=>canUse(u,x)?`<option value="${j}"${j==sel?" selected":""}>${esc(clsLabel(x))}</option>`:"").join("");
 const clsLabel=c=>c.name_ja+(c.dlc?" DLC":"");

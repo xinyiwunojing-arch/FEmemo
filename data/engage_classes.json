@@ -4,15 +4,15 @@
   "source": "https://serenesforest.net/engage/classes/growth-rates/",
   "tiers": {
     "base": {
-      "name_ja": "下級職",
+      "name_ja": "下級兵種",
       "max_level": 20
     },
     "advanced": {
-      "name_ja": "上級職",
+      "name_ja": "上級兵種",
       "max_level": 20
     },
     "special": {
-      "name_ja": "特殊職",
+      "name_ja": "特殊兵種",
       "max_level": 40
     }
   },

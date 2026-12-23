@@ -84,7 +84,7 @@ tbody th{text-align:left;font-size:14px;color:var(--mute)}
 <div class="scroll"><table>
 <tbody id="c-out"></tbody></table></div>
 </div>
-<p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。内部Lvはレベルアップで+1、上級職から特殊兵種（シーフなど）にクラスチェンジするとLv21から始まり、内部Lvが21未満なら21に上がります。</p>
+<p class="note">ランダムは期待値を五捨五超入。上級兵種から特殊兵種（シーフなど）にクラスチェンジするとLv21から始まり、内部Lvが21未満なら21に上がります。</p>
 </div>
 <div id="v-team" role="tabpanel" aria-labelledby="tab-team" hidden>
 <h2 id="m-title" class="first">出撃メンバー</h2>
@@ -109,7 +109,7 @@ const S=[["hp","HP"],["str","力"],["mag","魔力"],["dex","技"],["spd","速さ
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 let U=[],C=[],T={};
-// 特殊職はLv21から上級職扱い。上級職（またはLv21以上の特殊職）から特殊職に変えるとこのLvから始まる
+// 特殊兵種はLv21から上級兵種扱い。上級兵種（またはLv21以上の特殊兵種）から特殊兵種に変えるとこのLvから始まる
 const SP=21;
 
 // 能力kの実際の成長率 = 個人 + 兵種（ジャンは2倍）+ 星玉15

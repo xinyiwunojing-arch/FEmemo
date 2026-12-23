@@ -1,11 +1,26 @@
 {
   "game": "ファイアーエムブレム エンゲージ",
-  "description": "兵種成長率（%）。ユニットの個人成長率に加算して実際の成長率になる。敵ユニットの成長率とは異なる。空欄は0として記録。 bases=兵種の基本値、caps=兵種の上限、tier_rank=内部ランク(0下級/1上級)。 exclusive_to_pid=専用クラスの持ち主のユニットID（ゲーム内部データのJob.Flagに「誰でもクラスチェンジできる」印(2)がない兵種）。female_only=女性だけが就ける兵種（Job.Flagの4）。",
+  "description": "兵種成長率（%）。ユニットの個人成長率に加算して実際の成長率になる。敵ユニットの成長率とは異なる。空欄は0として記録。 bases=兵種の基本値、caps=兵種の上限、tiers=兵種の区分ごとの共通の値（max_level=レベル上限、join_extra_levels=加入時ステータスの計算で足すレベル数、leave_min_internal_level=別の兵種に変えたときの内部レベルの下限。0は下限なし）。 exclusive_to_pid=専用クラスの持ち主のユニットID（ゲーム内部データのJob.Flagに「誰でもクラスチェンジできる」印(2)がない兵種）。female_only=女性だけが就ける兵種（Job.Flagの4）。",
   "source": "https://serenesforest.net/engage/classes/growth-rates/",
   "tiers": {
-    "base": "下級職",
-    "advanced": "上級職",
-    "special": "特殊職"
+    "base": {
+      "name_ja": "下級職",
+      "max_level": 20,
+      "join_extra_levels": 0,
+      "leave_min_internal_level": 0
+    },
+    "advanced": {
+      "name_ja": "上級職",
+      "max_level": 20,
+      "join_extra_levels": 19,
+      "leave_min_internal_level": 0
+    },
+    "special": {
+      "name_ja": "特殊職",
+      "max_level": 40,
+      "join_extra_levels": 0,
+      "leave_min_internal_level": 21
+    }
   },
   "stats": {
     "hp": "HP",
@@ -31,7 +46,6 @@
       "exclusive_to": "リュール",
       "exclusive_to_pid": "PID_リュール",
       "jid": "JID_神竜ノ子",
-      "max_level": 20,
       "bases": {
         "hp": 22,
         "str": 6,
@@ -56,7 +70,6 @@
         "bld": 13,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 10,
         "str": 10,
@@ -78,7 +91,6 @@
       "exclusive_to": "リュール",
       "exclusive_to_pid": "PID_リュール",
       "jid": "JID_神竜ノ王",
-      "max_level": 20,
       "bases": {
         "hp": 24,
         "str": 8,
@@ -103,7 +115,6 @@
         "bld": 13,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 10,
         "str": 10,
@@ -125,7 +136,6 @@
       "exclusive_to": "ヴェイル",
       "exclusive_to_pid": "PID_ヴェイル",
       "jid": "JID_邪竜ノ娘",
-      "max_level": 40,
       "bases": {
         "hp": 20,
         "str": 3,
@@ -150,7 +160,6 @@
         "bld": 11,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 10,
         "str": 10,
@@ -175,7 +184,6 @@
       "exclusive_to": "アルフレッド",
       "exclusive_to_pid": "PID_アルフレッド",
       "jid": "JID_アヴニール下級",
-      "max_level": 20,
       "bases": {
         "hp": 24,
         "str": 7,
@@ -200,7 +208,6 @@
         "bld": 16,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 15,
         "str": 15,
@@ -222,7 +229,6 @@
       "exclusive_to": "アルフレッド",
       "exclusive_to_pid": "PID_アルフレッド",
       "jid": "JID_アヴニール",
-      "max_level": 20,
       "bases": {
         "hp": 25,
         "str": 8,
@@ -247,7 +253,6 @@
         "bld": 16,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 15,
         "str": 15,
@@ -272,7 +277,6 @@
       "exclusive_to": "セリーヌ",
       "exclusive_to_pid": "PID_セリーヌ",
       "jid": "JID_フロラージュ下級",
-      "max_level": 20,
       "bases": {
         "hp": 20,
         "str": 5,
@@ -297,7 +301,6 @@
         "bld": 11,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 0,
         "str": 5,
@@ -319,7 +322,6 @@
       "exclusive_to": "セリーヌ",
       "exclusive_to_pid": "PID_セリーヌ",
       "jid": "JID_フロラージュ",
-      "max_level": 20,
       "bases": {
         "hp": 21,
         "str": 6,
@@ -344,7 +346,6 @@
         "bld": 11,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 5,
         "str": 10,
@@ -369,7 +370,6 @@
       "exclusive_to": "ディアマンド",
       "exclusive_to_pid": "PID_ディアマンド",
       "jid": "JID_スュクセサール下級",
-      "max_level": 20,
       "bases": {
         "hp": 23,
         "str": 8,
@@ -394,7 +394,6 @@
         "bld": 20,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 15,
         "str": 20,
@@ -416,7 +415,6 @@
       "exclusive_to": "ディアマンド",
       "exclusive_to_pid": "PID_ディアマンド",
       "jid": "JID_スュクセサール",
-      "max_level": 20,
       "bases": {
         "hp": 25,
         "str": 10,
@@ -441,7 +439,6 @@
         "bld": 20,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 15,
         "str": 20,
@@ -466,7 +463,6 @@
       "exclusive_to": "スタルーク",
       "exclusive_to_pid": "PID_スタルーク",
       "jid": "JID_ティラユール下級",
-      "max_level": 20,
       "bases": {
         "hp": 21,
         "str": 7,
@@ -491,7 +487,6 @@
         "bld": 15,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 10,
         "str": 10,
@@ -513,7 +508,6 @@
       "exclusive_to": "スタルーク",
       "exclusive_to_pid": "PID_スタルーク",
       "jid": "JID_ティラユール",
-      "max_level": 20,
       "bases": {
         "hp": 22,
         "str": 8,
@@ -538,7 +532,6 @@
         "bld": 15,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 10,
         "str": 10,
@@ -563,7 +556,6 @@
       "exclusive_to": "アイビー",
       "exclusive_to_pid": "PID_アイビー",
       "jid": "JID_リンドブルム下級",
-      "max_level": 20,
       "bases": {
         "hp": 20,
         "str": 1,
@@ -588,7 +580,6 @@
         "bld": 15,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 5,
         "str": 0,
@@ -610,7 +601,6 @@
       "exclusive_to": "アイビー",
       "exclusive_to_pid": "PID_アイビー",
       "jid": "JID_リンドブルム",
-      "max_level": 20,
       "bases": {
         "hp": 22,
         "str": 2,
@@ -635,7 +625,6 @@
         "bld": 15,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 5,
         "str": 0,
@@ -660,7 +649,6 @@
       "exclusive_to": "オルテンシア",
       "exclusive_to_pid": "PID_オルテンシア",
       "jid": "JID_スレイプニル下級",
-      "max_level": 20,
       "bases": {
         "hp": 18,
         "str": 0,
@@ -685,7 +673,6 @@
         "bld": 11,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 0,
         "str": 0,
@@ -707,7 +694,6 @@
       "exclusive_to": "オルテンシア",
       "exclusive_to_pid": "PID_オルテンシア",
       "jid": "JID_スレイプニル",
-      "max_level": 20,
       "bases": {
         "hp": 18,
         "str": 1,
@@ -732,7 +718,6 @@
         "bld": 11,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 0,
         "str": 0,
@@ -757,7 +742,6 @@
       "exclusive_to": "ミスティラ",
       "exclusive_to_pid": "PID_ミスティラ",
       "jid": "JID_ピッチフォーク下級",
-      "max_level": 20,
       "bases": {
         "hp": 24,
         "str": 8,
@@ -782,7 +766,6 @@
         "bld": 12,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 10,
         "str": 10,
@@ -804,7 +787,6 @@
       "exclusive_to": "ミスティラ",
       "exclusive_to_pid": "PID_ミスティラ",
       "jid": "JID_ピッチフォーク",
-      "max_level": 20,
       "bases": {
         "hp": 25,
         "str": 9,
@@ -829,7 +811,6 @@
         "bld": 12,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 10,
         "str": 15,
@@ -854,7 +835,6 @@
       "exclusive_to": "フォガート",
       "exclusive_to_pid": "PID_フォガート",
       "jid": "JID_クピードー下級",
-      "max_level": 20,
       "bases": {
         "hp": 21,
         "str": 5,
@@ -879,7 +859,6 @@
         "bld": 16,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 10,
         "str": 5,
@@ -901,7 +880,6 @@
       "exclusive_to": "フォガート",
       "exclusive_to_pid": "PID_フォガート",
       "jid": "JID_クピードー",
-      "max_level": 20,
       "bases": {
         "hp": 23,
         "str": 6,
@@ -926,7 +904,6 @@
         "bld": 16,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 10,
         "str": 5,
@@ -950,7 +927,6 @@
         "Hero"
       ],
       "jid": "JID_ソードファイター",
-      "max_level": 20,
       "bases": {
         "hp": 20,
         "str": 5,
@@ -975,7 +951,6 @@
         "bld": 12,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 10,
         "str": 10,
@@ -995,7 +970,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_ソードマスター",
-      "max_level": 20,
       "bases": {
         "hp": 21,
         "str": 6,
@@ -1020,7 +994,6 @@
         "bld": 12,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 10,
         "str": 10,
@@ -1040,7 +1013,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_ブレイブヒーロー",
-      "max_level": 20,
       "bases": {
         "hp": 23,
         "str": 8,
@@ -1065,7 +1037,6 @@
         "bld": 16,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 15,
         "str": 15,
@@ -1089,7 +1060,6 @@
         "Royal Knight"
       ],
       "jid": "JID_ランスファイター",
-      "max_level": 20,
       "bases": {
         "hp": 23,
         "str": 7,
@@ -1114,7 +1084,6 @@
         "bld": 12,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 10,
         "str": 10,
@@ -1134,7 +1103,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_ハルバーディア",
-      "max_level": 20,
       "bases": {
         "hp": 24,
         "str": 9,
@@ -1159,7 +1127,6 @@
         "bld": 15,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 10,
         "str": 15,
@@ -1179,7 +1146,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_ロイヤルナイト",
-      "max_level": 20,
       "bases": {
         "hp": 23,
         "str": 7,
@@ -1204,7 +1170,6 @@
         "bld": 12,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 5,
         "str": 10,
@@ -1228,7 +1193,6 @@
         "Warrior"
       ],
       "jid": "JID_アクスファイター",
-      "max_level": 20,
       "bases": {
         "hp": 26,
         "str": 9,
@@ -1253,7 +1217,6 @@
         "bld": 20,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 25,
         "str": 20,
@@ -1273,7 +1236,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_ベルセルク",
-      "max_level": 20,
       "bases": {
         "hp": 29,
         "str": 13,
@@ -1298,7 +1260,6 @@
         "bld": 24,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 30,
         "str": 30,
@@ -1318,7 +1279,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_ウォーリアー",
-      "max_level": 20,
       "bases": {
         "hp": 27,
         "str": 12,
@@ -1343,7 +1303,6 @@
         "bld": 20,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 25,
         "str": 20,
@@ -1367,7 +1326,6 @@
         "Bow Knight"
       ],
       "jid": "JID_アーチャー",
-      "max_level": 20,
       "bases": {
         "hp": 19,
         "str": 6,
@@ -1392,7 +1350,6 @@
         "bld": 14,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 10,
         "str": 15,
@@ -1412,7 +1369,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_スナイパー",
-      "max_level": 20,
       "bases": {
         "hp": 22,
         "str": 8,
@@ -1437,7 +1393,6 @@
         "bld": 14,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 15,
         "str": 15,
@@ -1457,7 +1412,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_ボウナイト",
-      "max_level": 20,
       "bases": {
         "hp": 22,
         "str": 7,
@@ -1482,7 +1436,6 @@
         "bld": 14,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 10,
         "str": 10,
@@ -1506,7 +1459,6 @@
         "Great Knight"
       ],
       "jid": "JID_ソードアーマー",
-      "max_level": 20,
       "bases": {
         "hp": 25,
         "str": 8,
@@ -1531,7 +1483,6 @@
         "bld": 20,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 20,
         "str": 15,
@@ -1555,7 +1506,6 @@
         "Great Knight"
       ],
       "jid": "JID_ランスアーマー",
-      "max_level": 20,
       "bases": {
         "hp": 25,
         "str": 8,
@@ -1580,7 +1530,6 @@
         "bld": 20,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 20,
         "str": 15,
@@ -1604,7 +1553,6 @@
         "Great Knight"
       ],
       "jid": "JID_アクスアーマー",
-      "max_level": 20,
       "bases": {
         "hp": 25,
         "str": 8,
@@ -1629,7 +1577,6 @@
         "bld": 20,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 20,
         "str": 15,
@@ -1649,7 +1596,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_ジェネラル",
-      "max_level": 20,
       "bases": {
         "hp": 28,
         "str": 11,
@@ -1674,7 +1620,6 @@
         "bld": 25,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 25,
         "str": 20,
@@ -1694,7 +1639,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_グレートナイト",
-      "max_level": 20,
       "bases": {
         "hp": 26,
         "str": 9,
@@ -1719,7 +1663,6 @@
         "bld": 20,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 20,
         "str": 15,
@@ -1743,7 +1686,6 @@
         "Wolf Knight"
       ],
       "jid": "JID_ソードナイト",
-      "max_level": 20,
       "bases": {
         "hp": 23,
         "str": 6,
@@ -1768,7 +1710,6 @@
         "bld": 12,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 10,
         "str": 10,
@@ -1792,7 +1733,6 @@
         "Wolf Knight"
       ],
       "jid": "JID_ランスナイト",
-      "max_level": 20,
       "bases": {
         "hp": 23,
         "str": 6,
@@ -1817,7 +1757,6 @@
         "bld": 12,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 10,
         "str": 10,
@@ -1841,7 +1780,6 @@
         "Wolf Knight"
       ],
       "jid": "JID_アクスナイト",
-      "max_level": 20,
       "bases": {
         "hp": 23,
         "str": 6,
@@ -1866,7 +1804,6 @@
         "bld": 12,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 10,
         "str": 10,
@@ -1886,7 +1823,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_パラディン",
-      "max_level": 20,
       "bases": {
         "hp": 25,
         "str": 8,
@@ -1911,7 +1847,6 @@
         "bld": 16,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 15,
         "str": 15,
@@ -1931,7 +1866,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_ウルフナイト",
-      "max_level": 20,
       "bases": {
         "hp": 23,
         "str": 6,
@@ -1956,7 +1890,6 @@
         "bld": 12,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 10,
         "str": 5,
@@ -1980,7 +1913,6 @@
         "Mage Knight"
       ],
       "jid": "JID_マージ",
-      "max_level": 20,
       "bases": {
         "hp": 18,
         "str": 1,
@@ -2005,7 +1937,6 @@
         "bld": 11,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 0,
         "str": 0,
@@ -2025,7 +1956,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_セイジ",
-      "max_level": 20,
       "bases": {
         "hp": 20,
         "str": 1,
@@ -2050,7 +1980,6 @@
         "bld": 11,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 0,
         "str": 0,
@@ -2070,7 +1999,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_マージナイト",
-      "max_level": 20,
       "bases": {
         "hp": 21,
         "str": 5,
@@ -2095,7 +2023,6 @@
         "bld": 12,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 5,
         "str": 5,
@@ -2119,7 +2046,6 @@
         "High Priest"
       ],
       "jid": "JID_モンク",
-      "max_level": 20,
       "bases": {
         "hp": 18,
         "str": 3,
@@ -2144,7 +2070,6 @@
         "bld": 13,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 0,
         "str": 10,
@@ -2164,7 +2089,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_マスターモンク",
-      "max_level": 20,
       "bases": {
         "hp": 22,
         "str": 6,
@@ -2189,7 +2113,6 @@
         "bld": 15,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 5,
         "str": 10,
@@ -2209,7 +2132,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_ハイプリースト",
-      "max_level": 20,
       "bases": {
         "hp": 20,
         "str": 3,
@@ -2234,7 +2156,6 @@
         "bld": 13,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 0,
         "str": 0,
@@ -2258,7 +2179,6 @@
         "Wyvern Knight"
       ],
       "jid": "JID_ソードペガサス",
-      "max_level": 20,
       "bases": {
         "hp": 21,
         "str": 5,
@@ -2283,7 +2203,6 @@
         "bld": 14,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 5,
         "str": 10,
@@ -2307,7 +2226,6 @@
         "Wyvern Knight"
       ],
       "jid": "JID_ランスペガサス",
-      "max_level": 20,
       "bases": {
         "hp": 21,
         "str": 5,
@@ -2332,7 +2250,6 @@
         "bld": 14,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 5,
         "str": 10,
@@ -2356,7 +2273,6 @@
         "Wyvern Knight"
       ],
       "jid": "JID_アクスペガサス",
-      "max_level": 20,
       "bases": {
         "hp": 21,
         "str": 5,
@@ -2381,7 +2297,6 @@
         "bld": 14,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 5,
         "str": 10,
@@ -2401,7 +2316,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_グリフォンナイト",
-      "max_level": 20,
       "bases": {
         "hp": 22,
         "str": 7,
@@ -2426,7 +2340,6 @@
         "bld": 14,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 0,
         "str": 10,
@@ -2446,7 +2359,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_ドラゴンナイト",
-      "max_level": 20,
       "bases": {
         "hp": 25,
         "str": 9,
@@ -2471,7 +2383,6 @@
         "bld": 18,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 20,
         "str": 20,
@@ -2491,7 +2402,6 @@
       "female_only": false,
       "dlc": false,
       "jid": "JID_シーフ",
-      "max_level": 40,
       "bases": {
         "hp": 22,
         "str": 5,
@@ -2516,7 +2426,6 @@
         "bld": 13,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 5,
         "str": 10,
@@ -2538,7 +2447,6 @@
       "exclusive_to": "セアダス",
       "exclusive_to_pid": "PID_セアダス",
       "jid": "JID_ダンサー",
-      "max_level": 40,
       "bases": {
         "hp": 21,
         "str": 5,
@@ -2563,7 +2471,6 @@
         "bld": 15,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 5,
         "str": 10,
@@ -2585,7 +2492,6 @@
       "exclusive_to": "エル",
       "exclusive_to_pid": "PID_エル",
       "jid": "JID_裏邪竜ノ娘",
-      "max_level": 40,
       "bases": {
         "hp": 20,
         "str": 5,
@@ -2610,7 +2516,6 @@
         "bld": 13,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 10,
         "str": 15,
@@ -2632,7 +2537,6 @@
       "exclusive_to": "ラファール",
       "exclusive_to_pid": "PID_ラファール",
       "jid": "JID_裏邪竜ノ子",
-      "max_level": 40,
       "bases": {
         "hp": 20,
         "str": 5,
@@ -2657,7 +2561,6 @@
         "bld": 13,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 15,
         "str": 20,
@@ -2679,7 +2582,6 @@
       "exclusive_to": "セレスティア",
       "exclusive_to_pid": "PID_セレスティア",
       "jid": "JID_メリュジーヌ_味方",
-      "max_level": 40,
       "bases": {
         "hp": 22,
         "str": 7,
@@ -2704,7 +2606,6 @@
         "bld": 12,
         "mov": 20
       },
-      "tier_rank": 0,
       "growths": {
         "hp": 10,
         "str": 10,
@@ -2724,7 +2625,6 @@
       "female_only": false,
       "dlc": true,
       "jid": "JID_エンチャント",
-      "max_level": 20,
       "bases": {
         "hp": 20,
         "str": 5,
@@ -2749,7 +2649,6 @@
         "bld": 11,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 5,
         "str": 15,
@@ -2769,7 +2668,6 @@
       "female_only": false,
       "dlc": true,
       "jid": "JID_マージカノン",
-      "max_level": 20,
       "bases": {
         "hp": 20,
         "str": 5,
@@ -2794,7 +2692,6 @@
         "bld": 18,
         "mov": 20
       },
-      "tier_rank": 1,
       "growths": {
         "hp": 15,
         "str": 10,

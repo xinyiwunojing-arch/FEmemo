@@ -118,7 +118,7 @@ footer a{color:var(--blue)}
 const S=[["hp","HP"],["str","力"],["mag","魔力"],["dex","技"],["spd","速さ"],["def","守備"],["res","魔防"],["lck","幸運"],["bld","体格"]];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-let U=[],C=[];
+let U=[],C=[],T={};
 
 const total=(u,c,star,items)=>{
   const out={};
@@ -143,8 +143,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({reg,cand,mem}))}cat
 const status=()=>{
   const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",jc=C.find(x=>x.name_en===u.join_class);
   const sg=hist.map((x,i)=>{const c=C[x.cls],st=i===0&&c===jc?u.join_level:1;return {c,lv:x.lv,n:Math.max(0,x.lv-st),star:x.star}});
-  const lv=u.join_level-1+(jc.tier_rank===1?19:0);
-  const fc=C[$("f-cls").value],fs=$("f-star").checked;
+  const lv=u.join_level-1+T[jc.tier].join_extra_levels;
+  const fc=C[$("f-cls").value],fs=$("f-star").checked;$("f-n").max=T[fc.tier].max_level;
   const R=S.map(([k,name])=>{
     const g=u.growths[k],own=u.offsets.normal[k]+Math.round(g*lv/100);
     const join=jc.bases[k]+own,capOf=c=>c.caps[k]+u.cap_mods[k];
@@ -163,8 +163,8 @@ const status=()=>{
   const head=`${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
   $("s-head").innerHTML=$("g-head").innerHTML=$("c-head").innerHTML=$("k-head").innerHTML=$("m-head").innerHTML=`<th class="lab"></th>`+head;
   const row=(v,cls,f,lab)=>`<tr${cls}>${lab?`<th class="lab">${lab}</th>`:""}${v.map(x=>`<td>${x}${f}</td>`).join("")}<td class="sum">${v.reduce((a,x)=>a+x,0)}${f}</td></tr>`;
-  const il=[u.initial_internal_level];let pc=jc;
-  for(const x of sg){let v=il[il.length-1];if(pc.tier==="special"&&x.c!==pc)v=Math.max(v,21);il.push(v+x.n);pc=x.c}
+  const il=[u.join_level+u.hidden_level];let pc=jc;
+  for(const x of sg){let v=il[il.length-1];if(x.c!==pc)v=Math.max(v,T[pc.tier].leave_min_internal_level);il.push(v+x.n);pc=x.c}
   $("s-out").innerHTML=R[0].h.map((_,i)=>row(R.map(x=>x.h[i]),i===sg.length?' class="up"':"","",i?String(i):"加入")).join("");
   $("g-out").innerHTML=row(R.map(x=>x.p),"","","個人")+row(R.map(x=>x.c),"","","兵種")+row(R.map(x=>x.t),"","","合計");
   cur={unit:u.name_en,route:`${u.name_ja}（${fx?"固定":"ランダム"}）：${jc.name_ja}Lv${u.join_level}`+sg.map(x=>`→${x.c.name_ja}${x.star?"★":""}Lv${x.lv}`).join(""),v:R.map(x=>x.h[x.h.length-1])};
@@ -183,7 +183,7 @@ const status=()=>{
 const boot=async()=>{
   try{
     const [u,c]=await Promise.all(["data/engage_growth_rates.json","data/engage_class_growth_rates.json"].map(p=>fetch(p).then(r=>{if(!r.ok)throw new Error(p);return r.json()})));
-    U=u.units;C=c.classes;
+    U=u.units;C=c.classes;T=c.tiers;
   }catch(e){$("err").hidden=false;$("err").textContent="成長率データを読み込めませんでした。";return}
   const ul=x=>x.name_ja+(x.dlc?" DLC":"");
   fillSel("s-unit",U,ul);
@@ -192,7 +192,7 @@ const boot=async()=>{
   $("s-unit").addEventListener("change",syncCls);
   $("f-cls").addEventListener("change",()=>{$("f-n").value=""});
   $("s-unit").value=ix(U,"Alear");syncCls();
-  $("s-add").addEventListener("click",()=>{if($("f-n").value===""){$("f-n").focus();return}hist.push({cls:$("f-cls").value,lv:Math.max(1,Math.min(40,+$("f-n").value||1)),star:$("f-star").checked});all()});
+  $("s-add").addEventListener("click",()=>{if($("f-n").value===""){$("f-n").focus();return}hist.push({cls:$("f-cls").value,lv:Math.max(1,Math.min(T[C[$("f-cls").value].tier].max_level,+$("f-n").value||1)),star:$("f-star").checked});all()});
   $("h-out").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;hist.splice(+d.dataset.del,1);all()});
   $("s-reg").addEventListener("click",()=>{if(cur)reg.push(cur);openC=-1;save();all()});
   // 登録ルート一覧のルートを押すと、名前と紋章士を選んで候補に登録するフォームを開く（名前は必須）

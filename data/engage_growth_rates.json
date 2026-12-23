@@ -1,18 +1,7 @@
 {
   "game": "ファイアーエムブレム エンゲージ",
-  "description": "個人成長率（%）。兵種成長率は含まない。 join_level/join_class=加入時、offsets=難易度別の個人の補正値、cap_mods=個人の上限補正。 hidden_level=加入時の内部レベルのうち、表示レベルに上乗せされる隠れた値。加入時の内部レベル = join_level + hidden_level。内部レベルはここからレベルアップごとに1増え、クラスチェンジでは変わらない。 gender=性別（male/female。リュールはプレイヤーが選ぶのでselectable。ゲーム内部データのPerson.Genderから）。",
+  "description": "個人成長率（%）。兵種成長率は含まない。 join_level/join_class=加入時、offsets=個人の補正値（全難易度で共通）、cap_mods=個人の上限補正。 hidden_level=加入時の内部レベルのうち、表示レベルに上乗せされる隠れた値。加入時の内部レベル = join_level + hidden_level。内部レベルはここからレベルアップごとに1増え、クラスチェンジでは変わらない。 gender=性別（male/female。リュールはプレイヤーが選ぶのでselectable。ゲーム内部データのPerson.Genderから）。",
   "source": "https://serenesforest.net/engage/characters/growth-rates/",
-  "stats": {
-    "hp": "HP",
-    "str": "力",
-    "mag": "魔力",
-    "dex": "技",
-    "spd": "速さ",
-    "def": "守備",
-    "res": "魔防",
-    "lck": "幸運",
-    "bld": "体格"
-  },
   "units": [
     {
       "name_ja": "リュール",
@@ -24,42 +13,15 @@
       "join_class": "Dragon Child",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 0,
-          "str": 0,
-          "mag": 0,
-          "dex": 3,
-          "spd": 0,
-          "def": 0,
-          "res": 0,
-          "lck": 3,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 0,
-          "str": 0,
-          "mag": 0,
-          "dex": 3,
-          "spd": 0,
-          "def": 0,
-          "res": 0,
-          "lck": 3,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 0,
-          "str": 0,
-          "mag": 0,
-          "dex": 3,
-          "spd": 0,
-          "def": 0,
-          "res": 0,
-          "lck": 3,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 0,
+        "str": 0,
+        "mag": 0,
+        "dex": 3,
+        "spd": 0,
+        "def": 0,
+        "res": 0,
+        "lck": 3,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -70,8 +32,7 @@
         "def": 0,
         "res": 0,
         "lck": 0,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 60,
@@ -95,42 +56,15 @@
       "join_class": "Paladin",
       "hidden_level": 15,
       "offsets": {
-        "normal": {
-          "hp": 4,
-          "str": -2,
-          "mag": 1,
-          "dex": -5,
-          "spd": -7,
-          "def": -3,
-          "res": 1,
-          "lck": 1,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 4,
-          "str": -2,
-          "mag": 1,
-          "dex": -5,
-          "spd": -7,
-          "def": -3,
-          "res": 1,
-          "lck": 1,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 4,
-          "str": -2,
-          "mag": 1,
-          "dex": -5,
-          "spd": -7,
-          "def": -3,
-          "res": 1,
-          "lck": 1,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 4,
+        "str": -2,
+        "mag": 1,
+        "dex": -5,
+        "spd": -7,
+        "def": -3,
+        "res": 1,
+        "lck": 1,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -141,8 +75,7 @@
         "def": 3,
         "res": -2,
         "lck": 0,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 60,
@@ -166,42 +99,15 @@
       "join_class": "Mage",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 1,
-          "str": 0,
-          "mag": 1,
-          "dex": 5,
-          "spd": 3,
-          "def": 3,
-          "res": 0,
-          "lck": 2,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 1,
-          "str": 0,
-          "mag": 1,
-          "dex": 5,
-          "spd": 3,
-          "def": 3,
-          "res": 0,
-          "lck": 2,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 1,
-          "str": 0,
-          "mag": 1,
-          "dex": 5,
-          "spd": 3,
-          "def": 3,
-          "res": 0,
-          "lck": 2,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 1,
+        "str": 0,
+        "mag": 1,
+        "dex": 5,
+        "spd": 3,
+        "def": 3,
+        "res": 0,
+        "lck": 2,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -212,8 +118,7 @@
         "def": -2,
         "res": -1,
         "lck": 0,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 40,
@@ -237,42 +142,15 @@
       "join_class": "Martial Monk",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 0,
-          "str": 0,
-          "mag": 0,
-          "dex": 2,
-          "spd": 2,
-          "def": 1,
-          "res": 0,
-          "lck": 2,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 0,
-          "str": 0,
-          "mag": 0,
-          "dex": 2,
-          "spd": 2,
-          "def": 1,
-          "res": 0,
-          "lck": 2,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 0,
-          "str": 0,
-          "mag": 0,
-          "dex": 2,
-          "spd": 2,
-          "def": 1,
-          "res": 0,
-          "lck": 2,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 0,
+        "str": 0,
+        "mag": 0,
+        "dex": 2,
+        "spd": 2,
+        "def": 1,
+        "res": 0,
+        "lck": 2,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -283,8 +161,7 @@
         "def": -1,
         "res": -1,
         "lck": 1,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 55,
@@ -308,42 +185,15 @@
       "join_class": "Noble (Avenir)",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 0,
-          "str": 0,
-          "mag": 0,
-          "dex": 3,
-          "spd": -1,
-          "def": 0,
-          "res": 0,
-          "lck": 2,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 0,
-          "str": 0,
-          "mag": 0,
-          "dex": 3,
-          "spd": -1,
-          "def": 0,
-          "res": 0,
-          "lck": 2,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 0,
-          "str": 0,
-          "mag": 0,
-          "dex": 3,
-          "spd": -1,
-          "def": 0,
-          "res": 0,
-          "lck": 2,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 0,
+        "str": 0,
+        "mag": 0,
+        "dex": 3,
+        "spd": -1,
+        "def": 0,
+        "res": 0,
+        "lck": 2,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -354,8 +204,7 @@
         "def": 2,
         "res": -2,
         "lck": -1,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 65,
@@ -379,42 +228,15 @@
       "join_class": "Archer",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 1,
-          "str": 3,
-          "mag": 0,
-          "dex": 1,
-          "spd": 0,
-          "def": 0,
-          "res": 0,
-          "lck": 5,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 1,
-          "str": 3,
-          "mag": 0,
-          "dex": 1,
-          "spd": 0,
-          "def": 0,
-          "res": 0,
-          "lck": 5,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 1,
-          "str": 3,
-          "mag": 0,
-          "dex": 1,
-          "spd": 0,
-          "def": 0,
-          "res": 0,
-          "lck": 5,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 1,
+        "str": 3,
+        "mag": 0,
+        "dex": 1,
+        "spd": 0,
+        "def": 0,
+        "res": 0,
+        "lck": 5,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -425,8 +247,7 @@
         "def": 0,
         "res": -1,
         "lck": -1,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 45,
@@ -450,42 +271,15 @@
       "join_class": "Axe Fighter",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 0,
-          "str": 0,
-          "mag": 0,
-          "dex": 1,
-          "spd": 1,
-          "def": 2,
-          "res": 1,
-          "lck": 4,
-          "bld": 1,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 0,
-          "str": 0,
-          "mag": 0,
-          "dex": 1,
-          "spd": 1,
-          "def": 2,
-          "res": 1,
-          "lck": 4,
-          "bld": 1,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 0,
-          "str": 0,
-          "mag": 0,
-          "dex": 1,
-          "spd": 1,
-          "def": 2,
-          "res": 1,
-          "lck": 4,
-          "bld": 1,
-          "mov": 0
-        }
+        "hp": 0,
+        "str": 0,
+        "mag": 0,
+        "dex": 1,
+        "spd": 1,
+        "def": 2,
+        "res": 1,
+        "lck": 4,
+        "bld": 1
       },
       "cap_mods": {
         "hp": 0,
@@ -496,8 +290,7 @@
         "def": -2,
         "res": 0,
         "lck": -2,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 85,
@@ -521,42 +314,15 @@
       "join_class": "Noble (Vidame)",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 0,
-          "str": 1,
-          "mag": 0,
-          "dex": 3,
-          "spd": 0,
-          "def": 1,
-          "res": 0,
-          "lck": 5,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 0,
-          "str": 1,
-          "mag": 0,
-          "dex": 3,
-          "spd": 0,
-          "def": 1,
-          "res": 0,
-          "lck": 5,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 0,
-          "str": 1,
-          "mag": 0,
-          "dex": 3,
-          "spd": 0,
-          "def": 1,
-          "res": 0,
-          "lck": 5,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 0,
+        "str": 1,
+        "mag": 0,
+        "dex": 3,
+        "spd": 0,
+        "def": 1,
+        "res": 0,
+        "lck": 5,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -567,8 +333,7 @@
         "def": -3,
         "res": 1,
         "lck": 3,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 50,
@@ -592,42 +357,15 @@
       "join_class": "Lance Flier",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 1,
-          "str": 2,
-          "mag": 0,
-          "dex": 4,
-          "spd": 1,
-          "def": 0,
-          "res": 1,
-          "lck": 6,
-          "bld": 1,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 1,
-          "str": 2,
-          "mag": 0,
-          "dex": 4,
-          "spd": 1,
-          "def": 0,
-          "res": 1,
-          "lck": 6,
-          "bld": 1,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 1,
-          "str": 2,
-          "mag": 0,
-          "dex": 4,
-          "spd": 1,
-          "def": 0,
-          "res": 1,
-          "lck": 6,
-          "bld": 1,
-          "mov": 0
-        }
+        "hp": 1,
+        "str": 2,
+        "mag": 0,
+        "dex": 4,
+        "spd": 1,
+        "def": 0,
+        "res": 1,
+        "lck": 6,
+        "bld": 1
       },
       "cap_mods": {
         "hp": 0,
@@ -638,8 +376,7 @@
         "def": -1,
         "res": 0,
         "lck": 0,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 75,
@@ -663,42 +400,15 @@
       "join_class": "Lance Armor",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 1,
-          "str": 3,
-          "mag": 0,
-          "dex": 4,
-          "spd": 1,
-          "def": 1,
-          "res": 0,
-          "lck": 1,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 1,
-          "str": 3,
-          "mag": 0,
-          "dex": 4,
-          "spd": 1,
-          "def": 1,
-          "res": 0,
-          "lck": 1,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 1,
-          "str": 3,
-          "mag": 0,
-          "dex": 4,
-          "spd": 1,
-          "def": 1,
-          "res": 0,
-          "lck": 1,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 1,
+        "str": 3,
+        "mag": 0,
+        "dex": 4,
+        "spd": 1,
+        "def": 1,
+        "res": 0,
+        "lck": 1,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -709,8 +419,7 @@
         "def": 3,
         "res": -2,
         "lck": 1,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 75,
@@ -734,42 +443,15 @@
       "join_class": "Thief",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 0,
-          "str": 1,
-          "mag": 4,
-          "dex": 2,
-          "spd": 0,
-          "def": 2,
-          "res": 3,
-          "lck": 5,
-          "bld": 1,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 0,
-          "str": 1,
-          "mag": 4,
-          "dex": 2,
-          "spd": 0,
-          "def": 2,
-          "res": 3,
-          "lck": 5,
-          "bld": 1,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 0,
-          "str": 1,
-          "mag": 4,
-          "dex": 2,
-          "spd": 0,
-          "def": 2,
-          "res": 3,
-          "lck": 5,
-          "bld": 1,
-          "mov": 0
-        }
+        "hp": 0,
+        "str": 1,
+        "mag": 4,
+        "dex": 2,
+        "spd": 0,
+        "def": 2,
+        "res": 3,
+        "lck": 5,
+        "bld": 1
       },
       "cap_mods": {
         "hp": 0,
@@ -780,8 +462,7 @@
         "def": -2,
         "res": 2,
         "lck": -1,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 50,
@@ -805,42 +486,15 @@
       "join_class": "Lord (Tireur d'élite)",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 1,
-          "str": 1,
-          "mag": 0,
-          "dex": 3,
-          "spd": 1,
-          "def": 1,
-          "res": 0,
-          "lck": 5,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 1,
-          "str": 1,
-          "mag": 0,
-          "dex": 3,
-          "spd": 1,
-          "def": 1,
-          "res": 0,
-          "lck": 5,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 1,
-          "str": 1,
-          "mag": 0,
-          "dex": 3,
-          "spd": 1,
-          "def": 1,
-          "res": 0,
-          "lck": 5,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 1,
+        "str": 1,
+        "mag": 0,
+        "dex": 3,
+        "spd": 1,
+        "def": 1,
+        "res": 0,
+        "lck": 5,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -851,8 +505,7 @@
         "def": 1,
         "res": -2,
         "lck": -1,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 65,
@@ -876,42 +529,15 @@
       "join_class": "Mage",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 2,
-          "str": 0,
-          "mag": 4,
-          "dex": 5,
-          "spd": 1,
-          "def": 0,
-          "res": 1,
-          "lck": 6,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 2,
-          "str": 0,
-          "mag": 4,
-          "dex": 5,
-          "spd": 1,
-          "def": 0,
-          "res": 1,
-          "lck": 6,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 2,
-          "str": 0,
-          "mag": 4,
-          "dex": 5,
-          "spd": 1,
-          "def": 0,
-          "res": 1,
-          "lck": 6,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 2,
+        "str": 0,
+        "mag": 4,
+        "dex": 5,
+        "spd": 1,
+        "def": 0,
+        "res": 1,
+        "lck": 6,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -922,8 +548,7 @@
         "def": -2,
         "res": 2,
         "lck": 0,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 45,
@@ -947,42 +572,15 @@
       "join_class": "Sword Fighter",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 1,
-          "str": 4,
-          "mag": 0,
-          "dex": 2,
-          "spd": 1,
-          "def": 1,
-          "res": 1,
-          "lck": 3,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 1,
-          "str": 4,
-          "mag": 0,
-          "dex": 2,
-          "spd": 1,
-          "def": 1,
-          "res": 1,
-          "lck": 3,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 1,
-          "str": 4,
-          "mag": 0,
-          "dex": 2,
-          "spd": 1,
-          "def": 1,
-          "res": 1,
-          "lck": 3,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 1,
+        "str": 4,
+        "mag": 0,
+        "dex": 2,
+        "spd": 1,
+        "def": 1,
+        "res": 1,
+        "lck": 3,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -993,8 +591,7 @@
         "def": 0,
         "res": 0,
         "lck": 0,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 55,
@@ -1018,42 +615,15 @@
       "join_class": "Lord (Successeur)",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 1,
-          "str": 2,
-          "mag": 0,
-          "dex": 4,
-          "spd": 1,
-          "def": 1,
-          "res": 0,
-          "lck": 5,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 1,
-          "str": 2,
-          "mag": 0,
-          "dex": 4,
-          "spd": 1,
-          "def": 1,
-          "res": 0,
-          "lck": 5,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 1,
-          "str": 2,
-          "mag": 0,
-          "dex": 4,
-          "spd": 1,
-          "def": 1,
-          "res": 0,
-          "lck": 5,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 1,
+        "str": 2,
+        "mag": 0,
+        "dex": 4,
+        "spd": 1,
+        "def": 1,
+        "res": 0,
+        "lck": 5,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -1064,8 +634,7 @@
         "def": 2,
         "res": -1,
         "lck": 0,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 75,
@@ -1089,42 +658,15 @@
       "join_class": "Lance Cavalier",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 1,
-          "str": 4,
-          "mag": 1,
-          "dex": 2,
-          "spd": 1,
-          "def": 1,
-          "res": 0,
-          "lck": 3,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 1,
-          "str": 4,
-          "mag": 1,
-          "dex": 2,
-          "spd": 1,
-          "def": 1,
-          "res": 0,
-          "lck": 3,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 1,
-          "str": 4,
-          "mag": 1,
-          "dex": 2,
-          "spd": 1,
-          "def": 1,
-          "res": 0,
-          "lck": 3,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 1,
+        "str": 4,
+        "mag": 1,
+        "dex": 2,
+        "spd": 1,
+        "def": 1,
+        "res": 0,
+        "lck": 3,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -1135,8 +677,7 @@
         "def": 1,
         "res": -1,
         "lck": 1,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 65,
@@ -1160,42 +701,15 @@
       "join_class": "Axe Armor",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 2,
-          "str": 2,
-          "mag": 1,
-          "dex": 4,
-          "spd": 1,
-          "def": 2,
-          "res": 3,
-          "lck": 1,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 2,
-          "str": 2,
-          "mag": 1,
-          "dex": 4,
-          "spd": 1,
-          "def": 2,
-          "res": 3,
-          "lck": 1,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 2,
-          "str": 2,
-          "mag": 1,
-          "dex": 4,
-          "spd": 1,
-          "def": 2,
-          "res": 3,
-          "lck": 1,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 2,
+        "str": 2,
+        "mag": 1,
+        "dex": 4,
+        "spd": 1,
+        "def": 2,
+        "res": 3,
+        "lck": 1,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -1206,8 +720,7 @@
         "def": 2,
         "res": 0,
         "lck": -1,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 55,
@@ -1231,42 +744,15 @@
       "join_class": "Wing Tamer (Lindwurm)",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 3,
-          "str": 2,
-          "mag": 4,
-          "dex": 7,
-          "spd": 3,
-          "def": 1,
-          "res": 1,
-          "lck": 1,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 3,
-          "str": 2,
-          "mag": 4,
-          "dex": 7,
-          "spd": 3,
-          "def": 1,
-          "res": 1,
-          "lck": 1,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 3,
-          "str": 2,
-          "mag": 4,
-          "dex": 7,
-          "spd": 3,
-          "def": 1,
-          "res": 1,
-          "lck": 1,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 3,
+        "str": 2,
+        "mag": 4,
+        "dex": 7,
+        "spd": 3,
+        "def": 1,
+        "res": 1,
+        "lck": 1,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -1277,8 +763,7 @@
         "def": 2,
         "res": 2,
         "lck": -3,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 55,
@@ -1302,42 +787,15 @@
       "join_class": "Swordmaster",
       "hidden_level": 15,
       "offsets": {
-        "normal": {
-          "hp": 3,
-          "str": 5,
-          "mag": 1,
-          "dex": 3,
-          "spd": 1,
-          "def": 2,
-          "res": 2,
-          "lck": 5,
-          "bld": 1,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 3,
-          "str": 5,
-          "mag": 1,
-          "dex": 3,
-          "spd": 1,
-          "def": 2,
-          "res": 2,
-          "lck": 5,
-          "bld": 1,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 3,
-          "str": 5,
-          "mag": 1,
-          "dex": 3,
-          "spd": 1,
-          "def": 2,
-          "res": 2,
-          "lck": 5,
-          "bld": 1,
-          "mov": 0
-        }
+        "hp": 3,
+        "str": 5,
+        "mag": 1,
+        "dex": 3,
+        "spd": 1,
+        "def": 2,
+        "res": 2,
+        "lck": 5,
+        "bld": 1
       },
       "cap_mods": {
         "hp": 0,
@@ -1348,8 +806,7 @@
         "def": 0,
         "res": -2,
         "lck": 1,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 60,
@@ -1373,42 +830,15 @@
       "join_class": "Thief",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 3,
-          "str": 4,
-          "mag": 1,
-          "dex": 3,
-          "spd": 3,
-          "def": 2,
-          "res": 1,
-          "lck": 1,
-          "bld": 3,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 3,
-          "str": 4,
-          "mag": 1,
-          "dex": 3,
-          "spd": 3,
-          "def": 2,
-          "res": 1,
-          "lck": 1,
-          "bld": 3,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 3,
-          "str": 4,
-          "mag": 1,
-          "dex": 3,
-          "spd": 3,
-          "def": 2,
-          "res": 1,
-          "lck": 1,
-          "bld": 3,
-          "mov": 0
-        }
+        "hp": 3,
+        "str": 4,
+        "mag": 1,
+        "dex": 3,
+        "spd": 3,
+        "def": 2,
+        "res": 1,
+        "lck": 1,
+        "bld": 3
       },
       "cap_mods": {
         "hp": 0,
@@ -1419,8 +849,7 @@
         "def": 0,
         "res": -1,
         "lck": 1,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 65,
@@ -1444,42 +873,15 @@
       "join_class": "Sentinel (Cupido)",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 2,
-          "str": 2,
-          "mag": 2,
-          "dex": 3,
-          "spd": 2,
-          "def": 1,
-          "res": 2,
-          "lck": 2,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 2,
-          "str": 2,
-          "mag": 2,
-          "dex": 3,
-          "spd": 2,
-          "def": 1,
-          "res": 2,
-          "lck": 2,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 2,
-          "str": 2,
-          "mag": 2,
-          "dex": 3,
-          "spd": 2,
-          "def": 1,
-          "res": 2,
-          "lck": 2,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 2,
+        "str": 2,
+        "mag": 2,
+        "dex": 3,
+        "spd": 2,
+        "def": 1,
+        "res": 2,
+        "lck": 2,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -1490,8 +892,7 @@
         "def": -1,
         "res": 1,
         "lck": 0,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 60,
@@ -1515,42 +916,15 @@
       "join_class": "High Priest",
       "hidden_level": 15,
       "offsets": {
-        "normal": {
-          "hp": 3,
-          "str": 3,
-          "mag": 2,
-          "dex": 1,
-          "spd": 2,
-          "def": 2,
-          "res": 2,
-          "lck": 3,
-          "bld": 1,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 3,
-          "str": 3,
-          "mag": 2,
-          "dex": 1,
-          "spd": 2,
-          "def": 2,
-          "res": 2,
-          "lck": 3,
-          "bld": 1,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 3,
-          "str": 3,
-          "mag": 2,
-          "dex": 1,
-          "spd": 2,
-          "def": 2,
-          "res": 2,
-          "lck": 3,
-          "bld": 1,
-          "mov": 0
-        }
+        "hp": 3,
+        "str": 3,
+        "mag": 2,
+        "dex": 1,
+        "spd": 2,
+        "def": 2,
+        "res": 2,
+        "lck": 3,
+        "bld": 1
       },
       "cap_mods": {
         "hp": 0,
@@ -1561,8 +935,7 @@
         "def": -2,
         "res": 3,
         "lck": 2,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 60,
@@ -1586,42 +959,15 @@
       "join_class": "Great Knight",
       "hidden_level": 15,
       "offsets": {
-        "normal": {
-          "hp": 3,
-          "str": 0,
-          "mag": 1,
-          "dex": -1,
-          "spd": -3,
-          "def": -2,
-          "res": 1,
-          "lck": 2,
-          "bld": 1,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 3,
-          "str": 0,
-          "mag": 1,
-          "dex": -1,
-          "spd": -3,
-          "def": -2,
-          "res": 1,
-          "lck": 2,
-          "bld": 1,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 3,
-          "str": 0,
-          "mag": 1,
-          "dex": -1,
-          "spd": -3,
-          "def": -2,
-          "res": 1,
-          "lck": 2,
-          "bld": 1,
-          "mov": 0
-        }
+        "hp": 3,
+        "str": 0,
+        "mag": 1,
+        "dex": -1,
+        "spd": -3,
+        "def": -2,
+        "res": 1,
+        "lck": 2,
+        "bld": 1
       },
       "cap_mods": {
         "hp": 0,
@@ -1632,8 +978,7 @@
         "def": 2,
         "res": -1,
         "lck": 1,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 65,
@@ -1657,42 +1002,15 @@
       "join_class": "Sentinel (Picket)",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 2,
-          "str": 2,
-          "mag": 1,
-          "dex": 4,
-          "spd": 3,
-          "def": 3,
-          "res": 2,
-          "lck": 2,
-          "bld": -1,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 2,
-          "str": 2,
-          "mag": 1,
-          "dex": 4,
-          "spd": 3,
-          "def": 3,
-          "res": 2,
-          "lck": 2,
-          "bld": -1,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 2,
-          "str": 2,
-          "mag": 1,
-          "dex": 4,
-          "spd": 3,
-          "def": 3,
-          "res": 2,
-          "lck": 2,
-          "bld": -1,
-          "mov": 0
-        }
+        "hp": 2,
+        "str": 2,
+        "mag": 1,
+        "dex": 4,
+        "spd": 3,
+        "def": 3,
+        "res": 2,
+        "lck": 2,
+        "bld": -1
       },
       "cap_mods": {
         "hp": 0,
@@ -1703,8 +1021,7 @@
         "def": 2,
         "res": -3,
         "lck": 1,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 55,
@@ -1728,42 +1045,15 @@
       "join_class": "Berserker",
       "hidden_level": 15,
       "offsets": {
-        "normal": {
-          "hp": 3,
-          "str": 3,
-          "mag": 1,
-          "dex": 5,
-          "spd": 2,
-          "def": 2,
-          "res": 2,
-          "lck": 5,
-          "bld": -1,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 3,
-          "str": 3,
-          "mag": 1,
-          "dex": 5,
-          "spd": 2,
-          "def": 2,
-          "res": 2,
-          "lck": 5,
-          "bld": -1,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 3,
-          "str": 3,
-          "mag": 1,
-          "dex": 5,
-          "spd": 2,
-          "def": 2,
-          "res": 2,
-          "lck": 5,
-          "bld": -1,
-          "mov": 0
-        }
+        "hp": 3,
+        "str": 3,
+        "mag": 1,
+        "dex": 5,
+        "spd": 2,
+        "def": 2,
+        "res": 2,
+        "lck": 5,
+        "bld": -1
       },
       "cap_mods": {
         "hp": 0,
@@ -1774,8 +1064,7 @@
         "def": 0,
         "res": -1,
         "lck": 0,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 75,
@@ -1799,42 +1088,15 @@
       "join_class": "Wolf Knight",
       "hidden_level": 15,
       "offsets": {
-        "normal": {
-          "hp": 3,
-          "str": 4,
-          "mag": 2,
-          "dex": 4,
-          "spd": 1,
-          "def": 2,
-          "res": 2,
-          "lck": 5,
-          "bld": 1,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 3,
-          "str": 4,
-          "mag": 2,
-          "dex": 4,
-          "spd": 1,
-          "def": 2,
-          "res": 2,
-          "lck": 5,
-          "bld": 1,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 3,
-          "str": 4,
-          "mag": 2,
-          "dex": 4,
-          "spd": 1,
-          "def": 2,
-          "res": 2,
-          "lck": 5,
-          "bld": 1,
-          "mov": 0
-        }
+        "hp": 3,
+        "str": 4,
+        "mag": 2,
+        "dex": 4,
+        "spd": 1,
+        "def": 2,
+        "res": 2,
+        "lck": 5,
+        "bld": 1
       },
       "cap_mods": {
         "hp": 0,
@@ -1845,8 +1107,7 @@
         "def": -1,
         "res": 0,
         "lck": 1,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 55,
@@ -1870,42 +1131,15 @@
       "join_class": "Wing Tamer (Sleipnir Rider)",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 2,
-          "str": 1,
-          "mag": 3,
-          "dex": 6,
-          "spd": 2,
-          "def": 0,
-          "res": 2,
-          "lck": 2,
-          "bld": 1,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 2,
-          "str": 1,
-          "mag": 3,
-          "dex": 6,
-          "spd": 2,
-          "def": 0,
-          "res": 2,
-          "lck": 2,
-          "bld": 1,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 2,
-          "str": 1,
-          "mag": 3,
-          "dex": 6,
-          "spd": 2,
-          "def": 0,
-          "res": 2,
-          "lck": 2,
-          "bld": 1,
-          "mov": 0
-        }
+        "hp": 2,
+        "str": 1,
+        "mag": 3,
+        "dex": 6,
+        "spd": 2,
+        "def": 0,
+        "res": 2,
+        "lck": 2,
+        "bld": 1
       },
       "cap_mods": {
         "hp": 0,
@@ -1916,8 +1150,7 @@
         "def": -3,
         "res": 3,
         "lck": 2,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 40,
@@ -1941,42 +1174,15 @@
       "join_class": "Dancer",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 4,
-          "str": 3,
-          "mag": 1,
-          "dex": 3,
-          "spd": 1,
-          "def": 4,
-          "res": 1,
-          "lck": 1,
-          "bld": 2,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 4,
-          "str": 3,
-          "mag": 1,
-          "dex": 3,
-          "spd": 1,
-          "def": 4,
-          "res": 1,
-          "lck": 1,
-          "bld": 2,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 4,
-          "str": 3,
-          "mag": 1,
-          "dex": 3,
-          "spd": 1,
-          "def": 4,
-          "res": 1,
-          "lck": 1,
-          "bld": 2,
-          "mov": 0
-        }
+        "hp": 4,
+        "str": 3,
+        "mag": 1,
+        "dex": 3,
+        "spd": 1,
+        "def": 4,
+        "res": 1,
+        "lck": 1,
+        "bld": 2
       },
       "cap_mods": {
         "hp": 0,
@@ -1987,8 +1193,7 @@
         "def": 0,
         "res": 0,
         "lck": 2,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 55,
@@ -2012,42 +1217,15 @@
       "join_class": "Wyvern Knight",
       "hidden_level": 17,
       "offsets": {
-        "normal": {
-          "hp": 3,
-          "str": -2,
-          "mag": 1,
-          "dex": 3,
-          "spd": 3,
-          "def": 3,
-          "res": 0,
-          "lck": 1,
-          "bld": 1,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 3,
-          "str": -2,
-          "mag": 1,
-          "dex": 3,
-          "spd": 3,
-          "def": 3,
-          "res": 0,
-          "lck": 1,
-          "bld": 1,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 3,
-          "str": -2,
-          "mag": 1,
-          "dex": 3,
-          "spd": 3,
-          "def": 3,
-          "res": 0,
-          "lck": 1,
-          "bld": 1,
-          "mov": 0
-        }
+        "hp": 3,
+        "str": -2,
+        "mag": 1,
+        "dex": 3,
+        "spd": 3,
+        "def": 3,
+        "res": 0,
+        "lck": 1,
+        "bld": 1
       },
       "cap_mods": {
         "hp": 0,
@@ -2058,8 +1236,7 @@
         "def": 1,
         "res": -2,
         "lck": 0,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 75,
@@ -2083,42 +1260,15 @@
       "join_class": "Hero",
       "hidden_level": 17,
       "offsets": {
-        "normal": {
-          "hp": 3,
-          "str": 3,
-          "mag": 1,
-          "dex": 5,
-          "spd": 6,
-          "def": 3,
-          "res": 5,
-          "lck": 5,
-          "bld": 1,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 3,
-          "str": 3,
-          "mag": 1,
-          "dex": 5,
-          "spd": 6,
-          "def": 3,
-          "res": 5,
-          "lck": 5,
-          "bld": 1,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 3,
-          "str": 3,
-          "mag": 1,
-          "dex": 5,
-          "spd": 6,
-          "def": 3,
-          "res": 5,
-          "lck": 5,
-          "bld": 1,
-          "mov": 0
-        }
+        "hp": 3,
+        "str": 3,
+        "mag": 1,
+        "dex": 5,
+        "spd": 6,
+        "def": 3,
+        "res": 5,
+        "lck": 5,
+        "bld": 1
       },
       "cap_mods": {
         "hp": 0,
@@ -2129,8 +1279,7 @@
         "def": 2,
         "res": -1,
         "lck": 2,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 65,
@@ -2154,42 +1303,15 @@
       "join_class": "Sage",
       "hidden_level": 18,
       "offsets": {
-        "normal": {
-          "hp": 3,
-          "str": 1,
-          "mag": 4,
-          "dex": 7,
-          "spd": 3,
-          "def": 3,
-          "res": 3,
-          "lck": 2,
-          "bld": 3,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 3,
-          "str": 1,
-          "mag": 4,
-          "dex": 7,
-          "spd": 3,
-          "def": 3,
-          "res": 3,
-          "lck": 2,
-          "bld": 3,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 3,
-          "str": 1,
-          "mag": 4,
-          "dex": 7,
-          "spd": 3,
-          "def": 3,
-          "res": 3,
-          "lck": 2,
-          "bld": 3,
-          "mov": 0
-        }
+        "hp": 3,
+        "str": 1,
+        "mag": 4,
+        "dex": 7,
+        "spd": 3,
+        "def": 3,
+        "res": 3,
+        "lck": 2,
+        "bld": 3
       },
       "cap_mods": {
         "hp": 0,
@@ -2200,8 +1322,7 @@
         "def": -2,
         "res": 2,
         "lck": 0,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 65,
@@ -2225,42 +1346,15 @@
       "join_class": "Warrior",
       "hidden_level": 19,
       "offsets": {
-        "normal": {
-          "hp": 4,
-          "str": 3,
-          "mag": 1,
-          "dex": 10,
-          "spd": 4,
-          "def": 7,
-          "res": 5,
-          "lck": 8,
-          "bld": 4,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 4,
-          "str": 3,
-          "mag": 1,
-          "dex": 10,
-          "spd": 4,
-          "def": 7,
-          "res": 5,
-          "lck": 8,
-          "bld": 4,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 4,
-          "str": 3,
-          "mag": 1,
-          "dex": 10,
-          "spd": 4,
-          "def": 7,
-          "res": 5,
-          "lck": 8,
-          "bld": 4,
-          "mov": 0
-        }
+        "hp": 4,
+        "str": 3,
+        "mag": 1,
+        "dex": 10,
+        "spd": 4,
+        "def": 7,
+        "res": 5,
+        "lck": 8,
+        "bld": 4
       },
       "cap_mods": {
         "hp": 0,
@@ -2271,8 +1365,7 @@
         "def": 1,
         "res": -2,
         "lck": 0,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 80,
@@ -2296,42 +1389,15 @@
       "join_class": "Fell Child",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 1,
-          "str": 8,
-          "mag": 4,
-          "dex": 8,
-          "spd": 8,
-          "def": 6,
-          "res": 10,
-          "lck": 8,
-          "bld": 3,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 1,
-          "str": 8,
-          "mag": 4,
-          "dex": 8,
-          "spd": 8,
-          "def": 6,
-          "res": 10,
-          "lck": 8,
-          "bld": 3,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 1,
-          "str": 8,
-          "mag": 4,
-          "dex": 8,
-          "spd": 8,
-          "def": 6,
-          "res": 10,
-          "lck": 8,
-          "bld": 3,
-          "mov": 0
-        }
+        "hp": 1,
+        "str": 8,
+        "mag": 4,
+        "dex": 8,
+        "spd": 8,
+        "def": 6,
+        "res": 10,
+        "lck": 8,
+        "bld": 3
       },
       "cap_mods": {
         "hp": 0,
@@ -2342,8 +1408,7 @@
         "def": 0,
         "res": 3,
         "lck": -2,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 40,
@@ -2367,42 +1432,15 @@
       "join_class": "Royal Knight",
       "hidden_level": 20,
       "offsets": {
-        "normal": {
-          "hp": 7,
-          "str": 3,
-          "mag": 6,
-          "dex": 4,
-          "spd": 3,
-          "def": 6,
-          "res": 6,
-          "lck": 6,
-          "bld": 1,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 7,
-          "str": 3,
-          "mag": 6,
-          "dex": 4,
-          "spd": 3,
-          "def": 6,
-          "res": 6,
-          "lck": 6,
-          "bld": 1,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 7,
-          "str": 3,
-          "mag": 6,
-          "dex": 4,
-          "spd": 3,
-          "def": 6,
-          "res": 6,
-          "lck": 6,
-          "bld": 1,
-          "mov": 0
-        }
+        "hp": 7,
+        "str": 3,
+        "mag": 6,
+        "dex": 4,
+        "spd": 3,
+        "def": 6,
+        "res": 6,
+        "lck": 6,
+        "bld": 1
       },
       "cap_mods": {
         "hp": 0,
@@ -2413,8 +1451,7 @@
         "def": 1,
         "res": 1,
         "lck": -2,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 70,
@@ -2439,42 +1476,15 @@
       "join_class": "Axe Fighter",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 1,
-          "str": 0,
-          "mag": 0,
-          "dex": 2,
-          "spd": 0,
-          "def": 0,
-          "res": 3,
-          "lck": 0,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 1,
-          "str": 0,
-          "mag": 0,
-          "dex": 2,
-          "spd": 0,
-          "def": 0,
-          "res": 3,
-          "lck": 0,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 1,
-          "str": 0,
-          "mag": 0,
-          "dex": 2,
-          "spd": 0,
-          "def": 0,
-          "res": 3,
-          "lck": 0,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 1,
+        "str": 0,
+        "mag": 0,
+        "dex": 2,
+        "spd": 0,
+        "def": 0,
+        "res": 3,
+        "lck": 0,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -2485,8 +1495,7 @@
         "def": -2,
         "res": -1,
         "lck": 1,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 55,
@@ -2511,42 +1520,15 @@
       "join_class": "Martial Monk",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 1,
-          "str": 1,
-          "mag": 0,
-          "dex": 4,
-          "spd": 2,
-          "def": 1,
-          "res": 0,
-          "lck": 0,
-          "bld": 0,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 1,
-          "str": 1,
-          "mag": 0,
-          "dex": 4,
-          "spd": 2,
-          "def": 1,
-          "res": 0,
-          "lck": 0,
-          "bld": 0,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 1,
-          "str": 1,
-          "mag": 0,
-          "dex": 4,
-          "spd": 2,
-          "def": 1,
-          "res": 0,
-          "lck": 0,
-          "bld": 0,
-          "mov": 0
-        }
+        "hp": 1,
+        "str": 1,
+        "mag": 0,
+        "dex": 4,
+        "spd": 2,
+        "def": 1,
+        "res": 0,
+        "lck": 0,
+        "bld": 0
       },
       "cap_mods": {
         "hp": 0,
@@ -2557,8 +1539,7 @@
         "def": 0,
         "res": 0,
         "lck": 1,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 50,
@@ -2582,42 +1563,15 @@
       "join_class": "Fell Child (Nel)",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 5,
-          "str": 3,
-          "mag": 2,
-          "dex": 4,
-          "spd": 5,
-          "def": 3,
-          "res": 3,
-          "lck": 5,
-          "bld": 1,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 5,
-          "str": 3,
-          "mag": 2,
-          "dex": 4,
-          "spd": 5,
-          "def": 3,
-          "res": 3,
-          "lck": 5,
-          "bld": 1,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 5,
-          "str": 3,
-          "mag": 2,
-          "dex": 4,
-          "spd": 5,
-          "def": 3,
-          "res": 3,
-          "lck": 5,
-          "bld": 1,
-          "mov": 0
-        }
+        "hp": 5,
+        "str": 3,
+        "mag": 2,
+        "dex": 4,
+        "spd": 5,
+        "def": 3,
+        "res": 3,
+        "lck": 5,
+        "bld": 1
       },
       "cap_mods": {
         "hp": 0,
@@ -2628,8 +1582,7 @@
         "def": 0,
         "res": 0,
         "lck": 0,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 55,
@@ -2653,42 +1606,15 @@
       "join_class": "Fell Child (Rafal)",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 6,
-          "str": 6,
-          "mag": 0,
-          "dex": 4,
-          "spd": 4,
-          "def": 6,
-          "res": 2,
-          "lck": 5,
-          "bld": 2,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 6,
-          "str": 6,
-          "mag": 0,
-          "dex": 4,
-          "spd": 4,
-          "def": 6,
-          "res": 2,
-          "lck": 5,
-          "bld": 2,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 6,
-          "str": 6,
-          "mag": 0,
-          "dex": 4,
-          "spd": 4,
-          "def": 6,
-          "res": 2,
-          "lck": 5,
-          "bld": 2,
-          "mov": 0
-        }
+        "hp": 6,
+        "str": 6,
+        "mag": 0,
+        "dex": 4,
+        "spd": 4,
+        "def": 6,
+        "res": 2,
+        "lck": 5,
+        "bld": 2
       },
       "cap_mods": {
         "hp": 0,
@@ -2699,8 +1625,7 @@
         "def": 0,
         "res": 0,
         "lck": 0,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 70,
@@ -2724,42 +1649,15 @@
       "join_class": "Melusine",
       "hidden_level": 0,
       "offsets": {
-        "normal": {
-          "hp": 5,
-          "str": 3,
-          "mag": 3,
-          "dex": 3,
-          "spd": 2,
-          "def": 3,
-          "res": 3,
-          "lck": 1,
-          "bld": 2,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 5,
-          "str": 3,
-          "mag": 3,
-          "dex": 3,
-          "spd": 2,
-          "def": 3,
-          "res": 3,
-          "lck": 1,
-          "bld": 2,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 5,
-          "str": 3,
-          "mag": 3,
-          "dex": 3,
-          "spd": 2,
-          "def": 3,
-          "res": 3,
-          "lck": 1,
-          "bld": 2,
-          "mov": 0
-        }
+        "hp": 5,
+        "str": 3,
+        "mag": 3,
+        "dex": 3,
+        "spd": 2,
+        "def": 3,
+        "res": 3,
+        "lck": 1,
+        "bld": 2
       },
       "cap_mods": {
         "hp": 0,
@@ -2770,8 +1668,7 @@
         "def": 1,
         "res": 1,
         "lck": -3,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 60,
@@ -2795,42 +1692,15 @@
       "join_class": "Sage",
       "hidden_level": 20,
       "offsets": {
-        "normal": {
-          "hp": 5,
-          "str": 3,
-          "mag": 6,
-          "dex": 1,
-          "spd": 1,
-          "def": 3,
-          "res": 6,
-          "lck": 1,
-          "bld": 2,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 5,
-          "str": 3,
-          "mag": 6,
-          "dex": 1,
-          "spd": 1,
-          "def": 3,
-          "res": 6,
-          "lck": 1,
-          "bld": 2,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 5,
-          "str": 3,
-          "mag": 6,
-          "dex": 1,
-          "spd": 1,
-          "def": 3,
-          "res": 6,
-          "lck": 1,
-          "bld": 2,
-          "mov": 0
-        }
+        "hp": 5,
+        "str": 3,
+        "mag": 6,
+        "dex": 1,
+        "spd": 1,
+        "def": 3,
+        "res": 6,
+        "lck": 1,
+        "bld": 2
       },
       "cap_mods": {
         "hp": 0,
@@ -2841,8 +1711,7 @@
         "def": 0,
         "res": 3,
         "lck": 2,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 55,
@@ -2867,42 +1736,15 @@
       "join_class": "General",
       "hidden_level": 20,
       "offsets": {
-        "normal": {
-          "hp": 4,
-          "str": 3,
-          "mag": 1,
-          "dex": 2,
-          "spd": 2,
-          "def": 3,
-          "res": 3,
-          "lck": 1,
-          "bld": 1,
-          "mov": 0
-        },
-        "hard": {
-          "hp": 4,
-          "str": 3,
-          "mag": 1,
-          "dex": 2,
-          "spd": 2,
-          "def": 3,
-          "res": 3,
-          "lck": 1,
-          "bld": 1,
-          "mov": 0
-        },
-        "lunatic": {
-          "hp": 4,
-          "str": 3,
-          "mag": 1,
-          "dex": 2,
-          "spd": 2,
-          "def": 3,
-          "res": 3,
-          "lck": 1,
-          "bld": 1,
-          "mov": 0
-        }
+        "hp": 4,
+        "str": 3,
+        "mag": 1,
+        "dex": 2,
+        "spd": 2,
+        "def": 3,
+        "res": 3,
+        "lck": 1,
+        "bld": 1
       },
       "cap_mods": {
         "hp": 0,
@@ -2913,8 +1755,7 @@
         "def": 3,
         "res": -1,
         "lck": 0,
-        "bld": 0,
-        "mov": 0
+        "bld": 0
       },
       "growths": {
         "hp": 75,

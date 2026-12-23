@@ -151,7 +151,7 @@ const status=()=>{
   const lv=u.join_level-1+(jc.tier==="advanced"?19:0);
   const fc=C[$("f-cls").value],fs=$("f-star").checked;$("f-n").max=T[fc.tier].max_level;
   const R=S.map(([k,name])=>{
-    const g=u.growths[k],own=u.offsets.normal[k]+Math.round(g*lv/100);
+    const g=u.growths[k],own=u.offsets[k]+Math.round(g*lv/100);
     const join=jc.bases[k]+own,capOf=c=>c.caps[k]+u.cap_mods[k];
     let now,prev=jc,a=g,V;const h=[join];
     if(fx){now=join;

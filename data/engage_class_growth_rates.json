@@ -1,6 +1,6 @@
 {
   "game": "ファイアーエムブレム エンゲージ",
-  "description": "兵種成長率（%）。ユニットの個人成長率に加算して実際の成長率になる。敵ユニットの成長率とは異なる。空欄は0として記録。 bases=兵種の基本値、caps=兵種の上限、tiers=兵種の区分ごとの共通の値（max_level=レベル上限）。 exclusive_to_pid=専用クラスの持ち主のユニットID（ゲーム内部データのJob.Flagに「誰でもクラスチェンジできる」印(2)がない兵種）。female_only=女性だけが就ける兵種（Job.Flagの4）。",
+  "description": "兵種成長率（%）。ユニットの個人成長率に加算して実際の成長率になる。敵ユニットの成長率とは異なる。空欄は0として記録。 bases=兵種の基本値、caps=兵種の上限（移動力の上限は全兵種20なので省略）、tiers=兵種の区分ごとの共通の値（max_level=レベル上限）。 exclusive_to_pid=専用クラスの持ち主のユニットID（ゲーム内部データのJob.Flagに「誰でもクラスチェンジできる」印(2)がない兵種）。female_only=女性だけが就ける兵種（Job.Flagの4）。",
   "source": "https://serenesforest.net/engage/classes/growth-rates/",
   "tiers": {
     "base": {
@@ -16,17 +16,6 @@
       "max_level": 40
     }
   },
-  "stats": {
-    "hp": "HP",
-    "str": "力",
-    "mag": "魔力",
-    "dex": "技",
-    "spd": "速さ",
-    "def": "守備",
-    "res": "魔防",
-    "lck": "幸運",
-    "bld": "体格"
-  },
   "classes": [
     {
       "name_ja": "神竜ノ子",
@@ -37,7 +26,6 @@
       "promotes_to": [
         "Divine Dragon"
       ],
-      "exclusive_to": "リュール",
       "exclusive_to_pid": "PID_リュール",
       "jid": "JID_神竜ノ子",
       "bases": {
@@ -61,8 +49,7 @@
         "def": 35,
         "res": 25,
         "lck": 35,
-        "bld": 13,
-        "mov": 20
+        "bld": 13
       },
       "growths": {
         "hp": 10,
@@ -82,7 +69,6 @@
       "tier": "advanced",
       "female_only": false,
       "dlc": false,
-      "exclusive_to": "リュール",
       "exclusive_to_pid": "PID_リュール",
       "jid": "JID_神竜ノ王",
       "bases": {
@@ -106,8 +92,7 @@
         "def": 35,
         "res": 25,
         "lck": 35,
-        "bld": 13,
-        "mov": 20
+        "bld": 13
       },
       "growths": {
         "hp": 10,
@@ -127,7 +112,6 @@
       "tier": "special",
       "female_only": false,
       "dlc": false,
-      "exclusive_to": "ヴェイル",
       "exclusive_to_pid": "PID_ヴェイル",
       "jid": "JID_邪竜ノ娘",
       "bases": {
@@ -151,8 +135,7 @@
         "def": 25,
         "res": 41,
         "lck": 30,
-        "bld": 11,
-        "mov": 20
+        "bld": 11
       },
       "growths": {
         "hp": 10,
@@ -175,7 +158,6 @@
       "promotes_to": [
         "Avenir"
       ],
-      "exclusive_to": "アルフレッド",
       "exclusive_to_pid": "PID_アルフレッド",
       "jid": "JID_アヴニール下級",
       "bases": {
@@ -199,8 +181,7 @@
         "def": 37,
         "res": 21,
         "lck": 45,
-        "bld": 16,
-        "mov": 20
+        "bld": 16
       },
       "growths": {
         "hp": 15,
@@ -220,7 +201,6 @@
       "tier": "advanced",
       "female_only": false,
       "dlc": false,
-      "exclusive_to": "アルフレッド",
       "exclusive_to_pid": "PID_アルフレッド",
       "jid": "JID_アヴニール",
       "bases": {
@@ -244,8 +224,7 @@
         "def": 37,
         "res": 21,
         "lck": 45,
-        "bld": 16,
-        "mov": 20
+        "bld": 16
       },
       "growths": {
         "hp": 15,
@@ -268,7 +247,6 @@
       "promotes_to": [
         "Vidame"
       ],
-      "exclusive_to": "セリーヌ",
       "exclusive_to_pid": "PID_セリーヌ",
       "jid": "JID_フロラージュ下級",
       "bases": {
@@ -292,8 +270,7 @@
         "def": 27,
         "res": 35,
         "lck": 50,
-        "bld": 11,
-        "mov": 20
+        "bld": 11
       },
       "growths": {
         "hp": 0,
@@ -313,7 +290,6 @@
       "tier": "advanced",
       "female_only": false,
       "dlc": false,
-      "exclusive_to": "セリーヌ",
       "exclusive_to_pid": "PID_セリーヌ",
       "jid": "JID_フロラージュ",
       "bases": {
@@ -337,8 +313,7 @@
         "def": 27,
         "res": 35,
         "lck": 50,
-        "bld": 11,
-        "mov": 20
+        "bld": 11
       },
       "growths": {
         "hp": 5,
@@ -361,7 +336,6 @@
       "promotes_to": [
         "Successeur"
       ],
-      "exclusive_to": "ディアマンド",
       "exclusive_to_pid": "PID_ディアマンド",
       "jid": "JID_スュクセサール下級",
       "bases": {
@@ -385,8 +359,7 @@
         "def": 38,
         "res": 20,
         "lck": 25,
-        "bld": 20,
-        "mov": 20
+        "bld": 20
       },
       "growths": {
         "hp": 15,
@@ -406,7 +379,6 @@
       "tier": "advanced",
       "female_only": false,
       "dlc": false,
-      "exclusive_to": "ディアマンド",
       "exclusive_to_pid": "PID_ディアマンド",
       "jid": "JID_スュクセサール",
       "bases": {
@@ -430,8 +402,7 @@
         "def": 38,
         "res": 20,
         "lck": 25,
-        "bld": 20,
-        "mov": 20
+        "bld": 20
       },
       "growths": {
         "hp": 15,
@@ -454,7 +425,6 @@
       "promotes_to": [
         "Tireur d'élite"
       ],
-      "exclusive_to": "スタルーク",
       "exclusive_to_pid": "PID_スタルーク",
       "jid": "JID_ティラユール下級",
       "bases": {
@@ -478,8 +448,7 @@
         "def": 29,
         "res": 19,
         "lck": 30,
-        "bld": 15,
-        "mov": 20
+        "bld": 15
       },
       "growths": {
         "hp": 10,
@@ -499,7 +468,6 @@
       "tier": "advanced",
       "female_only": false,
       "dlc": false,
-      "exclusive_to": "スタルーク",
       "exclusive_to_pid": "PID_スタルーク",
       "jid": "JID_ティラユール",
       "bases": {
@@ -523,8 +491,7 @@
         "def": 29,
         "res": 19,
         "lck": 30,
-        "bld": 15,
-        "mov": 20
+        "bld": 15
       },
       "growths": {
         "hp": 10,
@@ -547,7 +514,6 @@
       "promotes_to": [
         "Lindwurm"
       ],
-      "exclusive_to": "アイビー",
       "exclusive_to_pid": "PID_アイビー",
       "jid": "JID_リンドブルム下級",
       "bases": {
@@ -571,8 +537,7 @@
         "def": 31,
         "res": 40,
         "lck": 20,
-        "bld": 15,
-        "mov": 20
+        "bld": 15
       },
       "growths": {
         "hp": 5,
@@ -592,7 +557,6 @@
       "tier": "advanced",
       "female_only": false,
       "dlc": false,
-      "exclusive_to": "アイビー",
       "exclusive_to_pid": "PID_アイビー",
       "jid": "JID_リンドブルム",
       "bases": {
@@ -616,8 +580,7 @@
         "def": 31,
         "res": 40,
         "lck": 20,
-        "bld": 15,
-        "mov": 20
+        "bld": 15
       },
       "growths": {
         "hp": 5,
@@ -640,7 +603,6 @@
       "promotes_to": [
         "Sleipnir Rider"
       ],
-      "exclusive_to": "オルテンシア",
       "exclusive_to_pid": "PID_オルテンシア",
       "jid": "JID_スレイプニル下級",
       "bases": {
@@ -664,8 +626,7 @@
         "def": 19,
         "res": 51,
         "lck": 53,
-        "bld": 11,
-        "mov": 20
+        "bld": 11
       },
       "growths": {
         "hp": 0,
@@ -685,7 +646,6 @@
       "tier": "advanced",
       "female_only": false,
       "dlc": false,
-      "exclusive_to": "オルテンシア",
       "exclusive_to_pid": "PID_オルテンシア",
       "jid": "JID_スレイプニル",
       "bases": {
@@ -709,8 +669,7 @@
         "def": 19,
         "res": 51,
         "lck": 53,
-        "bld": 11,
-        "mov": 20
+        "bld": 11
       },
       "growths": {
         "hp": 0,
@@ -733,7 +692,6 @@
       "promotes_to": [
         "Picket"
       ],
-      "exclusive_to": "ミスティラ",
       "exclusive_to_pid": "PID_ミスティラ",
       "jid": "JID_ピッチフォーク下級",
       "bases": {
@@ -757,8 +715,7 @@
         "def": 33,
         "res": 26,
         "lck": 37,
-        "bld": 12,
-        "mov": 20
+        "bld": 12
       },
       "growths": {
         "hp": 10,
@@ -778,7 +735,6 @@
       "tier": "advanced",
       "female_only": false,
       "dlc": false,
-      "exclusive_to": "ミスティラ",
       "exclusive_to_pid": "PID_ミスティラ",
       "jid": "JID_ピッチフォーク",
       "bases": {
@@ -802,8 +758,7 @@
         "def": 33,
         "res": 26,
         "lck": 37,
-        "bld": 12,
-        "mov": 20
+        "bld": 12
       },
       "growths": {
         "hp": 10,
@@ -826,7 +781,6 @@
       "promotes_to": [
         "Cupido"
       ],
-      "exclusive_to": "フォガート",
       "exclusive_to_pid": "PID_フォガート",
       "jid": "JID_クピードー下級",
       "bases": {
@@ -850,8 +804,7 @@
         "def": 28,
         "res": 31,
         "lck": 33,
-        "bld": 16,
-        "mov": 20
+        "bld": 16
       },
       "growths": {
         "hp": 10,
@@ -871,7 +824,6 @@
       "tier": "advanced",
       "female_only": false,
       "dlc": false,
-      "exclusive_to": "フォガート",
       "exclusive_to_pid": "PID_フォガート",
       "jid": "JID_クピードー",
       "bases": {
@@ -895,8 +847,7 @@
         "def": 28,
         "res": 31,
         "lck": 33,
-        "bld": 16,
-        "mov": 20
+        "bld": 16
       },
       "growths": {
         "hp": 10,
@@ -942,8 +893,7 @@
         "def": 27,
         "res": 22,
         "lck": 33,
-        "bld": 12,
-        "mov": 20
+        "bld": 12
       },
       "growths": {
         "hp": 10,
@@ -985,8 +935,7 @@
         "def": 27,
         "res": 26,
         "lck": 37,
-        "bld": 12,
-        "mov": 20
+        "bld": 12
       },
       "growths": {
         "hp": 10,
@@ -1028,8 +977,7 @@
         "def": 34,
         "res": 22,
         "lck": 33,
-        "bld": 16,
-        "mov": 20
+        "bld": 16
       },
       "growths": {
         "hp": 15,
@@ -1075,8 +1023,7 @@
         "def": 28,
         "res": 25,
         "lck": 25,
-        "bld": 12,
-        "mov": 20
+        "bld": 12
       },
       "growths": {
         "hp": 10,
@@ -1118,8 +1065,7 @@
         "def": 35,
         "res": 25,
         "lck": 25,
-        "bld": 15,
-        "mov": 20
+        "bld": 15
       },
       "growths": {
         "hp": 10,
@@ -1161,8 +1107,7 @@
         "def": 28,
         "res": 36,
         "lck": 32,
-        "bld": 12,
-        "mov": 20
+        "bld": 12
       },
       "growths": {
         "hp": 5,
@@ -1208,8 +1153,7 @@
         "def": 20,
         "res": 11,
         "lck": 23,
-        "bld": 20,
-        "mov": 20
+        "bld": 20
       },
       "growths": {
         "hp": 25,
@@ -1251,8 +1195,7 @@
         "def": 20,
         "res": 11,
         "lck": 23,
-        "bld": 24,
-        "mov": 20
+        "bld": 24
       },
       "growths": {
         "hp": 30,
@@ -1294,8 +1237,7 @@
         "def": 27,
         "res": 18,
         "lck": 23,
-        "bld": 20,
-        "mov": 20
+        "bld": 20
       },
       "growths": {
         "hp": 25,
@@ -1341,8 +1283,7 @@
         "def": 23,
         "res": 24,
         "lck": 28,
-        "bld": 14,
-        "mov": 20
+        "bld": 14
       },
       "growths": {
         "hp": 10,
@@ -1384,8 +1325,7 @@
         "def": 29,
         "res": 24,
         "lck": 28,
-        "bld": 14,
-        "mov": 20
+        "bld": 14
       },
       "growths": {
         "hp": 15,
@@ -1427,8 +1367,7 @@
         "def": 23,
         "res": 29,
         "lck": 30,
-        "bld": 14,
-        "mov": 20
+        "bld": 14
       },
       "growths": {
         "hp": 10,
@@ -1474,8 +1413,7 @@
         "def": 51,
         "res": 16,
         "lck": 25,
-        "bld": 20,
-        "mov": 20
+        "bld": 20
       },
       "growths": {
         "hp": 20,
@@ -1521,8 +1459,7 @@
         "def": 51,
         "res": 16,
         "lck": 25,
-        "bld": 20,
-        "mov": 20
+        "bld": 20
       },
       "growths": {
         "hp": 20,
@@ -1568,8 +1505,7 @@
         "def": 51,
         "res": 16,
         "lck": 25,
-        "bld": 20,
-        "mov": 20
+        "bld": 20
       },
       "growths": {
         "hp": 20,
@@ -1611,8 +1547,7 @@
         "def": 55,
         "res": 16,
         "lck": 25,
-        "bld": 25,
-        "mov": 20
+        "bld": 25
       },
       "growths": {
         "hp": 25,
@@ -1654,8 +1589,7 @@
         "def": 51,
         "res": 22,
         "lck": 30,
-        "bld": 20,
-        "mov": 20
+        "bld": 20
       },
       "growths": {
         "hp": 20,
@@ -1701,8 +1635,7 @@
         "def": 27,
         "res": 29,
         "lck": 30,
-        "bld": 12,
-        "mov": 20
+        "bld": 12
       },
       "growths": {
         "hp": 10,
@@ -1748,8 +1681,7 @@
         "def": 27,
         "res": 29,
         "lck": 30,
-        "bld": 12,
-        "mov": 20
+        "bld": 12
       },
       "growths": {
         "hp": 10,
@@ -1795,8 +1727,7 @@
         "def": 27,
         "res": 29,
         "lck": 30,
-        "bld": 12,
-        "mov": 20
+        "bld": 12
       },
       "growths": {
         "hp": 10,
@@ -1838,8 +1769,7 @@
         "def": 35,
         "res": 29,
         "lck": 30,
-        "bld": 16,
-        "mov": 20
+        "bld": 16
       },
       "growths": {
         "hp": 15,
@@ -1881,8 +1811,7 @@
         "def": 27,
         "res": 33,
         "lck": 34,
-        "bld": 12,
-        "mov": 20
+        "bld": 12
       },
       "growths": {
         "hp": 10,
@@ -1928,8 +1857,7 @@
         "def": 20,
         "res": 40,
         "lck": 24,
-        "bld": 11,
-        "mov": 20
+        "bld": 11
       },
       "growths": {
         "hp": 0,
@@ -1971,8 +1899,7 @@
         "def": 20,
         "res": 44,
         "lck": 30,
-        "bld": 11,
-        "mov": 20
+        "bld": 11
       },
       "growths": {
         "hp": 0,
@@ -2014,8 +1941,7 @@
         "def": 26,
         "res": 40,
         "lck": 24,
-        "bld": 12,
-        "mov": 20
+        "bld": 12
       },
       "growths": {
         "hp": 5,
@@ -2061,8 +1987,7 @@
         "def": 20,
         "res": 39,
         "lck": 29,
-        "bld": 13,
-        "mov": 20
+        "bld": 13
       },
       "growths": {
         "hp": 0,
@@ -2104,8 +2029,7 @@
         "def": 27,
         "res": 39,
         "lck": 29,
-        "bld": 15,
-        "mov": 20
+        "bld": 15
       },
       "growths": {
         "hp": 5,
@@ -2147,8 +2071,7 @@
         "def": 20,
         "res": 48,
         "lck": 38,
-        "bld": 13,
-        "mov": 20
+        "bld": 13
       },
       "growths": {
         "hp": 0,
@@ -2194,8 +2117,7 @@
         "def": 27,
         "res": 22,
         "lck": 25,
-        "bld": 14,
-        "mov": 20
+        "bld": 14
       },
       "growths": {
         "hp": 5,
@@ -2241,8 +2163,7 @@
         "def": 27,
         "res": 22,
         "lck": 25,
-        "bld": 14,
-        "mov": 20
+        "bld": 14
       },
       "growths": {
         "hp": 5,
@@ -2288,8 +2209,7 @@
         "def": 27,
         "res": 22,
         "lck": 25,
-        "bld": 14,
-        "mov": 20
+        "bld": 14
       },
       "growths": {
         "hp": 5,
@@ -2331,8 +2251,7 @@
         "def": 27,
         "res": 35,
         "lck": 35,
-        "bld": 14,
-        "mov": 20
+        "bld": 14
       },
       "growths": {
         "hp": 0,
@@ -2374,8 +2293,7 @@
         "def": 35,
         "res": 22,
         "lck": 25,
-        "bld": 18,
-        "mov": 20
+        "bld": 18
       },
       "growths": {
         "hp": 20,
@@ -2417,8 +2335,7 @@
         "def": 33,
         "res": 23,
         "lck": 30,
-        "bld": 13,
-        "mov": 20
+        "bld": 13
       },
       "growths": {
         "hp": 5,
@@ -2438,7 +2355,6 @@
       "tier": "special",
       "female_only": false,
       "dlc": false,
-      "exclusive_to": "セアダス",
       "exclusive_to_pid": "PID_セアダス",
       "jid": "JID_ダンサー",
       "bases": {
@@ -2462,8 +2378,7 @@
         "def": 24,
         "res": 26,
         "lck": 39,
-        "bld": 15,
-        "mov": 20
+        "bld": 15
       },
       "growths": {
         "hp": 5,
@@ -2483,7 +2398,6 @@
       "tier": "special",
       "female_only": false,
       "dlc": true,
-      "exclusive_to": "エル",
       "exclusive_to_pid": "PID_エル",
       "jid": "JID_裏邪竜ノ娘",
       "bases": {
@@ -2507,8 +2421,7 @@
         "def": 33,
         "res": 31,
         "lck": 37,
-        "bld": 13,
-        "mov": 20
+        "bld": 13
       },
       "growths": {
         "hp": 10,
@@ -2528,7 +2441,6 @@
       "tier": "special",
       "female_only": false,
       "dlc": true,
-      "exclusive_to": "ラファール",
       "exclusive_to_pid": "PID_ラファール",
       "jid": "JID_裏邪竜ノ子",
       "bases": {
@@ -2552,8 +2464,7 @@
         "def": 42,
         "res": 20,
         "lck": 19,
-        "bld": 13,
-        "mov": 20
+        "bld": 13
       },
       "growths": {
         "hp": 15,
@@ -2573,7 +2484,6 @@
       "tier": "special",
       "female_only": false,
       "dlc": true,
-      "exclusive_to": "セレスティア",
       "exclusive_to_pid": "PID_セレスティア",
       "jid": "JID_メリュジーヌ_味方",
       "bases": {
@@ -2597,8 +2507,7 @@
         "def": 33,
         "res": 36,
         "lck": 27,
-        "bld": 12,
-        "mov": 20
+        "bld": 12
       },
       "growths": {
         "hp": 10,
@@ -2640,8 +2549,7 @@
         "def": 20,
         "res": 22,
         "lck": 42,
-        "bld": 11,
-        "mov": 20
+        "bld": 11
       },
       "growths": {
         "hp": 5,
@@ -2683,8 +2591,7 @@
         "def": 49,
         "res": 24,
         "lck": 31,
-        "bld": 18,
-        "mov": 20
+        "bld": 18
       },
       "growths": {
         "hp": 15,

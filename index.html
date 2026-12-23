@@ -120,14 +120,8 @@ let U=[],C=[],T={};
 // 特殊職はLv21から上級職扱い。上級職（またはLv21以上の特殊職）から特殊職に変えるとこのLvから始まる
 const SP=21;
 
-const total=(u,c,star)=>{
-  const out={};
-  for(const [k] of S){
-    const p=u.growths[k],cl=c.growths[k]*(u.name_en==="Jean"?2:1);
-    out[k]={p,t:Math.max(0,p+cl+(star?15:0))};
-  }
-  return out;
-};
+// 能力kの実際の成長率 = 個人 + 兵種（ジャンは2倍）+ 星玉15
+const total=(u,c,k,star)=>Math.max(0,u.growths[k]+c.growths[k]*(u.name_en==="Jean"?2:1)+(star?15:0));
 
 const fillSel=(id,list,label)=>{$(id).innerHTML=list.map((x,i)=>`<option value="${i}">${esc(label(x))}</option>`).join("")};
 // そのユニットが就ける兵種か（専用クラスは持ち主だけ、ペガサスは女性だけ。リュールは性別を選べるので女性扱いにもなる）
@@ -154,14 +148,14 @@ const status=()=>{
     let now,prev=jc,a=g,V;const h=[join];
     if(fx){now=join;
       for(const x of sg){now+=x.c.bases[k]-prev.bases[k];const cap=capOf(x.c);now=Math.min(now,cap);
-        const t=total(u,x.c,x.star)[k].t;
+        const t=total(u,x.c,k,x.star);
         for(let i=0;i<x.n;i++){a+=t;now+=Math.floor(a/100);a%=100;now=Math.min(now,cap)}
         prev=x.c;h.push(now)}
     }else{V=join*100;
       for(const x of sg){V+=(x.c.bases[k]-prev.bases[k])*100;const cap=capOf(x.c)*100;V=Math.min(V,cap);
-        const t=total(u,x.c,x.star)[k].t;V=Math.min(V+t*x.n,cap);prev=x.c;h.push(Math.floor((V+49)/100))}
+        const t=total(u,x.c,k,x.star);V=Math.min(V+t*x.n,cap);prev=x.c;h.push(Math.floor((V+49)/100))}
       now=h[h.length-1]}
-    const g2=total(u,fc,fs)[k];return {name,h,p:g2.p,c:fc.growths[k],t:g2.t};
+    return {name,h,p:g,c:fc.growths[k],t:total(u,fc,k,fs)};
   });
   const head=`${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
   $("s-head").innerHTML=$("g-head").innerHTML=$("c-head").innerHTML=$("k-head").innerHTML=$("m-head").innerHTML=`<th class="lab"></th>`+head;

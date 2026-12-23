@@ -125,13 +125,13 @@ const fillSel=(id,list,label)=>{$(id).innerHTML=list.map((x,i)=>`<option value="
 // そのユニットが就ける兵種か（専用兵種は持ち主だけ、ペガサスは女性だけ。リュールは性別を選べるので女性扱いにもなる）
 const canUse=(u,c)=>(!c.exclusive_to_pid||c.exclusive_to_pid===u.pid)&&(!c.female_only||u.gender!=="male");
 const clsOpts=(u,sel)=>C.map((x,j)=>canUse(u,x)?`<option value="${j}"${j==sel?" selected":""}>${esc(clsLabel(x))}</option>`:"").join("");
-const clsLabel=c=>c.name_ja+(c.dlc?" DLC":"");
+const clsLabel=c=>c.name_ja+(c.dlc?"【DLC】":"");
 
 let hist=[],reg=[],cur=null,cand=[],mem=[],openC=-1,openH=-1,sel=-1;
 // openC・openH=触ってボタンを出している登録ルート・ルートの行、sel=修正中のルートの行（どれも-1ならなし）
 // 紋章士（後ろの7つはDLC）と出撃メンバーの上限。登録ルート一覧と候補とメンバーはこのブラウザに保存する
-const E=["マルス","シグルド","セリカ","ミカヤ","ロイ","リーフ","ルキナ","リン","アイク","ベレト","カムイ","エイリーク","エーデルガルト","ティキ","ヘクトル","セネリオ","カミラ","クロム","ヴェロニカ"],ED=12,MAX=14,KEY="fememo-engage-team";
-try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");reg=d.reg||[];cand=d.cand||[];mem=d.mem||[]}catch(e){}
+const E=["マルス","シグルド","セリカ","ミカヤ","ロイ","リーフ","ルキナ","リン","アイク","ベレト","カムイ","エイリーク","エーデルガルト","チキ","ヘクトル","セネリオ","カミラ","クロム","ヴェロニカ"],ED=12,MAX=14,KEY="fememo-engage-team";
+try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");reg=d.reg||[];cand=d.cand||[];mem=d.mem||[];for(const x of[...cand,...mem])if(x.emb==="ティキ")x.emb="チキ"}catch(e){} // 前の誤記で保存したものも直す
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({reg,cand,mem}))}catch(e){}};
 const status=()=>{
   const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",jc=C.find(x=>x.name_en===u.join_class);
@@ -165,7 +165,7 @@ const status=()=>{
   $("g-out").innerHTML=row(R.map(x=>x.p),"","","個人")+row(R.map(x=>x.c),"","","兵種")+row(R.map(x=>x.t),"","","合計");
   cur={unit:u.name_en,il:il[il.length-1],route:`${u.name_ja}（${fx?"固定":"ランダム"}）：${jc.name_ja}Lv${u.join_level}`+sg.map(x=>`→${x.c.name_ja}${x.star?"★":""}Lv${x.lv}`).join(""),v:R.map(x=>x.h[x.h.length-1])};
   const used=new Set(mem.map(m=>m.emb).filter(Boolean)),full=mem.length>=MAX;
-  const embOpts=sel=>`<option value="">紋章士なし</option>`+E.map((e,j)=>`<option value="${esc(e)}"${e===sel?" selected":""}${used.has(e)?" disabled":""}>${esc(e)}${j>=ED?" DLC":""}</option>`).join("");
+  const embOpts=sel=>`<option value="">紋章士なし</option>`+E.map((e,j)=>`<option value="${esc(e)}"${e===sel?" selected":""}${used.has(e)?" disabled":""}>${esc(e)}${j>=ED?"【DLC】":""}</option>`).join("");
   $("c-box").hidden=!reg.length;
   // 1行目はユニット名（方式:内部レベル）、2行目は加入時を除いた兵種の流れ。編成のページでは間にsub（名前や紋章士）を入れる。前に登録したルートは内部レベルを持たないので方式だけ出す
   const rtx=(r,sub)=>{const [a,b]=r.route.split("：");return `<b>${esc(r.il?a.replace("）",`:${r.il}）`):a)}</b>${sub?`<i>${esc(sub)}</i>`:""}${esc(b.split("→").slice(1).join("→"))}`};
@@ -183,7 +183,7 @@ const boot=async()=>{
     const [u,c]=await Promise.all(["data/engage_units.json","data/engage_classes.json"].map(p=>fetch(p).then(r=>{if(!r.ok)throw new Error(p);return r.json()})));
     U=u.units;C=c.classes;T=c.tiers;
   }catch(e){$("err").hidden=false;$("err").textContent="成長率データを読み込めませんでした。";return}
-  const ul=x=>x.name_ja+(x.dlc?" DLC":"");
+  const ul=x=>x.name_ja+(x.dlc?"【DLC】":"");
   fillSel("s-unit",U,ul);
   const ix=(list,en)=>String(list.findIndex(x=>x.name_en===en));
   const syncCls=()=>{const u=U[$("s-unit").value];hist=[];openH=sel=-1;$("f-cls").innerHTML=clsOpts(u,ix(C,u.join_class));$("f-star").checked=false;$("f-n").value=""};

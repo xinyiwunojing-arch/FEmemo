@@ -74,7 +74,7 @@ const compare=(U,C)=>{
   // offは表と候補から隠すもの（基本兵種・上級兵種・特殊兵種・DLC）。ユニットと兵種の両方に効く。隠しても追加した内容は残る
   const st={off:sv.off||sv.pc?.off||[]},save=()=>{try{localStorage.setItem(CMP,JSON.stringify(st))}catch(e){}};
   for(const [k,list,id] of[["pu",U,"pid"],["pc",C,"jid"]]){
-    const by=new Map(list.map(x=>[x[id],{name:x.name_ja+(x.dlc?" DLC":""),tags:[x.tier,x.dlc&&"dlc"],v:{...x.growths,sum:S.reduce((a,[s])=>a+x.growths[s],0)}}]));
+    const by=new Map(list.map(x=>[x[id],{name:x.name_ja+(x.dlc?"【DLC】":""),tags:[x.tier,x.dlc&&"dlc"],v:{...x.growths,sum:S.reduce((a,[s])=>a+x.growths[s],0)}}]));
     const o=st[k]={ids:(sv[k]?.ids||[]).filter(i=>by.has(i)),sort:sv[k]?.sort||""};
     const on=i=>!by.get(i).tags.some(t=>st.off.includes(t));
     const draw=()=>{

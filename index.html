@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>エンゲージステータス計算</title>
-<meta name="claude:search" content="ファイアーエムブレム エンゲージのユニットと兵種とレベルを選んで、加入時のステータス、クラスチェンジしながら育てたあとのステータス、内部レベル、実際の成長率を計算するツール。固定成長とランダム成長（期待値）に対応する。育て方を登録して見比べ、紋章士を付けて出撃メンバーを編成できる。赤い帯の下に能力ごとの表が並ぶ。ステータス計算機、成長率計算機、編成メモ。">
+<meta name="claude:search" content="ファイアーエムブレム エンゲージのユニットと兵種とレベルを選んで、加入時のステータス、クラスチェンジしながら育てたあとのステータス、内部レベル、実際の成長率を計算するツール。固定成長とランダム成長に対応する。育て方を登録して見比べ、紋章士を付けて出撃メンバーを編成できる。赤い帯の下にステータスごとの表が並ぶ。ステータス計算機、成長率計算機、編成メモ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -62,7 +62,7 @@ tbody th{text-align:left;font-size:14px;color:var(--mute)}
 <div id="v-calc" role="tabpanel" aria-labelledby="tab-calc">
 <div class="ctl">
 <label>ユニット<select id="s-unit"></select></label>
-<label>成長方式<select id="s-mode"><option value="fixed">固定</option><option value="exp">ランダム（期待値）</option></select></label>
+<label>成長方式<select id="s-mode"><option value="fixed">固定</option><option value="exp">ランダム</option></select></label>
 </div>
 <div class="seg"><label>兵種<select id="f-cls"></select></label><label>Lv<input type="number" id="f-n" min="1" max="40"></label><label class="star">星玉<input type="checkbox" id="f-star"></label></div>
 <h2>成長率</h2>
@@ -94,7 +94,7 @@ tbody th{text-align:left;font-size:14px;color:var(--mute)}
 <tbody id="m-out"></tbody></table></div>
 </div>
 <h2>候補</h2>
-<p id="k-empty" class="note">候補はまだありません。ステータスのページで登録ルート一覧のルートを押し、名前を付けて登録してください。</p>
+<p id="k-empty" class="note">候補はまだありません。ステータスのページで登録ルート一覧のルートを押し、名前を付けて「候補にする」を押してください。</p>
 <div id="k-box" hidden>
 <div class="scroll"><table>
 <tbody id="k-out"></tbody></table></div>
@@ -112,7 +112,7 @@ let U=[],C=[],T={};
 // 特殊兵種はLv21から上級兵種扱い。上級兵種（またはLv21以上の特殊兵種）から特殊兵種に変えるとこのLvから始まる
 const SP=21;
 
-// 能力kの実際の成長率 = 個人 + 兵種（ジャンは2倍）+ 星玉15
+// ステータスkの実際の成長率 = 個人 + 兵種（ジャンは2倍）+ 星玉15
 const total=(u,c,k,star)=>Math.max(0,u.growths[k]+c.growths[k]*(u.name_en==="Jean"?2:1)+(star?15:0));
 
 const fillSel=(id,list,label)=>{$(id).innerHTML=list.map((x,i)=>`<option value="${i}">${esc(label(x))}</option>`).join("")};
@@ -160,9 +160,9 @@ const status=()=>{
   const used=new Set(mem.map(m=>m.emb).filter(Boolean)),full=mem.length>=MAX;
   const embOpts=sel=>`<option value="">紋章士なし</option>`+E.map((e,j)=>`<option value="${esc(e)}"${e===sel?" selected":""}${used.has(e)?" disabled":""}>${esc(e)}${j>=ED?" DLC":""}</option>`).join("");
   $("c-box").hidden=!reg.length;
-  // 1行目はキャラ名（方式:内部レベル）、2行目は加入時を除いた兵種の流れ。編成のページでは間にsub（名前や紋章士）を入れる。前に登録したルートは内部レベルを持たないので方式だけ出す
+  // 1行目はユニット名（方式:内部レベル）、2行目は加入時を除いた兵種の流れ。編成のページでは間にsub（名前や紋章士）を入れる。前に登録したルートは内部レベルを持たないので方式だけ出す
   const rtx=(r,sub)=>{const [a,b]=r.route.split("：");return `<b>${esc(r.il?a.replace("）",`:${r.il}）`):a)}</b>${sub?`<i>${esc(sub)}</i>`:""}${esc(b.split("→").slice(1).join("→"))}`};
-  $("c-out").innerHTML=reg.map((r,i)=>`<tr class="rt"><td colspan="${S.length+1}"><button type="button" class="btn" data-rdel="${i}" aria-label="登録ルート一覧の${i+1}番目を削除">削除</button><span class="rtx" role="button" tabindex="0" data-open="${i}" aria-expanded="${i===openC}">${rtx(r)}</span>${i===openC?`<div class="pk"><input type="text" id="o-name" maxlength="30" autocomplete="off" placeholder="名前" aria-label="候補の名前"><select id="o-emb" aria-label="付ける紋章士">${embOpts("")}</select><button type="button" class="btn" data-cand="${i}">登録</button><span id="o-msg"></span></div>`:""}</td></tr><tr>${head}</tr>`+row(r.v,"","")).join("");
+  $("c-out").innerHTML=reg.map((r,i)=>`<tr class="rt"><td colspan="${S.length+1}"><button type="button" class="btn" data-rdel="${i}" aria-label="登録ルート一覧の${i+1}番目を削除">削除</button><span class="rtx" role="button" tabindex="0" data-open="${i}" aria-expanded="${i===openC}">${rtx(r)}</span>${i===openC?`<div class="pk"><input type="text" id="o-name" maxlength="30" autocomplete="off" placeholder="名前" aria-label="候補の名前"><select id="o-emb" aria-label="付ける紋章士">${embOpts("")}</select><button type="button" class="btn" data-cand="${i}">候補にする</button><span id="o-msg"></span></div>`:""}</td></tr><tr>${head}</tr>`+row(r.v,"","")).join("");
   $("k-box").hidden=!cand.length;$("k-empty").hidden=!!cand.length;
   $("k-out").innerHTML=cand.map((r,i)=>{const dup=mem.some(m=>m.unit===r.unit);
     return `<tr class="rt"><td colspan="${S.length+1}"><button type="button" class="btn" data-kdel="${i}" aria-label="候補の${i+1}番目を削除">削除</button><span class="rtx">${rtx(r,r.title)}</span><div class="pk"><select data-emb="${i}" aria-label="${esc(r.title)}に付ける紋章士">${embOpts(r.emb)}</select><button type="button" class="btn" data-kin="${i}"${full||dup?" disabled":""}>メンバーにする</button>${dup?"<span>同じユニットがメンバーにいます</span>":full?`<span>メンバーは${MAX}人までです</span>`:""}</div></td></tr><tr>${head}</tr>`+row(r.v,"","")}).join("");
@@ -185,7 +185,7 @@ const boot=async()=>{
   $("s-add").addEventListener("click",()=>{if($("f-n").value===""){$("f-n").focus();return}hist.push({cls:$("f-cls").value,lv:Math.max(1,Math.min(T[C[$("f-cls").value].tier].max_level,+$("f-n").value||1)),star:$("f-star").checked});all()});
   $("h-out").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;hist.splice(+d.dataset.del,1);all()});
   $("s-reg").addEventListener("click",()=>{if(cur)reg.push(cur);openC=-1;save();all()});
-  // 登録ルート一覧のルートを押すと、名前と紋章士を選んで候補に登録するフォームを開く（名前は必須）
+  // 登録ルート一覧のルートを押すと、名前と紋章士を選んで候補にするフォームを開く（名前は必須）
   $("c-out").addEventListener("click",e=>{const c=e.target.closest("[data-cand]");if(c){const t=$("o-name").value.trim();if(!t){$("o-msg").textContent="名前を入れてください";$("o-name").focus();return}
       cand.push({...reg[+c.dataset.cand],title:t,emb:$("o-emb").value});openC=-1;save();all();return}
     const o=e.target.closest("[data-open]");if(o){openC=openC===+o.dataset.open?-1:+o.dataset.open;all();$("o-name")?.focus();return}

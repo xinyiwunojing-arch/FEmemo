@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>エンゲージステータス計算</title>
-<meta name="claude:search" content="ファイアーエムブレム エンゲージのユニットと兵種とレベルを選んで、加入時のステータス、育てたあとのステータスと上限、固定成長とランダム成長でのレベルアップ、実際の成長率、戦闘の命中率やダメージを計算するツール。赤い帯の下に能力ごとの表と横棒が並ぶ。ステータス計算機、成長率計算機、ダメージ計算機。">
+<meta name="claude:search" content="ファイアーエムブレム エンゲージのユニットと兵種とレベルを選んで、加入時のステータス、クラスチェンジしながら育てたあとのステータス、内部レベル、実際の成長率を計算するツール。固定成長とランダム成長（期待値）に対応する。育て方を登録して見比べ、紋章士を付けて出撃メンバーを編成できる。赤い帯の下に能力ごとの表が並ぶ。ステータス計算機、成長率計算機、編成メモ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#17121a,#f3eef0);--mute:light-dark(#5e5660,#b4a9ae);--line:light-dark(#e6dfe2,#352c31);--red:#a3122a;--redk:light-dark(#a3122a,#e0485e);--blue:light-dark(#1f6fd1,#5aa8ff);--field:light-dark(#f6f2f3,#1f191c)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#17121a,#f3eef0);--mute:light-dark(#5e5660,#b4a9ae);--line:light-dark(#e6dfe2,#352c31);--red:#a3122a;--redk:light-dark(#a3122a,#e0485e);--blue:light-dark(#1f6fd1,#5aa8ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -23,8 +23,6 @@ header.band{padding-block:16px}
 label{display:grid;gap:4px;font-weight:700;font-size:14px}
 select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
 select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700}
-.chk input{width:22px;height:22px;accent-color:var(--red)}
 .note{font-size:14px;color:var(--mute);margin:6px 0 0}
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 12px}
 .key.add{justify-content:center}
@@ -122,11 +120,11 @@ let U=[],C=[],T={};
 // 特殊職はLv21から上級職扱い。上級職（またはLv21以上の特殊職）から特殊職に変えるとこのLvから始まる
 const SP=21;
 
-const total=(u,c,star,items)=>{
+const total=(u,c,star)=>{
   const out={};
   for(const [k] of S){
-    const p=u.growths[k],cl=c.growths[k]*(u.name_en==="Jean"?2:1),x=(items?.[k]||0)+(star?15:0);
-    out[k]={p,c:cl,x,t:Math.max(0,p+cl+x)};
+    const p=u.growths[k],cl=c.growths[k]*(u.name_en==="Jean"?2:1);
+    out[k]={p,t:Math.max(0,p+cl+(star?15:0))};
   }
   return out;
 };

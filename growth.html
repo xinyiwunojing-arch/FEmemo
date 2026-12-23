@@ -110,7 +110,7 @@ const compare=(U,C)=>{
 const boot=async()=>{
   let u,c;
   try{
-    [u,c]=await Promise.all(["data/engage_growth_rates.json","data/engage_class_growth_rates.json"].map(p=>fetch(p).then(r=>{if(!r.ok)throw new Error(p);return r.json()})));
+    [u,c]=await Promise.all(["data/engage_units.json","data/engage_classes.json"].map(p=>fetch(p).then(r=>{if(!r.ok)throw new Error(p);return r.json()})));
   }catch(e){$("err").hidden=false;$("err").textContent="成長率データを読み込めませんでした。";return}
   compare(u.units,c.classes);
 };

@@ -21,26 +21,25 @@ header.band{padding-block:16px}
 summary:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right;font-size:18px}
+th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:center;font-size:18px}
 .hd{display:flex;align-items:center;gap:4px;margin:36px 0 8px}.hd.first{margin-top:0}.hd h2{font-size:22px;margin:0 auto 0 0}
 .tx{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 10px;border:0;background:none;color:var(--redk);cursor:pointer}.tx:last-child{margin-right:-10px}.tx:disabled{color:var(--mute);opacity:.5;cursor:default}
 .pick{background:var(--field);border-radius:14px;margin:0 0 12px}.pick summary{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 16px;font-weight:700;border-radius:14px;cursor:pointer;list-style:none}.pick summary::-webkit-details-marker{display:none}
 .pick summary::after{content:"";width:9px;height:9px;margin:-5px 3px 0 auto;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg)}.pick[open] summary::after{margin-top:5px;transform:rotate(225deg)}
 .num{color:var(--redk);font-weight:900}.list{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 16px}
 .chip{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:4px 14px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}.chip[aria-pressed=true]{background:var(--red);color:#fff}.chip[hidden]{display:none}
-th,td{text-align:center}tr.rt td{text-align:left;white-space:normal;font-size:14px;border-bottom:none;padding-top:14px}tr.rt .btn{float:right;min-height:28px;padding:2px 10px;font-size:13px;margin-left:6px}
+tr.rt td{text-align:left;white-space:normal;font-size:14px;border-bottom:none;padding-top:14px}
 .tier{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.tier .chip{background:var(--field);color:var(--mute)}.tier .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .so{font:inherit;color:inherit;width:100%;min-height:44px;padding:0;border:0;background:none;cursor:pointer}[aria-sort] .so{color:var(--redk);font-weight:900}td.on{color:var(--redk);font-weight:900}
 .scroll table{table-layout:fixed}
 h2{font-weight:900}
 thead th{font-size:14px;color:var(--mute)}
-.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
+.btn{float:right;font:inherit;font-weight:700;font-size:13px;min-height:28px;padding:2px 10px;margin-left:6px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
 .sum{font-weight:900}
 @media (max-width:560px){th,td{padding:6px 1px;font-size:16px;letter-spacing:0}thead th{font-size:12px}}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer a{color:var(--blue)}
 #err{color:var(--redk);font-weight:700}
-.btn:disabled{opacity:.4;cursor:default}
 </style>
 </head>
 <body>

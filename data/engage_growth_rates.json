@@ -1,6 +1,6 @@
 {
   "game": "ファイアーエムブレム エンゲージ",
-  "description": "個人成長率（%）。兵種成長率は含まない。 join_level/join_class=加入時、offsets=個人の補正値（全難易度で共通）、cap_mods=個人の上限補正。 hidden_level=加入時の内部レベルのうち、表示レベルに上乗せされる隠れた値。加入時の内部レベル = join_level + hidden_level。内部レベルはここからレベルアップごとに1増え、クラスチェンジでは変わらない。 gender=性別（male/female。リュールはプレイヤーが選ぶのでselectable。ゲーム内部データのPerson.Genderから）。",
+  "description": "個人成長率（%）。兵種成長率は含まない。 join_level/join_class=加入時、offsets=個人の補正値（全難易度で共通）、cap_mods=個人の上限補正。 hidden_level=加入時の内部レベルのうち、表示レベルに上乗せされる隠れた値。加入時の内部レベル = join_level + hidden_level。内部レベルはここからレベルアップごとに1増え、クラスチェンジでは変わらない。ただし、上級職から特殊職に変えたときに21未満なら21に上がる。 gender=性別（male/female。リュールはプレイヤーが選ぶのでselectable。ゲーム内部データのPerson.Genderから）。",
   "source": "https://serenesforest.net/engage/characters/growth-rates/",
   "units": [
     {

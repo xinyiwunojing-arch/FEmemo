@@ -1,25 +1,19 @@
 {
   "game": "ファイアーエムブレム エンゲージ",
-  "description": "兵種成長率（%）。ユニットの個人成長率に加算して実際の成長率になる。敵ユニットの成長率とは異なる。空欄は0として記録。 bases=兵種の基本値、caps=兵種の上限、tiers=兵種の区分ごとの共通の値（max_level=レベル上限、join_extra_levels=加入時ステータスの計算で足すレベル数、leave_min_internal_level=別の兵種に変えたときの内部レベルの下限。0は下限なし）。 exclusive_to_pid=専用クラスの持ち主のユニットID（ゲーム内部データのJob.Flagに「誰でもクラスチェンジできる」印(2)がない兵種）。female_only=女性だけが就ける兵種（Job.Flagの4）。",
+  "description": "兵種成長率（%）。ユニットの個人成長率に加算して実際の成長率になる。敵ユニットの成長率とは異なる。空欄は0として記録。 bases=兵種の基本値、caps=兵種の上限、tiers=兵種の区分ごとの共通の値（max_level=レベル上限）。 exclusive_to_pid=専用クラスの持ち主のユニットID（ゲーム内部データのJob.Flagに「誰でもクラスチェンジできる」印(2)がない兵種）。female_only=女性だけが就ける兵種（Job.Flagの4）。",
   "source": "https://serenesforest.net/engage/classes/growth-rates/",
   "tiers": {
     "base": {
       "name_ja": "下級職",
-      "max_level": 20,
-      "join_extra_levels": 0,
-      "leave_min_internal_level": 0
+      "max_level": 20
     },
     "advanced": {
       "name_ja": "上級職",
-      "max_level": 20,
-      "join_extra_levels": 19,
-      "leave_min_internal_level": 0
+      "max_level": 20
     },
     "special": {
       "name_ja": "特殊職",
-      "max_level": 40,
-      "join_extra_levels": 0,
-      "leave_min_internal_level": 21
+      "max_level": 40
     }
   },
   "stats": {

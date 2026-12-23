@@ -89,7 +89,7 @@ footer a{color:var(--blue)}
 <thead><tr id="c-head"></tr></thead>
 <tbody id="c-out"></tbody></table></div>
 </div>
-<p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、特殊兵種（シーフなど）からクラスチェンジすると21まで上がります。</p>
+<p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、上級職から特殊兵種（シーフなど）にクラスチェンジするとLv21から始まり、内部Lvが21未満なら21に上がります。</p>
 </div>
 <div id="v-team" role="tabpanel" aria-labelledby="tab-team" hidden>
 <h2 id="m-title" class="first">出撃メンバー</h2>
@@ -119,6 +119,8 @@ const S=[["hp","HP"],["str","力"],["mag","魔力"],["dex","技"],["spd","速さ
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 let U=[],C=[],T={};
+// 特殊職はLv21から上級職扱い。上級職（またはLv21以上の特殊職）から特殊職に変えるとこのLvから始まる
+const SP=21;
 
 const total=(u,c,star,items)=>{
   const out={};
@@ -142,8 +144,11 @@ try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");reg=d.reg||[];cand=d.can
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({reg,cand,mem}))}catch(e){}};
 const status=()=>{
   const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",jc=C.find(x=>x.name_en===u.join_class);
-  const sg=hist.map((x,i)=>{const c=C[x.cls],st=i===0&&c===jc?u.join_level:1;return {c,lv:x.lv,n:Math.max(0,x.lv-st),star:x.star}});
-  const lv=u.join_level-1+T[jc.tier].join_extra_levels;
+  // st=その兵種の開始レベル
+  let pc=jc,pl=u.join_level;
+  const sg=hist.map((x,i)=>{const c=C[x.cls],up=pc.tier==="advanced"||(pc.tier==="special"&&pl>=SP);
+    const st=i===0&&c===jc?u.join_level:up&&c.tier==="special"?SP:1,lv=Math.max(st,x.lv);pc=c;pl=lv;return {c,st,lv,n:lv-st,star:x.star}});
+  const lv=u.join_level-1+(jc.tier==="advanced"?19:0);
   const fc=C[$("f-cls").value],fs=$("f-star").checked;$("f-n").max=T[fc.tier].max_level;
   const R=S.map(([k,name])=>{
     const g=u.growths[k],own=u.offsets.normal[k]+Math.round(g*lv/100);
@@ -163,8 +168,8 @@ const status=()=>{
   const head=`${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
   $("s-head").innerHTML=$("g-head").innerHTML=$("c-head").innerHTML=$("k-head").innerHTML=$("m-head").innerHTML=`<th class="lab"></th>`+head;
   const row=(v,cls,f,lab)=>`<tr${cls}>${lab?`<th class="lab">${lab}</th>`:""}${v.map(x=>`<td>${x}${f}</td>`).join("")}<td class="sum">${v.reduce((a,x)=>a+x,0)}${f}</td></tr>`;
-  const il=[u.join_level+u.hidden_level];let pc=jc;
-  for(const x of sg){let v=il[il.length-1];if(x.c!==pc)v=Math.max(v,T[pc.tier].leave_min_internal_level);il.push(v+x.n);pc=x.c}
+  const il=[u.join_level+u.hidden_level];
+  for(const x of sg)il.push(Math.max(il[il.length-1],x.st)+x.n);
   $("s-out").innerHTML=R[0].h.map((_,i)=>row(R.map(x=>x.h[i]),i===sg.length?' class="up"':"","",i?String(i):"加入")).join("");
   $("g-out").innerHTML=row(R.map(x=>x.p),"","","個人")+row(R.map(x=>x.c),"","","兵種")+row(R.map(x=>x.t),"","","合計");
   cur={unit:u.name_en,route:`${u.name_ja}（${fx?"固定":"ランダム"}）：${jc.name_ja}Lv${u.join_level}`+sg.map(x=>`→${x.c.name_ja}${x.star?"★":""}Lv${x.lv}`).join(""),v:R.map(x=>x.h[x.h.length-1])};

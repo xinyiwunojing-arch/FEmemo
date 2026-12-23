@@ -44,7 +44,7 @@ tr.up td{font-weight:900;font-size:20px}
 h2{font-size:16px;font-weight:900;margin:28px 0 4px}
 thead th{font-size:14px;color:var(--mute)}
 .btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
-.sum{font-weight:900}
+.sum{font-weight:900}td.cap{color:var(--redk);font-weight:900}
 tbody th{text-align:left;font-size:14px;color:var(--mute)}
 @media (max-width:560px){th,td{padding:6px 1px;font-size:16px;letter-spacing:0}thead th{font-size:12px}tr.up td{font-size:18px}}
 #err{color:var(--redk);font-weight:700}
@@ -109,6 +109,9 @@ const S=[["hp","HP"],["str","力"],["mag","魔力"],["dex","技"],["spd","速さ
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 let U=[],C=[],T={};
+// 能力の上限＝兵種の上限＋ユニットの補正。lastCaps=ルートの最後の兵種での上限（読めなければなし）
+const capOf=(u,c,k)=>c.caps[k]+u.cap_mods[k],caps=(u,c)=>S.map(([k])=>capOf(u,c,k));
+const lastCaps=r=>{const m=r.route.match(/([^：→]+?)★?Lv\d+$/),u=U.find(x=>x.name_en===r.unit),c=m&&C.find(x=>x.name_ja===m[1]);return u&&c?caps(u,c):[]};
 // 登録ルートの文字からユニット・成長方式・ルートを読み戻す（読めなければnull）
 const parse=r=>{
   const u=U.findIndex(x=>x.name_en===r.unit),[a,b]=r.route.split("：");
@@ -143,25 +146,26 @@ const status=()=>{
   const fc=C[$("f-cls").value],fs=$("f-star").checked;$("f-n").max=T[fc.tier].max_level;
   const R=S.map(([k,name])=>{
     const g=u.growths[k],own=u.offsets[k]+Math.round(g*lv/100);
-    const join=jc.bases[k]+own,capOf=c=>c.caps[k]+u.cap_mods[k];
+    const join=jc.bases[k]+own;
     let now,prev=jc,a=g,V;const h=[join];
     if(fx){now=join;
-      for(const x of sg){now+=x.c.bases[k]-prev.bases[k];const cap=capOf(x.c);now=Math.min(now,cap);
+      for(const x of sg){now+=x.c.bases[k]-prev.bases[k];const cap=capOf(u,x.c,k);now=Math.min(now,cap);
         const t=total(u,x.c,k,x.star);
         for(let i=0;i<x.n;i++){a+=t;now+=Math.floor(a/100);a%=100;now=Math.min(now,cap)}
         prev=x.c;h.push(now)}
     }else{V=join*100;
-      for(const x of sg){V+=(x.c.bases[k]-prev.bases[k])*100;const cap=capOf(x.c)*100;V=Math.min(V,cap);
+      for(const x of sg){V+=(x.c.bases[k]-prev.bases[k])*100;const cap=capOf(u,x.c,k)*100;V=Math.min(V,cap);
         const t=total(u,x.c,k,x.star);V=Math.min(V+t*x.n,cap);prev=x.c;h.push(Math.floor((V+49)/100))}
       now=h[h.length-1]}
     return {name,h,p:g,c:fc.growths[k],t:total(u,fc,k,fs)};
   });
   const head=`${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
   $("s-head").innerHTML=`<th class="lab">内部Lv</th>`+head;$("g-head").innerHTML=`<th class="lab"></th>`+head;
-  const row=(v,cls,f,lab)=>`<tr${cls}>${lab?`<th class="lab">${lab}</th>`:""}${v.map(x=>`<td>${x}${f}</td>`).join("")}<td class="sum">${v.reduce((a,x)=>a+x,0)}${f}</td></tr>`;
+  // cp=上限の一覧。上限に達した値を赤くする
+  const row=(v,cls,f,lab,cp=[])=>`<tr${cls}>${lab?`<th class="lab">${lab}</th>`:""}${v.map((x,j)=>`<td${x>=cp[j]?' class="cap"':""}>${x}${f}</td>`).join("")}<td class="sum">${v.reduce((a,x)=>a+x,0)}${f}</td></tr>`;
   const il=[u.join_level+u.hidden_level];
   for(const x of sg)il.push(Math.max(il[il.length-1],x.st)+x.n);
-  $("s-out").innerHTML=R[0].h.map((_,i)=>row(R.map(x=>x.h[i]),i===sg.length?' class="up"':"","",String(il[i]))).join("");
+  $("s-out").innerHTML=R[0].h.map((_,i)=>row(R.map(x=>x.h[i]),i===sg.length?' class="up"':"","",String(il[i]),caps(u,i?sg[i-1].c:jc))).join("");
   $("g-out").innerHTML=row(R.map(x=>x.p),"","","個人")+row(R.map(x=>x.c),"","","兵種")+row(R.map(x=>x.t),"","","合計");
   cur={unit:u.name_en,il:il[il.length-1],route:`${u.name_ja}（${fx?"固定":"ランダム"}）：${jc.name_ja}Lv${u.join_level}`+sg.map(x=>`→${x.c.name_ja}${x.star?"★":""}Lv${x.lv}`).join(""),v:R.map(x=>x.h[x.h.length-1])};
   const used=new Set(mem.map(m=>m.emb).filter(Boolean)),full=mem.length>=MAX;
@@ -169,12 +173,12 @@ const status=()=>{
   $("c-box").hidden=!reg.length;
   // 1行目はユニット名（方式:内部レベル）、2行目は加入時を除いた兵種の流れ。編成のページでは間にsub（名前や紋章士）を入れる。前に登録したルートは内部レベルを持たないので方式だけ出す
   const rtx=(r,sub)=>{const [a,b]=r.route.split("：");return `<b>${esc(r.il?a.replace("）",`:${r.il}）`):a)}</b>${sub?`<i>${esc(sub)}</i>`:""}${esc(b.split("→").slice(1).join("→"))}`};
-  $("c-out").innerHTML=reg.map((r,i)=>`<tr class="rt" data-k="${i}"><td colspan="${S.length+1}"><span class="rtx" role="button" tabindex="0" data-open="${i}" aria-expanded="${i===openC}">${rtx(r)}</span>${i===openC?`<div class="pk"><input type="text" id="o-name" maxlength="30" autocomplete="off" placeholder="名前" aria-label="候補の名前"><select id="o-emb" aria-label="付ける紋章士">${embOpts("")}</select><span id="o-msg"></span><div class="bt"><button type="button" class="btn" data-red="${i}" aria-label="登録ルート一覧の${i+1}番目を呼び出し"${parse(r)?"":" disabled"}>呼出</button><button type="button" class="btn" data-cand="${i}" aria-label="登録ルート一覧の${i+1}番目を候補にする">候補にする</button><button type="button" class="btn" data-rdel="${i}" aria-label="登録ルート一覧の${i+1}番目を削除">削除</button></div></div>`:""}</td></tr><tr data-k="${i}">${head}</tr>`+row(r.v,` data-k="${i}"`,"")).join("");
+  $("c-out").innerHTML=reg.map((r,i)=>`<tr class="rt" data-k="${i}"><td colspan="${S.length+1}"><span class="rtx" role="button" tabindex="0" data-open="${i}" aria-expanded="${i===openC}">${rtx(r)}</span>${i===openC?`<div class="pk"><input type="text" id="o-name" maxlength="30" autocomplete="off" placeholder="名前" aria-label="候補の名前"><select id="o-emb" aria-label="付ける紋章士">${embOpts("")}</select><span id="o-msg"></span><div class="bt"><button type="button" class="btn" data-red="${i}" aria-label="登録ルート一覧の${i+1}番目を呼び出し"${parse(r)?"":" disabled"}>呼出</button><button type="button" class="btn" data-cand="${i}" aria-label="登録ルート一覧の${i+1}番目を候補にする">候補にする</button><button type="button" class="btn" data-rdel="${i}" aria-label="登録ルート一覧の${i+1}番目を削除">削除</button></div></div>`:""}</td></tr><tr data-k="${i}">${head}</tr>`+row(r.v,` data-k="${i}"`,"","",lastCaps(r))).join("");
   $("k-box").hidden=!cand.length;$("k-empty").hidden=!!cand.length;
   $("k-out").innerHTML=cand.map((r,i)=>{const dup=mem.some(m=>m.unit===r.unit);
-    return `<tr class="rt"><td colspan="${S.length+1}"><button type="button" class="btn" data-kdel="${i}" aria-label="候補の${i+1}番目を削除">削除</button><span class="rtx">${rtx(r,r.title)}</span><div class="pk"><select data-emb="${i}" aria-label="${esc(r.title)}に付ける紋章士">${embOpts(r.emb)}</select><button type="button" class="btn" data-kin="${i}"${full||dup?" disabled":""}>メンバーにする</button>${dup?"<span>同じユニットがメンバーにいます</span>":full?`<span>メンバーは${MAX}人までです</span>`:""}</div></td></tr><tr>${head}</tr>`+row(r.v,"","")}).join("");
+    return `<tr class="rt"><td colspan="${S.length+1}"><button type="button" class="btn" data-kdel="${i}" aria-label="候補の${i+1}番目を削除">削除</button><span class="rtx">${rtx(r,r.title)}</span><div class="pk"><select data-emb="${i}" aria-label="${esc(r.title)}に付ける紋章士">${embOpts(r.emb)}</select><button type="button" class="btn" data-kin="${i}"${full||dup?" disabled":""}>メンバーにする</button>${dup?"<span>同じユニットがメンバーにいます</span>":full?`<span>メンバーは${MAX}人までです</span>`:""}</div></td></tr><tr>${head}</tr>`+row(r.v,"","","",lastCaps(r))}).join("");
   $("m-box").hidden=!mem.length;$("m-empty").hidden=!!mem.length;$("m-title").textContent=`出撃メンバー（${mem.length}/${MAX}）`;
-  $("m-out").innerHTML=mem.map((m,i)=>`<tr class="rt"><td colspan="${S.length+1}"><button type="button" class="btn" data-mout="${i}" aria-label="メンバーの${i+1}番目を外して候補に戻す">外す</button><span class="rtx">${rtx(m,`${m.title} / ${m.emb||"紋章士なし"}`)}</span></td></tr><tr>${head}</tr>`+row(m.v,"","")).join("");
+  $("m-out").innerHTML=mem.map((m,i)=>`<tr class="rt"><td colspan="${S.length+1}"><button type="button" class="btn" data-mout="${i}" aria-label="メンバーの${i+1}番目を外して候補に戻す">外す</button><span class="rtx">${rtx(m,`${m.title} / ${m.emb||"紋章士なし"}`)}</span></td></tr><tr>${head}</tr>`+row(m.v,"","","",lastCaps(m))).join("");
   $("s-add").textContent=sel<0?"追加":"変更";
   $("h-out").innerHTML=`<tr><td>${il[0]}</td><td>${esc(jc.name_ja)}</td><td>${u.join_level}</td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr data-h="${i}"><td>${il[i+1]}</td><td><span role="button" tabindex="0" data-ho="${i}" aria-expanded="${i===openH}">${esc(x.c.name_ja)}${x.star?"★":""}</span></td><td>${x.lv}</td><td class="del">${i===openH?`<button type="button" class="btn" data-sel="${i}" aria-pressed="${i===sel}" aria-label="${i+1}番目を修正">修正</button> <button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を削除">削除</button>`:""}</td></tr>`).join("");
 };

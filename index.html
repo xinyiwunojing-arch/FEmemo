@@ -22,7 +22,7 @@ header.band{padding-block:16px}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-bottom:22px}
 label{display:grid;gap:4px;font-weight:700;font-size:14px}
 select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
-select:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .note{font-size:14px;color:var(--mute);margin:6px 0 0}
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 12px}
 .key.add{justify-content:center}
@@ -47,8 +47,6 @@ thead th{font-size:14px;color:var(--mute)}
 .sum{font-weight:900}
 tbody th{text-align:left;font-size:14px;color:var(--mute)}
 @media (max-width:560px){th,td{padding:6px 1px;font-size:16px;letter-spacing:0}thead th{font-size:12px}tr.up td{font-size:18px}}
-footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-footer a{color:var(--blue)}
 #err{color:var(--redk);font-weight:700}
 </style>
 </head>
@@ -86,7 +84,7 @@ footer a{color:var(--blue)}
 <div class="scroll"><table>
 <tbody id="c-out"></tbody></table></div>
 </div>
-<p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、上級職から特殊兵種（シーフなど）にクラスチェンジするとLv21から始まり、内部Lvが21未満なら21に上がります。</p>
+<p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。内部Lvはレベルアップで+1、上級職から特殊兵種（シーフなど）にクラスチェンジするとLv21から始まり、内部Lvが21未満なら21に上がります。</p>
 </div>
 <div id="v-team" role="tabpanel" aria-labelledby="tab-team" hidden>
 <h2 id="m-title" class="first">出撃メンバー</h2>
@@ -104,9 +102,6 @@ footer a{color:var(--blue)}
 </div>
 </div></section>
 </main>
-<footer class="band"><div class="in">
-成長率：<a href="https://serenesforest.net/engage/characters/growth-rates/">Serenes Forest</a>（ゲーマチ、アプリメディア、天馬騎士団と照合）。基本値・補正値・上限・加入レベル：<a href="https://github.com/Xzonn/FireEmblemEngageData">Xzonn/FireEmblemEngageData</a>（ゲームの内部データ）。
-</div></footer>
 
 <script>
 {

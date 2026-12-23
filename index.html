@@ -26,7 +26,7 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 .note{font-size:14px;color:var(--mute);margin:6px 0 0}
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 12px}
 .key.add{justify-content:center}
-#s-add,#s-reg{width:100%;border-radius:8px}
+#s-add,#s-reg{width:100%;border-radius:8px}.btn[aria-pressed=true]{background:var(--red);color:#fff}
 .tabs{display:grid;grid-template-columns:1fr 1fr;margin:0 0 22px;border-bottom:2px solid var(--line)}.tabs button{font:inherit;font-weight:900;font-size:16px;min-height:44px;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;background:none;color:var(--mute);cursor:pointer}.tabs button[aria-selected=true]{color:var(--redk);border-bottom-color:var(--red)}
 h2.first{margin-top:0}
 .scroll{overflow-x:auto}
@@ -36,10 +36,10 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right;font-size:18px}
 #s-out td,#s-head th,#g-out td,#g-head th,#c-out td,#k-out td,#m-out td{text-align:center}
 #c-out tr.rt td,#k-out tr.rt td,#m-out tr.rt td{text-align:left;white-space:normal;font-size:14px;border-bottom:none;padding-top:14px}#c-out .btn,#k-out .btn,#m-out .btn{float:right;min-height:28px;padding:2px 10px;font-size:13px;margin-left:6px}
-.pk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.pk select{width:auto;min-height:32px;font-size:14px;padding:2px 8px}#k-out .pk .btn,#c-out .pk .btn{float:none;margin:0}.pk input{width:12em;min-height:32px;font:inherit;font-size:14px;padding:2px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.rtx{display:block;overflow:hidden}#c-out .rtx{cursor:pointer}.rtx b,.rtx i{display:block;font-style:normal}.rtx b{font-size:16px}#c-out th,#k-out th,#m-out th{text-align:center;font-size:12px;border-bottom:none;padding-bottom:0}.btn:disabled{opacity:.4;cursor:default}
+.pk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.pk select{width:auto;min-height:32px;font-size:14px;padding:2px 8px}#k-out .pk .btn,#c-out .pk .btn{float:none;margin:0}.pk input{width:12em;min-height:32px;font:inherit;font-size:14px;padding:2px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.rtx{display:block;overflow:hidden}#c-out tr,#h-out [data-h]{cursor:pointer}table.hist tbody td{height:46px}.rtx b,.rtx i{display:block;font-style:normal}.rtx b{font-size:16px}#c-out th,#k-out th,#m-out th{text-align:center;font-size:12px;border-bottom:none;padding-bottom:0}.bt{display:flex;gap:8px;flex-basis:100%}#c-out .bt .btn{flex:1;min-height:36px}#o-msg:empty{display:none}.btn:disabled{opacity:.4;cursor:default}
 table.gr{margin:0 0 14px}
 .scroll table{table-layout:fixed}
-table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left}table.hist .lv{width:4.5em}table.hist .del{width:5em;text-align:right}table.hist .n{width:5em}table.hist .btn{min-height:28px;padding:2px 10px;font-size:13px}.lab{width:4em;text-align:left}#s-head .lab{text-align:left}
+table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left}table.hist .lv{width:4.5em}table.hist .del{width:8em;text-align:right}table.hist .n{width:5em}table.hist .btn{min-height:28px;padding:2px 10px;font-size:13px}.lab{width:4em;text-align:left}#s-head .lab{text-align:left}
 tr.up td{font-weight:900;font-size:20px}
 h2{font-size:16px;font-weight:900;margin:28px 0 4px}
 thead th{font-size:14px;color:var(--mute)}
@@ -109,6 +109,12 @@ const S=[["hp","HP"],["str","力"],["mag","魔力"],["dex","技"],["spd","速さ
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 let U=[],C=[],T={};
+// 登録ルートの文字からユニット・成長方式・ルートを読み戻す（読めなければnull）
+const parse=r=>{
+  const u=U.findIndex(x=>x.name_en===r.unit),[a,b]=r.route.split("：");
+  const h=b.split("→").slice(1).map(t=>{const m=t.match(/^(.+?)(★?)Lv(\d+)$/),j=m?C.findIndex(c=>c.name_ja===m[1]):-1;return j<0?null:{cls:String(j),lv:Math.min(T[C[j].tier].max_level,+m[3]),star:!!m[2]}});
+  return u<0||h.includes(null)?null:{u:String(u),mode:a.includes("（固定）")?"fixed":"exp",h};
+};
 // 特殊兵種はLv21から上級兵種扱い。上級兵種（またはLv21以上の特殊兵種）から特殊兵種に変えるとこのLvから始まる
 const SP=21;
 
@@ -121,7 +127,8 @@ const canUse=(u,c)=>(!c.exclusive_to_pid||c.exclusive_to_pid===u.pid)&&(!c.femal
 const clsOpts=(u,sel)=>C.map((x,j)=>canUse(u,x)?`<option value="${j}"${j==sel?" selected":""}>${esc(clsLabel(x))}</option>`:"").join("");
 const clsLabel=c=>c.name_ja+(c.dlc?" DLC":"");
 
-let hist=[],reg=[],cur=null,cand=[],mem=[],openC=-1;
+let hist=[],reg=[],cur=null,cand=[],mem=[],openC=-1,openH=-1,sel=-1;
+// openC・openH=触ってボタンを出している登録ルート・ルートの行、sel=修正中のルートの行（どれも-1ならなし）
 // 紋章士（後ろの7つはDLC）と出撃メンバーの上限。登録ルート一覧と候補とメンバーはこのブラウザに保存する
 const E=["マルス","シグルド","セリカ","ミカヤ","ロイ","リーフ","ルキナ","リン","アイク","ベレト","カムイ","エイリーク","エーデルガルト","ティキ","ヘクトル","セネリオ","カミラ","クロム","ヴェロニカ"],ED=12,MAX=14,KEY="fememo-engage-team";
 try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");reg=d.reg||[];cand=d.cand||[];mem=d.mem||[]}catch(e){}
@@ -162,13 +169,14 @@ const status=()=>{
   $("c-box").hidden=!reg.length;
   // 1行目はユニット名（方式:内部レベル）、2行目は加入時を除いた兵種の流れ。編成のページでは間にsub（名前や紋章士）を入れる。前に登録したルートは内部レベルを持たないので方式だけ出す
   const rtx=(r,sub)=>{const [a,b]=r.route.split("：");return `<b>${esc(r.il?a.replace("）",`:${r.il}）`):a)}</b>${sub?`<i>${esc(sub)}</i>`:""}${esc(b.split("→").slice(1).join("→"))}`};
-  $("c-out").innerHTML=reg.map((r,i)=>`<tr class="rt"><td colspan="${S.length+1}"><button type="button" class="btn" data-rdel="${i}" aria-label="登録ルート一覧の${i+1}番目を削除">削除</button><span class="rtx" role="button" tabindex="0" data-open="${i}" aria-expanded="${i===openC}">${rtx(r)}</span>${i===openC?`<div class="pk"><input type="text" id="o-name" maxlength="30" autocomplete="off" placeholder="名前" aria-label="候補の名前"><select id="o-emb" aria-label="付ける紋章士">${embOpts("")}</select><button type="button" class="btn" data-cand="${i}">候補にする</button><span id="o-msg"></span></div>`:""}</td></tr><tr>${head}</tr>`+row(r.v,"","")).join("");
+  $("c-out").innerHTML=reg.map((r,i)=>`<tr class="rt" data-k="${i}"><td colspan="${S.length+1}"><span class="rtx" role="button" tabindex="0" data-open="${i}" aria-expanded="${i===openC}">${rtx(r)}</span>${i===openC?`<div class="pk"><input type="text" id="o-name" maxlength="30" autocomplete="off" placeholder="名前" aria-label="候補の名前"><select id="o-emb" aria-label="付ける紋章士">${embOpts("")}</select><span id="o-msg"></span><div class="bt"><button type="button" class="btn" data-red="${i}" aria-label="登録ルート一覧の${i+1}番目を呼び出し"${parse(r)?"":" disabled"}>呼出</button><button type="button" class="btn" data-cand="${i}" aria-label="登録ルート一覧の${i+1}番目を候補にする">候補にする</button><button type="button" class="btn" data-rdel="${i}" aria-label="登録ルート一覧の${i+1}番目を削除">削除</button></div></div>`:""}</td></tr><tr data-k="${i}">${head}</tr>`+row(r.v,` data-k="${i}"`,"")).join("");
   $("k-box").hidden=!cand.length;$("k-empty").hidden=!!cand.length;
   $("k-out").innerHTML=cand.map((r,i)=>{const dup=mem.some(m=>m.unit===r.unit);
     return `<tr class="rt"><td colspan="${S.length+1}"><button type="button" class="btn" data-kdel="${i}" aria-label="候補の${i+1}番目を削除">削除</button><span class="rtx">${rtx(r,r.title)}</span><div class="pk"><select data-emb="${i}" aria-label="${esc(r.title)}に付ける紋章士">${embOpts(r.emb)}</select><button type="button" class="btn" data-kin="${i}"${full||dup?" disabled":""}>メンバーにする</button>${dup?"<span>同じユニットがメンバーにいます</span>":full?`<span>メンバーは${MAX}人までです</span>`:""}</div></td></tr><tr>${head}</tr>`+row(r.v,"","")}).join("");
   $("m-box").hidden=!mem.length;$("m-empty").hidden=!!mem.length;$("m-title").textContent=`出撃メンバー（${mem.length}/${MAX}）`;
   $("m-out").innerHTML=mem.map((m,i)=>`<tr class="rt"><td colspan="${S.length+1}"><button type="button" class="btn" data-mout="${i}" aria-label="メンバーの${i+1}番目を外して候補に戻す">外す</button><span class="rtx">${rtx(m,`${m.title} / ${m.emb||"紋章士なし"}`)}</span></td></tr><tr>${head}</tr>`+row(m.v,"","")).join("");
-  $("h-out").innerHTML=`<tr><td>${il[0]}</td><td>${esc(jc.name_ja)}</td><td>${u.join_level}</td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr><td>${il[i+1]}</td><td>${esc(x.c.name_ja)}${x.star?"★":""}</td><td>${x.lv}</td><td class="del"><button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を削除">削除</button></td></tr>`).join("");
+  $("s-add").textContent=sel<0?"追加":"変更";
+  $("h-out").innerHTML=`<tr><td>${il[0]}</td><td>${esc(jc.name_ja)}</td><td>${u.join_level}</td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr data-h="${i}"><td>${il[i+1]}</td><td><span role="button" tabindex="0" data-ho="${i}" aria-expanded="${i===openH}">${esc(x.c.name_ja)}${x.star?"★":""}</span></td><td>${x.lv}</td><td class="del">${i===openH?`<button type="button" class="btn" data-sel="${i}" aria-pressed="${i===sel}" aria-label="${i+1}番目を修正">修正</button> <button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を削除">削除</button>`:""}</td></tr>`).join("");
 };
 const boot=async()=>{
   try{
@@ -178,18 +186,24 @@ const boot=async()=>{
   const ul=x=>x.name_ja+(x.dlc?" DLC":"");
   fillSel("s-unit",U,ul);
   const ix=(list,en)=>String(list.findIndex(x=>x.name_en===en));
-  const syncCls=()=>{const u=U[$("s-unit").value];hist=[];$("f-cls").innerHTML=clsOpts(u,ix(C,u.join_class));$("f-star").checked=false;$("f-n").value=""};
+  const syncCls=()=>{const u=U[$("s-unit").value];hist=[];openH=sel=-1;$("f-cls").innerHTML=clsOpts(u,ix(C,u.join_class));$("f-star").checked=false;$("f-n").value=""};
   $("s-unit").addEventListener("change",syncCls);
-  $("f-cls").addEventListener("change",()=>{$("f-n").value=""});
+  $("f-cls").addEventListener("change",()=>{if(sel<0)$("f-n").value=""});
   $("s-unit").value=ix(U,"Alear");syncCls();
-  $("s-add").addEventListener("click",()=>{if($("f-n").value===""){$("f-n").focus();return}hist.push({cls:$("f-cls").value,lv:Math.max(1,Math.min(T[C[$("f-cls").value].tier].max_level,+$("f-n").value||1)),star:$("f-star").checked});all()});
-  $("h-out").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;hist.splice(+d.dataset.del,1);all()});
+  $("s-add").addEventListener("click",()=>{if($("f-n").value===""){$("f-n").focus();return}const x={cls:$("f-cls").value,lv:Math.max(1,Math.min(T[C[$("f-cls").value].tier].max_level,+$("f-n").value||1)),star:$("f-star").checked};if(sel<0)hist.push(x);else hist[sel]=x;openH=sel=-1;all()});
+  // 行を押すと修正・削除のボタンを出す。修正：その行の内容を上の入力欄に戻し、「変更」で置き換える。もう一度押すとやめる
+  $("h-out").addEventListener("click",e=>{const b=e.target.closest("[data-sel]");if(b){const i=+b.dataset.sel;if(sel===i)sel=-1;else{sel=i;$("f-cls").value=hist[i].cls;$("f-n").value=b.closest("tr").cells[2].textContent;$("f-star").checked=hist[i].star;$("f-cls").closest(".seg").scrollIntoView({block:"center"})}all();return}
+    const d=e.target.closest("[data-del]");if(d){hist.splice(+d.dataset.del,1);openH=sel=-1;all();return}
+    const o=e.target.closest("[data-h]");if(!o)return;const i=+o.dataset.h;openH=openH===i?-1:i;sel=-1;all();$("h-out").querySelector(`[data-ho="${i}"]`).focus({preventScroll:true})});
+  $("h-out").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-ho]")){e.preventDefault();e.target.click()}});
   $("s-reg").addEventListener("click",()=>{if(cur)reg.push(cur);openC=-1;save();all()});
-  // 登録ルート一覧のルートを押すと、名前と紋章士を選んで候補にするフォームを開く（名前は必須）
+  // 登録ルート一覧のルートを押すと、名前と紋章士の入力欄と、呼出・候補にする・削除のボタンを出す（候補にするには名前が必須）
   $("c-out").addEventListener("click",e=>{const c=e.target.closest("[data-cand]");if(c){const t=$("o-name").value.trim();if(!t){$("o-msg").textContent="名前を入れてください";$("o-name").focus();return}
       cand.push({...reg[+c.dataset.cand],title:t,emb:$("o-emb").value});openC=-1;save();all();return}
-    const o=e.target.closest("[data-open]");if(o){openC=openC===+o.dataset.open?-1:+o.dataset.open;all();$("o-name")?.focus();return}
-    const d=e.target.closest("[data-rdel]");if(!d)return;reg.splice(+d.dataset.rdel,1);openC=-1;save();all()});
+        // 登録ルートの呼び出し：上の計算に読み戻す。元のルートは残り、「登録」で別のルートとして追加する
+    const m=e.target.closest("[data-red]");if(m){const r=parse(reg[+m.dataset.red]);$("s-unit").value=r.u;$("s-mode").value=r.mode;syncCls();hist=r.h;openC=-1;all();scrollTo(0,0);return}
+    const d=e.target.closest("[data-rdel]");if(d){reg.splice(+d.dataset.rdel,1);openC=-1;save();all();return}
+    const o=e.target.closest("[data-k]");if(!o||e.target.closest(".pk"))return;const i=+o.dataset.k;openC=openC===i?-1:i;all();$("c-out").querySelector(`[data-open="${i}"]`).focus({preventScroll:true})});
   for(const x of["input","change"])$("c-out").addEventListener(x,e=>{if(!e.target.closest(".pk"))return;e.stopPropagation();if(e.target.id==="o-name")$("o-msg").textContent=""});
   $("c-out").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-open]")){e.preventDefault();e.target.click()}else if(e.key==="Enter"&&e.target.id==="o-name")$("c-out").querySelector("[data-cand]").click()});
   $("k-out").addEventListener("input",e=>{const s=e.target.closest("[data-emb]");if(!s)return;cand[+s.dataset.emb].emb=s.value;save()});

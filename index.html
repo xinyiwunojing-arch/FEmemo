@@ -34,9 +34,9 @@ h2.first{margin-top:0}
 .seg .star{white-space:nowrap}.seg .star input{width:24px;height:24px;margin:10px 0;accent-color:var(--red)}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right;font-size:18px}
-#s-out td,#s-head th,#g-out td,#g-head th,#c-out td,#c-head th,#k-out td,#k-head th,#m-out td,#m-head th{text-align:center}
+#s-out td,#s-head th,#g-out td,#g-head th,#c-out td,#k-out td,#k-head th,#m-out td,#m-head th{text-align:center}
 #c-out tr.rt td,#k-out tr.rt td,#m-out tr.rt td{text-align:left;white-space:normal;font-size:14px;border-bottom:none;padding-top:14px}#c-out .btn,#k-out .btn,#m-out .btn{float:right;min-height:28px;padding:2px 10px;font-size:13px;margin-left:6px}
-.pk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.pk select{width:auto;min-height:32px;font-size:14px;padding:2px 8px}#k-out .pk .btn,#c-out .pk .btn{float:none;margin:0}.pk input{width:12em;min-height:32px;font:inherit;font-size:14px;padding:2px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#c-out .rtx{cursor:pointer}.btn:disabled{opacity:.4;cursor:default}
+.pk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.pk select{width:auto;min-height:32px;font-size:14px;padding:2px 8px}#k-out .pk .btn,#c-out .pk .btn{float:none;margin:0}.pk input{width:12em;min-height:32px;font:inherit;font-size:14px;padding:2px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#c-out .rtx{display:block;overflow:hidden;cursor:pointer}.rtx b{display:block;font-size:16px}#c-out th{text-align:center;font-size:12px;border-bottom:none;padding-bottom:0}.btn:disabled{opacity:.4;cursor:default}
 table.gr{margin:0 0 14px}
 .scroll table{table-layout:fixed}
 table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left}table.hist .lv{width:3em}table.hist .no{width:2.4em}table.hist .del{width:5em;text-align:right}table.hist .n{width:5em}table.hist .btn{min-height:28px;padding:2px 10px;font-size:13px}.lab{width:4em;text-align:left}
@@ -84,7 +84,6 @@ footer a{color:var(--blue)}
 <div id="c-box" hidden>
 <h2>登録ルート一覧</h2>
 <div class="scroll"><table>
-<thead><tr id="c-head"></tr></thead>
 <tbody id="c-out"></tbody></table></div>
 </div>
 <p class="note">加入時の値 = 兵種の基本値 + 個人の補正値 + 個人の成長率×レベル数（四捨五入）。各兵種の上限（兵種の上限 + 個人の上限補正）で止まります。ランダムは期待値を五捨五超入。固定成長のためる値はクラスチェンジでリセットしない前提。ドーピングは含みません。内部Lvはレベルアップで+1、上級職から特殊兵種（シーフなど）にクラスチェンジするとLv21から始まり、内部Lvが21未満なら21に上がります。</p>
@@ -158,18 +157,20 @@ const status=()=>{
     return {name,h,p:g,c:fc.growths[k],t:total(u,fc,k,fs)};
   });
   const head=`${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
-  $("s-head").innerHTML=$("g-head").innerHTML=$("c-head").innerHTML=$("k-head").innerHTML=$("m-head").innerHTML=`<th class="lab"></th>`+head;
+  $("s-head").innerHTML=$("g-head").innerHTML=$("k-head").innerHTML=$("m-head").innerHTML=`<th class="lab"></th>`+head;
   const row=(v,cls,f,lab)=>`<tr${cls}>${lab?`<th class="lab">${lab}</th>`:""}${v.map(x=>`<td>${x}${f}</td>`).join("")}<td class="sum">${v.reduce((a,x)=>a+x,0)}${f}</td></tr>`;
   const il=[u.join_level+u.hidden_level];
   for(const x of sg)il.push(Math.max(il[il.length-1],x.st)+x.n);
   $("s-out").innerHTML=R[0].h.map((_,i)=>row(R.map(x=>x.h[i]),i===sg.length?' class="up"':"","",i?String(i):"加入")).join("");
   $("g-out").innerHTML=row(R.map(x=>x.p),"","","個人")+row(R.map(x=>x.c),"","","兵種")+row(R.map(x=>x.t),"","","合計");
-  cur={unit:u.name_en,route:`${u.name_ja}（${fx?"固定":"ランダム"}）：${jc.name_ja}Lv${u.join_level}`+sg.map(x=>`→${x.c.name_ja}${x.star?"★":""}Lv${x.lv}`).join(""),v:R.map(x=>x.h[x.h.length-1])};
+  cur={unit:u.name_en,il:il[il.length-1],route:`${u.name_ja}（${fx?"固定":"ランダム"}）：${jc.name_ja}Lv${u.join_level}`+sg.map(x=>`→${x.c.name_ja}${x.star?"★":""}Lv${x.lv}`).join(""),v:R.map(x=>x.h[x.h.length-1])};
   const used=new Set(mem.map(m=>m.emb).filter(Boolean)),full=mem.length>=MAX;
   const embOpts=sel=>`<option value="">紋章士なし</option>`+E.map((e,j)=>`<option value="${esc(e)}"${e===sel?" selected":""}${used.has(e)?" disabled":""}>${esc(e)}${j>=ED?" DLC":""}</option>`).join("");
   const who=r=>`<b>${esc(r.title)}</b> ${r.emb?esc(r.emb):"紋章士なし"} `;
   $("c-box").hidden=!reg.length;
-  $("c-out").innerHTML=reg.map((r,i)=>`<tr class="rt"><td colspan="${S.length+2}"><button type="button" class="btn" data-rdel="${i}" aria-label="登録ルート一覧の${i+1}番目を削除">削除</button><span class="rtx" role="button" tabindex="0" data-open="${i}" aria-expanded="${i===openC}">${i+1}. ${esc(r.route)}</span>${i===openC?`<div class="pk"><input type="text" id="o-name" maxlength="30" autocomplete="off" placeholder="名前" aria-label="候補の名前"><select id="o-emb" aria-label="付ける紋章士">${embOpts("")}</select><button type="button" class="btn" data-cand="${i}">登録</button><span id="o-msg"></span></div>`:""}</td></tr>`+row(r.v,"","",String(i+1))).join("");
+  // 1行目はキャラ名（方式:内部レベル）、2行目は加入時を除いた兵種の流れ。前に登録したルートは内部レベルを持たないので方式だけ出す
+  const rtx=r=>{const [a,b]=r.route.split("：");return `<b>${esc(r.il?a.replace("）",`:${r.il}）`):a)}</b>${esc(b.split("→").slice(1).join("→"))}`};
+  $("c-out").innerHTML=reg.map((r,i)=>`<tr class="rt"><td colspan="${S.length+1}"><button type="button" class="btn" data-rdel="${i}" aria-label="登録ルート一覧の${i+1}番目を削除">削除</button><span class="rtx" role="button" tabindex="0" data-open="${i}" aria-expanded="${i===openC}">${rtx(r)}</span>${i===openC?`<div class="pk"><input type="text" id="o-name" maxlength="30" autocomplete="off" placeholder="名前" aria-label="候補の名前"><select id="o-emb" aria-label="付ける紋章士">${embOpts("")}</select><button type="button" class="btn" data-cand="${i}">登録</button><span id="o-msg"></span></div>`:""}</td></tr><tr>${head}</tr>`+row(r.v,"","")).join("");
   $("k-box").hidden=!cand.length;$("k-empty").hidden=!!cand.length;
   $("k-out").innerHTML=cand.map((r,i)=>{const dup=mem.some(m=>m.unit===r.unit);
     return `<tr class="rt"><td colspan="${S.length+2}"><button type="button" class="btn" data-kdel="${i}" aria-label="候補の${i+1}番目を削除">削除</button>${i+1}. ${who(r)}${esc(r.route)}<div class="pk"><select data-emb="${i}" aria-label="${esc(r.title)}に付ける紋章士">${embOpts(r.emb)}</select><button type="button" class="btn" data-kin="${i}"${full||dup?" disabled":""}>メンバーにする</button>${dup?"<span>同じユニットがメンバーにいます</span>":full?`<span>メンバーは${MAX}人までです</span>`:""}</div></td></tr>`+row(r.v,"","",String(i+1))}).join("");

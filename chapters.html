@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エンゲージ章別攻略</title>
+<meta name="claude:search" content="ファイアーエムブレム エンゲージの章ごとの攻略メモ。本編・外伝・神竜の章を切り替えて一覧から章を選ぶと、出撃数、注意点、宝箱・アイテム、メモを表示する。前後の章へも移動できる。攻略ノート、チャート。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#17121a,#f3eef0);--mute:light-dark(#5e5660,#b4a9ae);--line:light-dark(#e6dfe2,#352c31);--red:#a3122a;--redk:light-dark(#a3122a,#e0485e);--blue:light-dark(#1f6fd1,#5aa8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:760px;margin:0 auto}
+header{background:var(--red);color:#fff}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0;font-weight:900}
+header.band{padding-block:16px}
+h2{font-size:22px;line-height:1.3;margin:0 0 8px;font-weight:900}h2 small{display:block;font-size:14px;color:var(--mute)}
+h3{font-size:16px;margin:28px 0 6px;font-weight:900}
+a{color:var(--redk)}a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 10px;border-bottom:2px solid var(--line)}.tabs a{display:grid;place-items:center;min-height:44px;font-weight:900;border-bottom:4px solid transparent;margin-bottom:-2px;color:var(--mute);text-decoration:none}.tabs a[aria-current]{color:var(--redk);border-bottom-color:var(--red)}
+.list{margin:0;padding:0;list-style:none}
+.list a{display:flex;gap:12px;align-items:center;min-height:48px;padding:6px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.list a:hover b{color:var(--redk)}.list .no{flex:none;width:3.6em;font-size:14px;color:var(--mute)}.list b{flex:1;font-weight:700}
+.n{flex:none;font-variant-numeric:tabular-nums}
+#ch p,#ch ul{margin:0}#ch ul{padding-left:1.2em}.none{color:var(--mute)}
+.mv{display:flex;justify-content:space-between;gap:16px;margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-weight:700}.mv a{padding:8px 0}.mv a:last-child{margin-left:auto;text-align:right}
+.back{display:inline-block;padding:8px 0;margin:-8px 0 14px;font-weight:700}
+#err{color:var(--redk);font-weight:700}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>章別攻略</h1>
+</div></header>
+<main class="band"><div class="in">
+<p id="err" role="alert" hidden></p>
+<div id="ls"></div>
+<article id="ch" hidden></article>
+</div></main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+let D;
+const name=c=>`${c.no} ${c.title}`.trim();
+const sec=(t,a)=>`<h3>${t}</h3>`+(a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p class="none">未記入</p>`);
+// URLの#に章のidがあればその章、種類（main・side・dlc）があればその一覧、なければ本編の一覧を出す
+const show=()=>{
+  const L=D.chapters,i=L.findIndex(c=>"#"+c.id===location.hash),c=L[i];
+  const h=location.hash.slice(1),k=Object.hasOwn(D.parts,h)?h:Object.keys(D.parts)[0];
+  if(!c)$("ls").innerHTML=`<nav class="tabs" aria-label="章の種類">${Object.entries(D.parts).map(([p,t])=>`<a href="#${p}"${p===k?' aria-current="page"':""}>${esc(t)}</a>`).join("")}</nav>
+<ul class="list">${L.filter(c=>c.part===k).map(c=>`<li><a href="#${c.id}">${c.no?`<span class="no">${esc(c.no)}</span>`:""}<b>${esc(c.title)}</b><span class="n">${c.deploy}人</span></a></li>`).join("")}</ul>`;
+  $("ls").hidden=!!c;$("ch").hidden=!c;
+  if(c){
+    const near=[L[i-1],L[i+1]].map(x=>x&&x.part===c.part?x:null);
+    $("ch").innerHTML=`<a class="back" href="#${c.part}">${esc(D.parts[c.part])}の一覧</a>
+<h2><small>${esc([c.no,c.emblem].filter(Boolean).join("　"))}</small>${esc(c.title)}</h2>
+<h3>出撃数</h3><p>${c.deploy}人${c.units.length?`（${esc(c.units.join("、"))}）`:""}</p>${c.note?`<p>${esc(c.note)}</p>`:""}
+${sec("注意点",c.cautions)}${sec("宝箱・アイテム",c.items)}${sec("メモ",c.memo)}
+<nav class="mv" aria-label="前後の章">${near[0]?`<a href="#${near[0].id}">← ${esc(name(near[0]))}</a>`:""}${near[1]?`<a href="#${near[1].id}">${esc(name(near[1]))} →</a>`:"<span></span>"}</nav>`;
+  }
+  scrollTo(0,0);
+};
+const boot=async()=>{
+  try{const r=await fetch("data/engage_chapters.json");if(!r.ok)throw 0;D=await r.json()}
+  catch(e){$("err").hidden=false;$("err").textContent="章のデータを読み込めませんでした。";return}
+  addEventListener("hashchange",show);show();
+};
+boot();
+}
+</script>
+</body>
+</html>

@@ -48,7 +48,7 @@ thead th{font-size:14px;color:var(--mute)}
 <main>
 <p id="err" class="band" hidden></p>
 <section class="band"><div class="in">
-<div class="tier" id="show"><button type="button" class="chip" data-off="base">基本兵種</button><button type="button" class="chip" data-off="advanced">上級兵種</button><button type="button" class="chip" data-off="special">特殊兵種</button><button type="button" class="chip" data-off="dlc">DLC</button></div>
+<div class="tier" id="show"><button type="button" class="chip" data-off="base">基本兵種</button><button type="button" class="chip" data-off="advanced">上級兵種</button><button type="button" class="chip" data-off="special">特殊兵種</button><button type="button" class="chip" data-off="own">専用兵種</button><button type="button" class="chip" data-off="dlc">DLC</button></div>
 <div class="hd first"><h2>ユニット</h2><button type="button" class="tx" id="pu-all">全件追加</button><button type="button" class="tx" id="pu-clr">全件削除</button></div>
 <details class="pick"><summary>ユニットを選ぶ<span class="num" id="pu-num"></span></summary><div class="list" id="pu-list"></div></details>
 <div class="scroll"><table id="pu-box" hidden>
@@ -72,10 +72,10 @@ const CMP="fememo-engage-growth-compare";
 const compare=(U,C)=>{
   let sv={};try{sv=JSON.parse(localStorage.getItem(CMP)||"{}")||{}}catch(e){}
   const keys=[...S,["sum","合計"]],draws=[];
-  // offは表と候補から隠すもの（基本兵種・上級兵種・特殊兵種・DLC）。ユニットと兵種の両方に効く。隠しても追加した内容は残る
+  // offは表と候補から隠すもの（基本兵種・上級兵種・特殊兵種・専用兵種・DLC）。ユニットと兵種の両方に効く。隠しても追加した内容は残る
   const st={off:sv.off||sv.pc?.off||[]},save=()=>{try{localStorage.setItem(CMP,JSON.stringify(st))}catch(e){}};
   for(const [k,list,id] of[["pu",U,"pid"],["pc",C,"jid"]]){
-    const by=new Map(list.map(x=>[x[id],{name:x.name_ja+(x.dlc?"【DLC】":""),tags:[x.tier,x.dlc&&"dlc"],v:{...x.growths,sum:S.reduce((a,[s])=>a+x.growths[s],0)}}]));
+    const by=new Map(list.map(x=>[x[id],{name:x.name_ja+(x.dlc?"【DLC】":""),tags:[x.tier,x.exclusive_to_pid&&"own",x.dlc&&"dlc"],v:{...x.growths,sum:S.reduce((a,[s])=>a+x.growths[s],0)}}]));
     const o=st[k]={ids:(sv[k]?.ids||[]).filter(i=>by.has(i)),sort:sv[k]?.sort||""};
     const on=i=>!by.get(i).tags.some(t=>st.off.includes(t));
     const draw=()=>{

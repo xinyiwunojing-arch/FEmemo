@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>エンゲージ成長率比較</title>
-<meta name="claude:search" content="ファイアーエムブレム エンゲージのユニットの個人成長率と兵種成長率を比べるページ。1件ずつ、または全件を表に追加し、HPや速さなどの各ステータスと合計の高い順に並び替える。赤い帯の下にユニットと兵種の2つの表が並ぶ。成長率の比較表、ランキング。">
+<meta name="claude:search" content="ファイアーエムブレム エンゲージのユニットの個人成長率と兵種成長率を比べるページ。1件ずつ、または全件を表に追加し、HPや速さなどの各ステータスと合計の高い順に並び替える。ユニットの表と兵種の表を切り替えて見る。成長率の比較表、ランキング。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -22,17 +22,17 @@ summary:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:center;font-size:18px}
-.hd{display:flex;align-items:center;gap:4px;margin:36px 0 8px}.hd.first{margin-top:0}.hd h2{font-size:22px;margin:0 auto 0 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:0 0 10px;border-bottom:2px solid var(--line)}.tabs button{font:inherit;font-weight:900;min-height:44px;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;background:none;color:var(--mute);cursor:pointer}.tabs button[aria-selected=true]{color:var(--redk);border-bottom-color:var(--red)}
+.hd{display:flex;justify-content:flex-end;gap:4px;margin:0 0 4px}
 .tx{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 10px;border:0;background:none;color:var(--redk);cursor:pointer}.tx:last-child{margin-right:-10px}.tx:disabled{color:var(--mute);opacity:.5;cursor:default}
 .pick{background:var(--field);border-radius:14px;margin:0 0 12px}.pick summary{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 16px;font-weight:700;border-radius:14px;cursor:pointer;list-style:none}.pick summary::-webkit-details-marker{display:none}
 .pick summary::after{content:"";width:9px;height:9px;margin:-5px 3px 0 auto;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg)}.pick[open] summary::after{margin-top:5px;transform:rotate(225deg)}
 .num{color:var(--redk);font-weight:900}.list{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 16px}
 .chip{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:4px 14px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}.chip[aria-pressed=true]{background:var(--red);color:#fff}.chip[hidden]{display:none}
 tr.rt td{text-align:left;white-space:normal;font-size:14px;border-bottom:none;padding-top:14px}
-.tier{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.tier .chip{background:var(--field);color:var(--mute)}.tier .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tier{display:flex;gap:6px;margin:0 0 12px}.tier .chip{padding:4px 12px;white-space:nowrap;background:var(--field);color:var(--mute)}.tier .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .so{font:inherit;color:inherit;width:100%;min-height:44px;padding:0;border:0;background:none;cursor:pointer}[aria-sort] .so{color:var(--redk);font-weight:900}td.on{color:var(--redk);font-weight:900}
 .scroll table{table-layout:fixed}
-h2{font-weight:900}
 thead th{font-size:14px;color:var(--mute)}
 .btn{float:right;font:inherit;font-weight:700;font-size:13px;min-height:28px;padding:2px 10px;margin-left:6px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
 .sum{font-weight:900}
@@ -48,17 +48,22 @@ thead th{font-size:14px;color:var(--mute)}
 <main>
 <p id="err" class="band" hidden></p>
 <section class="band"><div class="in">
-<div class="tier" id="show"><button type="button" class="chip" data-off="base">基本兵種</button><button type="button" class="chip" data-off="advanced">上級兵種</button><button type="button" class="chip" data-off="special">特殊兵種</button><button type="button" class="chip" data-off="own">専用兵種</button><button type="button" class="chip" data-off="dlc">DLC</button></div>
-<div class="hd first"><h2>ユニット</h2><button type="button" class="tx" id="pu-all">全件追加</button><button type="button" class="tx" id="pu-clr">全件削除</button></div>
+<div class="tier" id="show"><button type="button" class="chip" data-off="base">基本</button><button type="button" class="chip" data-off="advanced">上級</button><button type="button" class="chip" data-off="special">特殊</button><button type="button" class="chip" data-off="own">専用</button><button type="button" class="chip" data-off="dlc">DLC</button></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="tab-pu" aria-controls="v-pu">ユニット</button><button type="button" role="tab" id="tab-pc" aria-controls="v-pc">兵種</button></div>
+<div id="v-pu" role="tabpanel" aria-labelledby="tab-pu">
+<div class="hd"><button type="button" class="tx" id="pu-all">全件追加</button><button type="button" class="tx" id="pu-clr">全件削除</button></div>
 <details class="pick"><summary>ユニットを選ぶ<span class="num" id="pu-num"></span></summary><div class="list" id="pu-list"></div></details>
 <div class="scroll"><table id="pu-box" hidden>
 <thead><tr id="pu-head"></tr></thead>
 <tbody id="pu-out"></tbody></table></div>
-<div class="hd"><h2>兵種</h2><button type="button" class="tx" id="pc-all">全件追加</button><button type="button" class="tx" id="pc-clr">全件削除</button></div>
+</div>
+<div id="v-pc" role="tabpanel" aria-labelledby="tab-pc">
+<div class="hd"><button type="button" class="tx" id="pc-all">全件追加</button><button type="button" class="tx" id="pc-clr">全件削除</button></div>
 <details class="pick"><summary>兵種を選ぶ<span class="num" id="pc-num"></span></summary><div class="list" id="pc-list"></div></details>
 <div class="scroll"><table id="pc-box" hidden>
 <thead><tr id="pc-head"></tr></thead>
 <tbody id="pc-out"></tbody></table></div>
+</div>
 </div></section>
 </main>
 
@@ -73,7 +78,7 @@ const compare=(U,C)=>{
   let sv={};try{sv=JSON.parse(localStorage.getItem(CMP)||"{}")||{}}catch(e){}
   const keys=[...S,["sum","合計"]],draws=[];
   // offは表と候補から隠すもの（基本兵種・上級兵種・特殊兵種・専用兵種・DLC）。ユニットと兵種の両方に効く。隠しても追加した内容は残る
-  const st={off:sv.off||sv.pc?.off||[]},save=()=>{try{localStorage.setItem(CMP,JSON.stringify(st))}catch(e){}};
+  const st={off:sv.off||sv.pc?.off||[],tab:sv.tab==="pc"?"pc":"pu"},save=()=>{try{localStorage.setItem(CMP,JSON.stringify(st))}catch(e){}};
   for(const [k,list,id] of[["pu",U,"pid"],["pc",C,"jid"]]){
     const by=new Map(list.map(x=>[x[id],{name:x.name_ja+(x.dlc?"【DLC】":""),tags:[x.tier,x.exclusive_to_pid&&"own",x.dlc&&"dlc"],v:{...x.growths,sum:S.reduce((a,[s])=>a+x.growths[s],0)}}]));
     const o=st[k]={ids:(sv[k]?.ids||[]).filter(i=>by.has(i)),sort:sv[k]?.sort||""};
@@ -100,6 +105,10 @@ const compare=(U,C)=>{
   const show=()=>{for(const b of $("show").children)b.setAttribute("aria-pressed",!st.off.includes(b.dataset.off));draws.forEach(f=>f())};
   $("show").addEventListener("click",e=>{const t=e.target.closest("[data-off]")?.dataset.off;if(!t)return;st.off=st.off.includes(t)?st.off.filter(x=>x!==t):[...st.off,t];save();show()});
   show();
+  // ユニットと兵種の表の切り替え。開いていたほうを保存する
+  const tab=()=>{for(const k of["pu","pc"]){$("tab-"+k).setAttribute("aria-selected",k===st.tab);$("v-"+k).hidden=k!==st.tab}};
+  for(const k of["pu","pc"])$("tab-"+k).addEventListener("click",()=>{st.tab=k;save();tab()});
+  tab();
 };
 const boot=async()=>{
   let u,c;

@@ -18,7 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Goth
 .in{max-width:760px;margin:0 auto}
 header{background:var(--red);color:#fff}
 h1{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0;font-weight:900}
-header.band{padding-block:16px}
+header.band{padding-block:16px}header .in{display:flex;align-items:center;justify-content:space-between;gap:12px}header a{color:#fff;font-size:14px;font-weight:700;padding:8px 0;margin:-8px 0}header a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-bottom:22px}
 label{display:grid;gap:4px;font-weight:700;font-size:14px}
 select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
@@ -53,6 +53,7 @@ tbody th{text-align:left;font-size:14px;color:var(--mute)}
 <body>
 <header class="band"><div class="in">
 <h1>ステータス計算</h1>
+<a href="index.html">トップ</a>
 </div></header>
 <main>
 <p id="err" class="band" hidden></p>

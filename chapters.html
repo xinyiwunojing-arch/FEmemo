@@ -17,8 +17,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Goth
 .in{max-width:760px;margin:0 auto}
 header{background:var(--red);color:#fff}
 h1{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0;font-weight:900}
-header.band{padding-block:16px}
-h2{font-size:22px;line-height:1.3;margin:0 0 8px;font-weight:900}h2 small{display:block;font-size:14px;color:var(--mute)}
+header.band{padding-block:16px}header .in{display:flex;align-items:center;justify-content:space-between;gap:12px}header a{color:#fff;font-size:14px;font-weight:700;padding:8px 0;margin:-8px 0}header a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h2{font-size:22px;line-height:1.3;margin:0 0 8px;font-weight:900}
 h3{font-size:16px;margin:28px 0 6px;font-weight:900}
 a{color:var(--redk)}a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 10px;border-bottom:2px solid var(--line)}.tabs a{display:grid;place-items:center;min-height:44px;font-weight:900;border-bottom:4px solid transparent;margin-bottom:-2px;color:var(--mute);text-decoration:none}.tabs a[aria-current]{color:var(--redk);border-bottom-color:var(--red)}
@@ -35,6 +35,7 @@ a{color:var(--redk)}a:focus-visible{outline:3px solid var(--blue);outline-offset
 <body>
 <header class="band"><div class="in">
 <h1>章別攻略</h1>
+<a href="index.html">トップ</a>
 </div></header>
 <main class="band"><div class="in">
 <p id="err" role="alert" hidden></p>
@@ -51,7 +52,7 @@ const name=c=>`${c.no} ${c.title}`.trim();
 const sec=(t,a)=>a.length?`<h3>${t}</h3><ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
 const line=(t,a)=>a.length?`<p><b>${t}:</b>${esc(a.join("、"))}</p>`:"";
 // クリア報酬（ステージ中の加入・入手も含む）
-const rew=r=>{const h=line("加入",r.units)+line("紋章士",r.emblems)+line("アイテム",r.items)+line("施設の解放",r.facilities)+line("プルフの店売り",r.seals);return h&&`<h3>クリア報酬</h3>${h}`};
+const rew=r=>{const h=line("加入",r.units)+line("紋章士",r.emblems)+line("アイテム",r.items)+line("施設の解放",r.facilities);return h&&`<h3>クリア報酬</h3>${h}`};
 // URLの#に章のidがあればその章、種類（main・side・dlc）があればその一覧、なければ本編の一覧を出す
 const show=()=>{
   const L=D.chapters,i=L.findIndex(c=>"#"+c.id===location.hash),c=L[i];
@@ -62,7 +63,7 @@ const show=()=>{
   if(c){
     const near=[L[i-1],L[i+1]].map(x=>x&&x.part===c.part?x:null);
     $("ch").innerHTML=`<a class="back" href="#${c.part}">${esc(D.parts[c.part])}の一覧</a>
-<h2><small>${esc([c.no,c.emblem].filter(Boolean).join("　"))}</small>${esc(c.title)}</h2>
+<h2>${esc(c.title)}</h2>
 <p><b>出撃数:</b>${c.deploy}</p>${line("強制出撃",c.units)}${c.note?`<p>${esc(c.note)}</p>`:""}
 ${rew(c.rewards)}${sec("注意点",c.cautions)}${sec("メモ",c.memo)}
 <nav class="mv" aria-label="前後の章">${near[0]?`<a href="#${near[0].id}">← ${esc(name(near[0]))}</a>`:""}${near[1]?`<a href="#${near[1].id}">${esc(name(near[1]))} →</a>`:"<span></span>"}</nav>`;

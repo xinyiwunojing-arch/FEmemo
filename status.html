@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エンゲージステータス計算</title>
+<meta name="claude:search" content="ファイアーエムブレム エンゲージのユニットと兵種とレベルを選んで、加入時のステータス、クラスチェンジしながら育てたあとのステータス、内部レベル、実際の成長率を計算するツール。固定成長とランダム成長に対応する。ルートを登録して見比べ、紋章士を付けて出撃メンバーを編成できる。赤い帯の下にステータスごとの表が並ぶ。ステータス計算機、成長率計算機、編成メモ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#17121a,#f3eef0);--mute:light-dark(#5e5660,#b4a9ae);--line:light-dark(#e6dfe2,#352c31);--red:#a3122a;--redk:light-dark(#a3122a,#e0485e);--blue:light-dark(#1f6fd1,#5aa8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:760px;margin:0 auto}
+header{background:var(--red);color:#fff}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0;font-weight:900}
+header.band{padding-block:16px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-bottom:22px}
+label{display:grid;gap:4px;font-weight:700;font-size:14px}
+select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{font-size:14px;color:var(--mute);margin:6px 0 0}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 12px}
+.key.add{justify-content:center}
+#s-add,#s-reg{width:100%;border-radius:8px}.btn[aria-pressed=true]{background:var(--red);color:#fff}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:0 0 22px;border-bottom:2px solid var(--line)}.tabs button{font:inherit;font-weight:900;font-size:16px;min-height:44px;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;background:none;color:var(--mute);cursor:pointer}.tabs button[aria-selected=true]{color:var(--redk);border-bottom-color:var(--red)}
+h2.first{margin-top:0}
+.scroll{overflow-x:auto}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) 5em auto;gap:10px;align-items:end;margin:0 0 6px}
+.seg .star{white-space:nowrap}.seg .star input{width:24px;height:24px;margin:10px 0;accent-color:var(--red)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:right;font-size:18px}
+#s-out td,#s-head th,#g-out td,#g-head th,#c-out td,#k-out td,#m-out td{text-align:center}
+#c-out tr.rt td,#k-out tr.rt td,#m-out tr.rt td{text-align:left;white-space:normal;font-size:14px;border-bottom:none;padding-top:14px}#c-out .btn,#k-out .btn,#m-out .btn{float:right;min-height:28px;padding:2px 10px;font-size:13px;margin-left:6px}
+.pk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.pk select,.pk input{flex:1 1 0;width:0;max-width:16em}.pk>span{flex-basis:100%}.pk .btn{white-space:nowrap}.pk select{min-height:32px;font-size:14px;padding:2px 8px}#k-out .pk .btn,#c-out .pk .btn{float:none;margin:0}.pk input{min-height:32px;font:inherit;font-size:14px;padding:2px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.rtx{display:block;overflow:hidden}#c-out tr,#h-out [data-h]{cursor:pointer}table.hist tbody td{height:46px}.rtx b,.rtx i{display:block;font-style:normal}.rtx b{font-size:16px}#c-out th,#k-out th,#m-out th{text-align:center;font-size:12px;border-bottom:none;padding-bottom:0}.bt{display:flex;gap:8px;flex-basis:100%}#c-out .bt .btn{flex:1;min-height:36px}#o-msg:empty{display:none}.btn:disabled{opacity:.4;cursor:default}
+table.gr{margin:0 0 14px}
+.scroll table{table-layout:fixed}
+table.hist{table-layout:auto}table.hist th,table.hist td{text-align:left}table.hist .lv{width:4.5em}table.hist .del{width:8em;text-align:right}table.hist .n{width:5em}table.hist .btn{min-height:28px;padding:2px 10px;font-size:13px}.lab{width:4em;text-align:left}#s-head .lab{text-align:left}
+tr.up td{font-weight:900;font-size:20px}
+h2{font-size:16px;font-weight:900;margin:28px 0 4px}
+thead th{font-size:14px;color:var(--mute)}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--red);background:var(--bg);color:var(--redk);cursor:pointer}
+.sum{font-weight:900}td.cap{color:var(--redk);font-weight:900}
+tbody th{text-align:left;font-size:14px;color:var(--mute)}
+@media (max-width:560px){th,td{padding:6px 1px;font-size:16px;letter-spacing:0}thead th{font-size:12px}tr.up td{font-size:18px}}
+#err{color:var(--redk);font-weight:700}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>ステータス計算</h1>
+</div></header>
+<main>
+<p id="err" class="band" hidden></p>
+
+<section class="band"><div class="in">
+<div class="tabs" role="tablist"><button type="button" role="tab" id="tab-calc" aria-selected="true" aria-controls="v-calc">ステータス</button><button type="button" role="tab" id="tab-team" aria-selected="false" aria-controls="v-team">編成</button></div>
+<div id="v-calc" role="tabpanel" aria-labelledby="tab-calc">
+<div class="ctl">
+<label>ユニット<select id="s-unit"></select></label>
+<label>成長方式<select id="s-mode"><option value="fixed">固定</option><option value="exp">ランダム</option></select></label>
+</div>
+<div class="seg"><label>兵種<select id="f-cls"></select></label><label>Lv<input type="number" id="f-n" min="1" max="40"></label><label class="star">星玉<input type="checkbox" id="f-star"></label></div>
+<h2>成長率</h2>
+<div class="scroll"><table class="gr">
+<thead><tr id="g-head"></tr></thead>
+<tbody id="g-out"></tbody></table></div>
+<div class="key add"><button type="button" id="s-add" class="btn">追加</button></div>
+<h2>ステータス</h2>
+<div class="scroll"><table>
+<thead><tr id="s-head"></tr></thead>
+<tbody id="s-out"></tbody></table></div>
+<h2>ルート</h2>
+<div class="scroll"><table class="hist">
+<thead><tr><th class="lv">内部Lv</th><th>兵種</th><th class="n">Lv</th><th class="del"></th></tr></thead>
+<tbody id="h-out"></tbody></table></div>
+<div class="key add"><button type="button" id="s-reg" class="btn">登録</button></div>
+<div id="c-box" hidden>
+<h2>登録ルート一覧</h2>
+<div class="scroll"><table>
+<tbody id="c-out"></tbody></table></div>
+</div>
+<p class="note">ランダムは期待値を五捨五超入。上級兵種から特殊兵種（シーフなど）にクラスチェンジするとLv21から始まり、内部Lvが21未満なら21に上がります。</p>
+</div>
+<div id="v-team" role="tabpanel" aria-labelledby="tab-team" hidden>
+<h2 id="m-title" class="first">出撃メンバー</h2>
+<p id="m-empty" class="note">メンバーはまだいません。候補の「メンバーにする」を押してください。</p>
+<div id="m-box" hidden>
+<div class="scroll"><table>
+<tbody id="m-out"></tbody></table></div>
+</div>
+<h2>候補</h2>
+<p id="k-empty" class="note">候補はまだありません。ステータスのページで登録ルート一覧のルートを押し、名前を付けて「候補にする」を押してください。</p>
+<div id="k-box" hidden>
+<div class="scroll"><table>
+<tbody id="k-out"></tbody></table></div>
+</div>
+</div>
+</div></section>
+</main>
+
+<script>
+{
+const S=[["hp","HP"],["str","力"],["mag","魔力"],["dex","技"],["spd","速さ"],["def","守備"],["res","魔防"],["lck","幸運"],["bld","体格"]];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let U=[],C=[],T={};
+// 能力の上限＝兵種の上限＋ユニットの補正。lastCaps=ルートの最後の兵種での上限（読めなければなし）
+const capOf=(u,c,k)=>c.caps[k]+u.cap_mods[k],caps=(u,c)=>S.map(([k])=>capOf(u,c,k));
+const lastCaps=r=>{const m=r.route.match(/([^：→]+?)★?Lv\d+$/),u=U.find(x=>x.name_en===r.unit),c=m&&C.find(x=>x.name_ja===m[1]);return u&&c?caps(u,c):[]};
+// 登録ルートの文字からユニット・成長方式・ルートを読み戻す（読めなければnull）
+const parse=r=>{
+  const u=U.findIndex(x=>x.name_en===r.unit),[a,b]=r.route.split("：");
+  const h=b.split("→").slice(1).map(t=>{const m=t.match(/^(.+?)(★?)Lv(\d+)$/),j=m?C.findIndex(c=>c.name_ja===m[1]):-1;return j<0?null:{cls:String(j),lv:Math.min(T[C[j].tier].max_level,+m[3]),star:!!m[2]}});
+  return u<0||h.includes(null)?null:{u:String(u),mode:a.includes("（固定）")?"fixed":"exp",h};
+};
+// 特殊兵種はLv21から上級兵種扱い。上級兵種（またはLv21以上の特殊兵種）から特殊兵種に変えるとこのLvから始まる
+const SP=21;
+
+// ステータスkの実際の成長率 = 個人 + 兵種（ジャンは2倍）+ 星玉15
+const total=(u,c,k,star)=>Math.max(0,u.growths[k]+c.growths[k]*(u.name_en==="Jean"?2:1)+(star?15:0));
+
+const fillSel=(id,list,label)=>{$(id).innerHTML=list.map((x,i)=>`<option value="${i}">${esc(label(x))}</option>`).join("")};
+// そのユニットが就ける兵種か（専用兵種は持ち主だけ、ペガサスは女性だけ。リュールは性別を選べるので女性扱いにもなる）
+const canUse=(u,c)=>(!c.exclusive_to_pid||c.exclusive_to_pid===u.pid)&&(!c.female_only||u.gender!=="male");
+const clsOpts=(u,sel)=>C.map((x,j)=>canUse(u,x)?`<option value="${j}"${j==sel?" selected":""}>${esc(clsLabel(x))}</option>`:"").join("");
+const clsLabel=c=>c.name_ja+(c.dlc?"【DLC】":"");
+
+let hist=[],reg=[],cur=null,cand=[],mem=[],openC=-1,openH=-1,sel=-1;
+// openC・openH=触ってボタンを出している登録ルート・ルートの行、sel=修正中のルートの行（どれも-1ならなし）
+// 紋章士（後ろの7つはDLC）と出撃メンバーの上限。登録ルート一覧と候補とメンバーはこのブラウザに保存する
+const E=["マルス","シグルド","セリカ","ミカヤ","ロイ","リーフ","ルキナ","リン","アイク","ベレト","カムイ","エイリーク","エーデルガルト","チキ","ヘクトル","セネリオ","カミラ","クロム","ヴェロニカ"],ED=12,MAX=14,KEY="fememo-engage-team";
+try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");reg=d.reg||[];cand=d.cand||[];mem=d.mem||[];for(const x of[...cand,...mem])if(x.emb==="ティキ")x.emb="チキ"}catch(e){} // 前の誤記で保存したものも直す
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({reg,cand,mem}))}catch(e){}};
+const status=()=>{
+  const u=U[$("s-unit").value],fx=$("s-mode").value==="fixed",jc=C.find(x=>x.name_en===u.join_class);
+  // st=その兵種の開始レベル
+  let pc=jc,pl=u.join_level;
+  const sg=hist.map((x,i)=>{const c=C[x.cls],up=pc.tier==="advanced"||(pc.tier==="special"&&pl>=SP);
+    const st=i===0&&c===jc?u.join_level:up&&c.tier==="special"?SP:1,lv=Math.max(st,x.lv);pc=c;pl=lv;return {c,st,lv,n:lv-st,star:x.star}});
+  const lv=u.join_level-1+(jc.tier==="advanced"?19:0);
+  const fc=C[$("f-cls").value],fs=$("f-star").checked;$("f-n").max=T[fc.tier].max_level;
+  const R=S.map(([k,name])=>{
+    const g=u.growths[k],own=u.offsets[k]+Math.round(g*lv/100);
+    const join=jc.bases[k]+own;
+    let now,prev=jc,a=g,V;const h=[join];
+    if(fx){now=join;
+      for(const x of sg){now+=x.c.bases[k]-prev.bases[k];const cap=capOf(u,x.c,k);now=Math.min(now,cap);
+        const t=total(u,x.c,k,x.star);
+        for(let i=0;i<x.n;i++){a+=t;now+=Math.floor(a/100);a%=100;now=Math.min(now,cap)}
+        prev=x.c;h.push(now)}
+    }else{V=join*100;
+      for(const x of sg){V+=(x.c.bases[k]-prev.bases[k])*100;const cap=capOf(u,x.c,k)*100;V=Math.min(V,cap);
+        const t=total(u,x.c,k,x.star);V=Math.min(V+t*x.n,cap);prev=x.c;h.push(Math.floor((V+49)/100))}
+      now=h[h.length-1]}
+    return {name,h,p:g,c:fc.growths[k],t:total(u,fc,k,fs)};
+  });
+  const head=`${R.map(x=>`<th>${x.name}</th>`).join("")}<th class="sum">合計</th>`;
+  $("s-head").innerHTML=`<th class="lab">内部Lv</th>`+head;$("g-head").innerHTML=`<th class="lab"></th>`+head;
+  // cp=上限の一覧。上限に達した値を赤くする
+  const row=(v,cls,f,lab,cp=[])=>`<tr${cls}>${lab?`<th class="lab">${lab}</th>`:""}${v.map((x,j)=>`<td${x>=cp[j]?' class="cap"':""}>${x}${f}</td>`).join("")}<td class="sum">${v.reduce((a,x)=>a+x,0)}${f}</td></tr>`;
+  const il=[u.join_level+u.hidden_level];
+  for(const x of sg)il.push(Math.max(il[il.length-1],x.st)+x.n);
+  $("s-out").innerHTML=R[0].h.map((_,i)=>row(R.map(x=>x.h[i]),i===sg.length?' class="up"':"","",String(il[i]),caps(u,i?sg[i-1].c:jc))).join("");
+  $("g-out").innerHTML=row(R.map(x=>x.p),"","","個人")+row(R.map(x=>x.c),"","","兵種")+row(R.map(x=>x.t),"","","合計");
+  cur={unit:u.name_en,il:il[il.length-1],route:`${u.name_ja}（${fx?"固定":"ランダム"}）：${jc.name_ja}Lv${u.join_level}`+sg.map(x=>`→${x.c.name_ja}${x.star?"★":""}Lv${x.lv}`).join(""),v:R.map(x=>x.h[x.h.length-1])};
+  const used=new Set(mem.map(m=>m.emb).filter(Boolean)),full=mem.length>=MAX;
+  const embOpts=sel=>`<option value="">紋章士なし</option>`+E.map((e,j)=>`<option value="${esc(e)}"${e===sel?" selected":""}${used.has(e)?" disabled":""}>${esc(e)}${j>=ED?"【DLC】":""}</option>`).join("");
+  $("c-box").hidden=!reg.length;
+  // 1行目はユニット名（方式:内部レベル）、2行目は加入時を除いた兵種の流れ。編成のページでは間にsub（名前や紋章士）を入れる。前に登録したルートは内部レベルを持たないので方式だけ出す
+  const rtx=(r,sub)=>{const [a,b]=r.route.split("：");return `<b>${esc(r.il?a.replace("）",`:${r.il}）`):a)}</b>${sub?`<i>${esc(sub)}</i>`:""}${esc(b.split("→").slice(1).join("→"))}`};
+  $("c-out").innerHTML=reg.map((r,i)=>`<tr class="rt" data-k="${i}"><td colspan="${S.length+1}"><span class="rtx" role="button" tabindex="0" data-open="${i}" aria-expanded="${i===openC}">${rtx(r)}</span>${i===openC?`<div class="pk"><input type="text" id="o-name" maxlength="30" autocomplete="off" placeholder="名前" aria-label="候補の名前"><select id="o-emb" aria-label="付ける紋章士">${embOpts("")}</select><span id="o-msg"></span><div class="bt"><button type="button" class="btn" data-red="${i}" aria-label="登録ルート一覧の${i+1}番目を呼び出し"${parse(r)?"":" disabled"}>呼出</button><button type="button" class="btn" data-cand="${i}" aria-label="登録ルート一覧の${i+1}番目を候補にする">候補にする</button><button type="button" class="btn" data-rdel="${i}" aria-label="登録ルート一覧の${i+1}番目を削除">削除</button></div></div>`:""}</td></tr><tr data-k="${i}">${head}</tr>`+row(r.v,` data-k="${i}"`,"","",lastCaps(r))).join("");
+  $("k-box").hidden=!cand.length;$("k-empty").hidden=!!cand.length;
+  $("k-out").innerHTML=cand.map((r,i)=>{const dup=mem.some(m=>m.unit===r.unit);
+    return `<tr class="rt"><td colspan="${S.length+1}"><button type="button" class="btn" data-kdel="${i}" aria-label="候補の${i+1}番目を削除">削除</button><span class="rtx">${rtx(r,r.title)}</span><div class="pk"><select data-emb="${i}" aria-label="${esc(r.title)}に付ける紋章士">${embOpts(r.emb)}</select><button type="button" class="btn" data-kin="${i}"${full||dup?" disabled":""}>メンバーにする</button>${dup?"<span>同じユニットがメンバーにいます</span>":full?`<span>メンバーは${MAX}人までです</span>`:""}</div></td></tr><tr>${head}</tr>`+row(r.v,"","","",lastCaps(r))}).join("");
+  $("m-box").hidden=!mem.length;$("m-empty").hidden=!!mem.length;$("m-title").textContent=`出撃メンバー（${mem.length}/${MAX}）`;
+  $("m-out").innerHTML=mem.map((m,i)=>`<tr class="rt"><td colspan="${S.length+1}"><button type="button" class="btn" data-mout="${i}" aria-label="メンバーの${i+1}番目を外して候補に戻す">外す</button><span class="rtx">${rtx(m,`${m.title} / ${m.emb||"紋章士なし"}`)}</span></td></tr><tr>${head}</tr>`+row(m.v,"","","",lastCaps(m))).join("");
+  $("s-add").textContent=sel<0?"追加":"変更";
+  $("h-out").innerHTML=`<tr><td>${il[0]}</td><td>${esc(jc.name_ja)}</td><td>${u.join_level}</td><td class="del"></td></tr>`+sg.map((x,i)=>`<tr data-h="${i}"><td>${il[i+1]}</td><td><span role="button" tabindex="0" data-ho="${i}" aria-expanded="${i===openH}">${esc(x.c.name_ja)}${x.star?"★":""}</span></td><td>${x.lv}</td><td class="del">${i===openH?`<button type="button" class="btn" data-sel="${i}" aria-pressed="${i===sel}" aria-label="${i+1}番目を修正">修正</button> <button type="button" class="btn" data-del="${i}" aria-label="${i+1}番目を削除">削除</button>`:""}</td></tr>`).join("");
+};
+const boot=async()=>{
+  try{
+    const [u,c]=await Promise.all(["data/engage_units.json","data/engage_classes.json"].map(p=>fetch(p).then(r=>{if(!r.ok)throw new Error(p);return r.json()})));
+    U=u.units;C=c.classes;T=c.tiers;
+  }catch(e){$("err").hidden=false;$("err").textContent="成長率データを読み込めませんでした。";return}
+  const ul=x=>x.name_ja+(x.dlc?"【DLC】":"");
+  fillSel("s-unit",U,ul);
+  const ix=(list,en)=>String(list.findIndex(x=>x.name_en===en));
+  const syncCls=()=>{const u=U[$("s-unit").value];hist=[];openH=sel=-1;$("f-cls").innerHTML=clsOpts(u,ix(C,u.join_class));$("f-star").checked=false;$("f-n").value=""};
+  $("s-unit").addEventListener("change",syncCls);
+  $("f-cls").addEventListener("change",()=>{if(sel<0)$("f-n").value=""});
+  $("s-unit").value=ix(U,"Alear");syncCls();
+  $("s-add").addEventListener("click",()=>{if($("f-n").value===""){$("f-n").focus();return}const x={cls:$("f-cls").value,lv:Math.max(1,Math.min(T[C[$("f-cls").value].tier].max_level,+$("f-n").value||1)),star:$("f-star").checked};if(sel<0)hist.push(x);else hist[sel]=x;openH=sel=-1;all()});
+  // 行を押すと修正・削除のボタンを出す。修正：その行の内容を上の入力欄に戻し、「変更」で置き換える。もう一度押すとやめる
+  $("h-out").addEventListener("click",e=>{const b=e.target.closest("[data-sel]");if(b){const i=+b.dataset.sel;if(sel===i)sel=-1;else{sel=i;$("f-cls").value=hist[i].cls;$("f-n").value=b.closest("tr").cells[2].textContent;$("f-star").checked=hist[i].star;$("f-cls").closest(".seg").scrollIntoView({block:"center"})}all();return}
+    const d=e.target.closest("[data-del]");if(d){hist.splice(+d.dataset.del,1);openH=sel=-1;all();return}
+    const o=e.target.closest("[data-h]");if(!o)return;const i=+o.dataset.h;openH=openH===i?-1:i;sel=-1;all();$("h-out").querySelector(`[data-ho="${i}"]`).focus({preventScroll:true})});
+  $("h-out").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-ho]")){e.preventDefault();e.target.click()}});
+  $("s-reg").addEventListener("click",()=>{if(cur)reg.push(cur);openC=-1;save();all()});
+  // 登録ルート一覧のルートを押すと、名前と紋章士の入力欄と、呼出・候補にする・削除のボタンを出す（候補にするには名前が必須）
+  $("c-out").addEventListener("click",e=>{const c=e.target.closest("[data-cand]");if(c){const t=$("o-name").value.trim();if(!t){$("o-msg").textContent="名前を入れてください";$("o-name").focus();return}
+      cand.push({...reg[+c.dataset.cand],title:t,emb:$("o-emb").value});openC=-1;save();all();return}
+        // 登録ルートの呼び出し：上の計算に読み戻す。元のルートは残り、「登録」で別のルートとして追加する
+    const m=e.target.closest("[data-red]");if(m){const r=parse(reg[+m.dataset.red]);$("s-unit").value=r.u;$("s-mode").value=r.mode;syncCls();hist=r.h;openC=-1;all();scrollTo(0,0);return}
+    const d=e.target.closest("[data-rdel]");if(d){reg.splice(+d.dataset.rdel,1);openC=-1;save();all();return}
+    const o=e.target.closest("[data-k]");if(!o||e.target.closest(".pk"))return;const i=+o.dataset.k;openC=openC===i?-1:i;all();$("c-out").querySelector(`[data-open="${i}"]`).focus({preventScroll:true})});
+  for(const x of["input","change"])$("c-out").addEventListener(x,e=>{if(!e.target.closest(".pk"))return;e.stopPropagation();if(e.target.id==="o-name")$("o-msg").textContent=""});
+  $("c-out").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-open]")){e.preventDefault();e.target.click()}else if(e.key==="Enter"&&e.target.id==="o-name")$("c-out").querySelector("[data-cand]").click()});
+  $("k-out").addEventListener("input",e=>{const s=e.target.closest("[data-emb]");if(!s)return;cand[+s.dataset.emb].emb=s.value;save()});
+  $("k-out").addEventListener("click",e=>{const d=e.target.closest("[data-kdel]");if(d){cand.splice(+d.dataset.kdel,1);save();all();return}
+    const a=e.target.closest("[data-kin]");if(!a)return;const r=cand[+a.dataset.kin];if(mem.length>=MAX||mem.some(m=>m.unit===r.unit)||(r.emb&&mem.some(m=>m.emb===r.emb)))return;
+    cand.splice(+a.dataset.kin,1);mem.push(r);if(r.emb)cand.forEach(x=>{if(x.emb===r.emb)x.emb=""});save();all()});
+  $("m-out").addEventListener("click",e=>{const d=e.target.closest("[data-mout]");if(!d)return;const [m]=mem.splice(+d.dataset.mout,1);cand.push({...m,emb:""});save();all()});
+  const tab=t=>{for(const k of["calc","team"]){$("tab-"+k).setAttribute("aria-selected",k===t);$("v-"+k).hidden=k!==t}};
+  $("tab-calc").addEventListener("click",()=>tab("calc"));$("tab-team").addEventListener("click",()=>tab("team"));
+  const all=()=>status();
+  document.addEventListener("input",all);
+  document.addEventListener("change",all);
+  all();
+  window.dispatchEvent(new Event("data-ready"));
+};
+boot();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('data-ready',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>エンゲージ章別攻略</title>
-<meta name="claude:search" content="ファイアーエムブレム エンゲージの章ごとの攻略メモ。本編・外伝・神竜の章を切り替えて一覧から章を選ぶと、出撃数、注意点、宝箱・アイテム、メモを表示する。前後の章へも移動できる。攻略ノート、チャート。">
+<meta name="claude:search" content="ファイアーエムブレム エンゲージの章ごとの攻略メモ。本編・外伝・神竜の章を切り替えて一覧から章を選ぶと、出撃数、クリア報酬、注意点、メモを表示する。前後の章へも移動できる。攻略ノート、チャート。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -49,6 +49,9 @@ let D;
 const name=c=>`${c.no} ${c.title}`.trim();
 // 書いてある項目だけ出す
 const sec=(t,a)=>a.length?`<h3>${t}</h3><ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+const line=(t,a)=>a.length?`<p><b>${t}:</b>${esc(a.join("、"))}</p>`:"";
+// クリア報酬（ステージ中の加入・入手も含む）
+const rew=r=>{const h=line("加入",r.units)+line("紋章士",r.emblems)+line("アイテム",r.items)+line("施設の解放",r.facilities)+line("プルフの店売り",r.seals);return h&&`<h3>クリア報酬</h3>${h}`};
 // URLの#に章のidがあればその章、種類（main・side・dlc）があればその一覧、なければ本編の一覧を出す
 const show=()=>{
   const L=D.chapters,i=L.findIndex(c=>"#"+c.id===location.hash),c=L[i];
@@ -60,8 +63,8 @@ const show=()=>{
     const near=[L[i-1],L[i+1]].map(x=>x&&x.part===c.part?x:null);
     $("ch").innerHTML=`<a class="back" href="#${c.part}">${esc(D.parts[c.part])}の一覧</a>
 <h2><small>${esc([c.no,c.emblem].filter(Boolean).join("　"))}</small>${esc(c.title)}</h2>
-<p><b>出撃数:</b>${c.deploy}</p>${c.units.length?`<p><b>強制出撃:</b>${esc(c.units.join("、"))}</p>`:""}${c.note?`<p>${esc(c.note)}</p>`:""}
-${sec("注意点",c.cautions)}${sec("宝箱・アイテム",c.items)}${sec("メモ",c.memo)}
+<p><b>出撃数:</b>${c.deploy}</p>${line("強制出撃",c.units)}${c.note?`<p>${esc(c.note)}</p>`:""}
+${rew(c.rewards)}${sec("注意点",c.cautions)}${sec("メモ",c.memo)}
 <nav class="mv" aria-label="前後の章">${near[0]?`<a href="#${near[0].id}">← ${esc(name(near[0]))}</a>`:""}${near[1]?`<a href="#${near[1].id}">${esc(name(near[1]))} →</a>`:"<span></span>"}</nav>`;
   }
   scrollTo(0,0);

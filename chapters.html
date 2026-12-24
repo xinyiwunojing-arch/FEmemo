@@ -26,7 +26,7 @@ a{color:var(--redk)}a:focus-visible{outline:3px solid var(--blue);outline-offset
 .list a{display:flex;gap:12px;align-items:center;min-height:48px;padding:6px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
 .list a:hover b{color:var(--redk)}.list .no{flex:none;width:3.6em;font-size:14px;color:var(--mute)}.list b{flex:1;font-weight:700}
 .n{flex:none;font-variant-numeric:tabular-nums}
-#ch p,#ch ul{margin:0}#ch ul{padding-left:1.2em}.none{color:var(--mute)}
+#ch p,#ch ul{margin:0}#ch ul{padding-left:1.2em}
 .mv{display:flex;justify-content:space-between;gap:16px;margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-weight:700}.mv a{padding:8px 0}.mv a:last-child{margin-left:auto;text-align:right}
 .back{display:inline-block;padding:8px 0;margin:-8px 0 14px;font-weight:700}
 #err{color:var(--redk);font-weight:700}
@@ -47,7 +47,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 let D;
 const name=c=>`${c.no} ${c.title}`.trim();
-const sec=(t,a)=>`<h3>${t}</h3>`+(a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p class="none">未記入</p>`);
+// 書いてある項目だけ出す
+const sec=(t,a)=>a.length?`<h3>${t}</h3><ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
 // URLの#に章のidがあればその章、種類（main・side・dlc）があればその一覧、なければ本編の一覧を出す
 const show=()=>{
   const L=D.chapters,i=L.findIndex(c=>"#"+c.id===location.hash),c=L[i];
@@ -59,7 +60,7 @@ const show=()=>{
     const near=[L[i-1],L[i+1]].map(x=>x&&x.part===c.part?x:null);
     $("ch").innerHTML=`<a class="back" href="#${c.part}">${esc(D.parts[c.part])}の一覧</a>
 <h2><small>${esc([c.no,c.emblem].filter(Boolean).join("　"))}</small>${esc(c.title)}</h2>
-<h3>出撃数</h3><p>${c.deploy}人${c.units.length?`（${esc(c.units.join("、"))}）`:""}</p>${c.note?`<p>${esc(c.note)}</p>`:""}
+<p><b>出撃数:</b>${c.deploy}</p>${c.units.length?`<p><b>強制出撃:</b>${esc(c.units.join("、"))}</p>`:""}${c.note?`<p>${esc(c.note)}</p>`:""}
 ${sec("注意点",c.cautions)}${sec("宝箱・アイテム",c.items)}${sec("メモ",c.memo)}
 <nav class="mv" aria-label="前後の章">${near[0]?`<a href="#${near[0].id}">← ${esc(name(near[0]))}</a>`:""}${near[1]?`<a href="#${near[1].id}">${esc(name(near[1]))} →</a>`:"<span></span>"}</nav>`;
   }

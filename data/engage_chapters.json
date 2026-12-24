@@ -3,7 +3,6 @@
   "description": "章ごとの攻略メモ。 deploy=出撃数（攻略サイトの記載。ゲーム内では未確認）、units=出撃するユニットが決まっている章のユニット、note=出撃の備考、emblem=神竜の章で戦う紋章士。 cautions=注意点、items=宝箱・アイテム、memo=メモ（1項目を1つの文字列で書く）。",
   "parts": {"main": "本編", "side": "外伝", "dlc": "神竜の章"},
   "chapters": [
-    {"id": "main-0", "part": "main", "no": "序章", "title": "紋章士", "emblem": "", "deploy": 1, "units": ["リュール"], "note": "", "cautions": [], "items": [], "memo": []},
     {"id": "main-1", "part": "main", "no": "1章", "title": "目覚め", "emblem": "", "deploy": 2, "units": ["リュール", "ヴァンドレ"], "note": "", "cautions": [], "items": [], "memo": []},
     {"id": "main-2", "part": "main", "no": "2章", "title": "神竜王ルミエル", "emblem": "", "deploy": 4, "units": ["リュール", "ヴァンドレ", "クラン", "フラン"], "note": "", "cautions": [], "items": [], "memo": []},
     {"id": "main-3", "part": "main", "no": "3章", "title": "襲撃者", "emblem": "", "deploy": 4, "units": ["リュール", "ヴァンドレ", "クラン", "フラン"], "note": "", "cautions": [], "items": [], "memo": []},
